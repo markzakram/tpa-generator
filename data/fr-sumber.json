@@ -1,0 +1,24 @@
+{
+ "dicek": "2026-11-04",
+ "subtes": {
+  "verbal": {
+   "judul": "FR TPA Bappenas 2026, tab Verbal",
+   "url": "https://docs.google.com/document/d/1CVVgJk9XlUdVR2fes1hKBo7Hew1q40M6-A0VuRnVvo4/edit?tab=t.0",
+   "catatan": "Teks terbaca."
+  },
+  "kuantitatif": {
+   "judul": "FR TPA Bappenas - Kuantitatif.pdf",
+   "url": "https://drive.google.com/file/d/1aVkJCNFPxE8sAojwXg2JX0owj8N-Z5cl/view",
+   "catatan": "Tab Kuantitatif di Google Doc kosong; FR hanya ada di PDF."
+  },
+  "penalaran": {
+   "judul": "FR TPA Bappenas 2026, tab Penalaran",
+   "url": "https://docs.google.com/document/d/1CVVgJk9XlUdVR2fes1hKBo7Hew1q40M6-A0VuRnVvo4/edit?tab=t.8m77vk2o5079",
+   "catatan": "Teks terbaca; gambar nomor 31-70 menunggu berkas .docx."
+  }
+ },
+ "hash": {
+  "verbal-penalaran.md": "8b056e77076f2a2d16fd050ce9503d595ee1d7f975aa32561d046105cc4c638b",
+  "kuantitatif.pdf": "484a0a1f6c5211a0d847e25bf0dec4e40eea03107d2716002ac23ce3a1fa8edd"
+ }
+}

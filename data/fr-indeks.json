@@ -1,0 +1,1984 @@
+{
+ "versi": 1,
+ "dibuat": "2026-11-04",
+ "jumlah": 250,
+ "ringkasan": {
+  "ok": 180,
+  "kunci-janggal": 17,
+  "tanpa-kunci": 2,
+  "perlu-cek": 51
+ },
+ "entri": [
+  {
+   "subtes": "verbal",
+   "nomor": 1,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "catatan": "Kunci tertulis B, tetapi teks kuncinya berada di urutan A."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 2,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 3,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 4,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 5,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "kunci-janggal",
+   "catatan": "Makna KBBI adalah 'telah merah'; tidak ada opsi yang cocok."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 6,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 7,
+   "materi": "Sinonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 8,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "ok",
+   "catatan": "Opsi B salah tulis di sumber; kuncinya benar."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 9,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 10,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 11,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 12,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 13,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 14,
+   "materi": "Sinonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 15,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 16,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "catatan": "Makna KBBI adalah 'gunung'; kunci berbeda dan tidak ada opsi yang cocok."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 17,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 18,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 19,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 20,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 21,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 22,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 23,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 24,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 25,
+   "materi": "Sinonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 26,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Kata uji slang; hubungan kunci bukan sinonim."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 27,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 28,
+   "materi": "Sinonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 29,
+   "materi": "Sinonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 30,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "ok",
+   "catatan": "Penomoran opsi di sumber rusak; kuncinya benar."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 31,
+   "materi": "Sinonim",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 32,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 33,
+   "materi": "Sinonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 34,
+   "materi": "Sinonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 35,
+   "materi": "Sinonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 36,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 37,
+   "materi": "Antonim",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 38,
+   "materi": "Antonim",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 39,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 40,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 41,
+   "materi": "Antonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 42,
+   "materi": "Antonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 43,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 44,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 45,
+   "materi": "Antonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 46,
+   "materi": "Antonim",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 47,
+   "materi": "Antonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 48,
+   "materi": "Antonim",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 49,
+   "materi": "Antonim",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 50,
+   "materi": "Antonim",
+   "kunci": "E",
+   "status": "ok"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 51,
+   "materi": "Analogi",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 52,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 53,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "submateri": "Pilih pasangan",
+   "catatan": "Hubungan di pembahasan tidak cocok dengan kunci; opsi E lebih sesuai."
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 54,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 55,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 56,
+   "materi": "Analogi",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 57,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 58,
+   "materi": "Analogi",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 59,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 60,
+   "materi": "Analogi",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 61,
+   "materi": "Analogi",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 62,
+   "materi": "Analogi",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 63,
+   "materi": "Analogi",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 64,
+   "materi": "Analogi",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 65,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Pilih pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 66,
+   "materi": "Analogi",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 67,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 68,
+   "materi": "Analogi",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 69,
+   "materi": "Analogi",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 70,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 71,
+   "materi": "Analogi",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 72,
+   "materi": "Analogi",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 73,
+   "materi": "Analogi",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 74,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 75,
+   "materi": "Analogi",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Lengkapi pasangan"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 76,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Bacaan pendek"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 77,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bacaan pendek"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 78,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bacaan pendek"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 79,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Bacaan pendek"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 80,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Bacaan pendek"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 81,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 82,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 83,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 84,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 85,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 86,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 87,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 88,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 89,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "verbal",
+   "nomor": 90,
+   "materi": "Pemahaman Bacaan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bacaan panjang"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 1,
+   "materi": "Hitung Menghitung",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Fungsi"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 2,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "kunci-janggal",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Kedua rumus sama, sehingga A, B, dan E sama-sama benar. Pembahasan juga salah tanda."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 3,
+   "materi": "Hitung Menghitung",
+   "kunci": null,
+   "status": "tanpa-kunci",
+   "submateri": "Analitis",
+   "catatan": "Tidak ada baris jawaban; pembahasan mengarah ke B."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 4,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 5,
+   "materi": "Hitung Menghitung",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 6,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 7,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 8,
+   "materi": "Hitung Menghitung",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 9,
+   "materi": "Hitung Menghitung",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Aljabar"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 10,
+   "materi": "Hitung Menghitung",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Persamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 11,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "kunci-janggal",
+   "submateri": "Pertidaksamaan",
+   "catatan": "Opsi C, D, dan E sama-sama selalu benar. Sama dengan nomor 56."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 12,
+   "materi": "Hitung Menghitung",
+   "kunci": "D",
+   "status": "kunci-janggal",
+   "submateri": "Aljabar",
+   "catatan": "Kunci D, tetapi pembahasan menghasilkan bentuk yang tidak ada di opsi."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 13,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "submateri": "Operasi Biner",
+   "catatan": "Kunci B bernilai 5, tetapi hasil hitungan 6 dan tidak ada di opsi."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 14,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Pertidaksamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 15,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "JKW (Jarak, Kecepatan, Waktu)"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 16,
+   "materi": "Soal Cerita",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Aritmatika Sosial"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 17,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 18,
+   "materi": "Hitung Menghitung",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 19,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Analitis",
+   "labelAsli": "Berhitung: Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 20,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Aritmatika Sosial"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 21,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Persamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 22,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 23,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Berhitung"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 24,
+   "materi": "Hitung Menghitung",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Aljabar"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 25,
+   "materi": "Soal Cerita",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Aljabar",
+   "labelAsli": "Soal: Cerita"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 26,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "submateri": "Deret Angka",
+   "catatan": "Pola deret tidak konsisten; pembahasan tidak menurunkan aturan."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 27,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 28,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 29,
+   "materi": "Deret Bilangan",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Matriks Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 30,
+   "materi": "Deret Bilangan",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 31,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "submateri": "Deret Angka",
+   "catatan": "Soal meminta dua bilangan, tetapi opsi berisi satu bilangan."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 32,
+   "materi": "Deret Bilangan",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 33,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 34,
+   "materi": "Deret Bilangan",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 35,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 36,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 37,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Matriks Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 38,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Matriks Deret",
+   "labelAsli": "Deret Bilangan: Matrisk Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 39,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 40,
+   "materi": "Deret Bilangan",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 41,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 42,
+   "materi": "Deret Bilangan",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Deret Non-Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 43,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Deret Non-Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 44,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 45,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 46,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 47,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Deret Angka"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 48,
+   "materi": "Deret Bilangan",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Matriks Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 49,
+   "materi": "Deret Bilangan",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Matriks Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 50,
+   "materi": "Deret Bilangan",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Matriks Deret"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 51,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Opsi B dan C sama-sama benar."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 52,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "kunci-janggal",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Opsi B dan C sama-sama benar."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 53,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Perbandingan Kuantitatif"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 54,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Aljabar"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 55,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Pertidaksamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 56,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "kunci-janggal",
+   "submateri": "Pertidaksamaan",
+   "catatan": "Opsi C, D, dan E sama-sama selalu benar. Sama dengan nomor 11."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 57,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Pertidaksamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 58,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "kunci-janggal",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Contoh di pembahasan menunjukkan kunci A tidak selalu benar."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 59,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 60,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Domain a dan b tidak ditulis di soal."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 61,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Analitis - Perbandingan",
+   "labelAsli": "Komparasi Kuantitatif: Analitis – Perbandingan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 62,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Pertidaksamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 63,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Diagram Venn"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 64,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": null,
+   "status": "tanpa-kunci",
+   "submateri": "Geometri",
+   "catatan": "Tidak ada baris jawaban; pembahasan mengarah ke D, dan D tidak berlaku bila P berada di B."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 65,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 66,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Perbandingan Kuantitatif"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 67,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 68,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 69,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 70,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Pertidaksamaan"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 71,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "kunci-janggal",
+   "submateri": "Perbandingan Kuantitatif",
+   "catatan": "Opsi A dan B sama-sama benar."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 72,
+   "materi": "Soal Cerita",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Aritmatika Sosial"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 73,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Perbandingan Kuantitatif"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 74,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Rasio"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 75,
+   "materi": "Soal Cerita",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Aritmatika Sosial"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 76,
+   "materi": "Hitung Menghitung",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 77,
+   "materi": "Soal Cerita",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 78,
+   "materi": "Hitung Menghitung",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Analitis"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 79,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "kunci-janggal",
+   "submateri": "Aritmatika Sosial",
+   "catatan": "Kunci A, tetapi pembahasan berakhir pada 100 kali nilainya, yaitu opsi D."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 80,
+   "materi": "Soal Cerita",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 81,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 82,
+   "materi": "Soal Cerita",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Diagram Venn"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 83,
+   "materi": "Soal Cerita",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Diagram Venn"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 84,
+   "materi": "Soal Cerita",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Geometri"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 85,
+   "materi": "Hitung Menghitung",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "submateri": "VDW (Volume, Debit, Waktu)",
+   "catatan": "Soal tidak menyatakan apakah pengisian berhenti saat air dipompa."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 86,
+   "materi": "Soal Cerita",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Aljabar"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 87,
+   "materi": "Soal Cerita",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Diagram Venn"
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 88,
+   "materi": "Hitung Menghitung",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "submateri": "Geometri",
+   "catatan": "Sudut x di titik D tidak tampak di gambar; kunci diambil dari ketaksamaan."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 89,
+   "materi": "Komparasi Kuantitatif",
+   "kunci": "A",
+   "status": "kunci-janggal",
+   "submateri": "Geometri",
+   "catatan": "Opsi kunci salah tulis; urutan di pembahasan tidak persis sama dengan opsi mana pun."
+  },
+  {
+   "subtes": "kuantitatif",
+   "nomor": 90,
+   "materi": "Hitung Menghitung",
+   "kunci": "D",
+   "status": "kunci-janggal",
+   "submateri": "Geometri",
+   "catatan": "Kunci D bernilai 50, tetapi pembahasan menghasilkan 30, yaitu opsi B."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 1,
+   "materi": "Verbal Silogisme",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Logika Kuantor"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 2,
+   "materi": "Verbal Silogisme",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "submateri": "Logika Kuantor",
+   "catatan": "Opsi C juga benar jika memakai premis pertama saja."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 3,
+   "materi": "Verbal Silogisme",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "submateri": "Logika Kuantor",
+   "catatan": "Opsi C dan D sama persis."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 4,
+   "materi": "Verbal Silogisme",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Logika Kuantor"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 5,
+   "materi": "Verbal Silogisme",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Logika Kuantor"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 6,
+   "materi": "Verbal Silogisme",
+   "kunci": "B",
+   "status": "ok",
+   "submateri": "Bentuk Ekuivalen dan Ingkaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 7,
+   "materi": "Verbal Silogisme",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Bentuk Ekuivalen dan Ingkaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 8,
+   "materi": "Verbal Silogisme",
+   "kunci": "E",
+   "status": "ok",
+   "submateri": "Bentuk Ekuivalen dan Ingkaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 9,
+   "materi": "Verbal Silogisme",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bentuk Ekuivalen dan Ingkaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 10,
+   "materi": "Verbal Silogisme",
+   "kunci": "C",
+   "status": "ok",
+   "submateri": "Bentuk Ekuivalen dan Ingkaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 11,
+   "materi": "Verbal Silogisme",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "submateri": "Periksa Kebenaran",
+   "catatan": "Kunci bergantung pada alasan di luar bentuk logika."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 12,
+   "materi": "Verbal Silogisme",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Periksa Kebenaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 13,
+   "materi": "Verbal Silogisme",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Periksa Kebenaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 14,
+   "materi": "Verbal Silogisme",
+   "kunci": "A",
+   "status": "ok",
+   "submateri": "Periksa Kebenaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 15,
+   "materi": "Verbal Silogisme",
+   "kunci": "D",
+   "status": "ok",
+   "submateri": "Periksa Kebenaran"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 16,
+   "materi": "Verbal Analitis",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 17,
+   "materi": "Verbal Analitis",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 18,
+   "materi": "Verbal Analitis",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 19,
+   "materi": "Verbal Analitis",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 20,
+   "materi": "Verbal Analitis",
+   "kunci": "E",
+   "status": "kunci-janggal",
+   "catatan": "Posisi tengah hanya tunggal bila R tepat di kiri S; soal tidak menyatakannya."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 21,
+   "materi": "Verbal Analitis",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 22,
+   "materi": "Verbal Analitis",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Bergantung pada data yang tidak terbaca di teks."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 23,
+   "materi": "Verbal Analitis",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Bergantung pada data yang tidak terbaca di teks."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 24,
+   "materi": "Verbal Analitis",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 25,
+   "materi": "Verbal Analitis",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 26,
+   "materi": "Verbal Analitis",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 27,
+   "materi": "Verbal Analitis",
+   "kunci": "A",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 28,
+   "materi": "Verbal Analitis",
+   "kunci": "B",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 29,
+   "materi": "Verbal Analitis",
+   "kunci": "C",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 30,
+   "materi": "Verbal Analitis",
+   "kunci": "D",
+   "status": "ok"
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 31,
+   "materi": "Rotasi Kubus",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 32,
+   "materi": "Rotasi Kubus",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 33,
+   "materi": "Rotasi Kubus",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 34,
+   "materi": "Rotasi Kubus",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 35,
+   "materi": "Rotasi Kubus",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 36,
+   "materi": "Visualisasi Kubus",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 37,
+   "materi": "Visualisasi Kubus",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 38,
+   "materi": "Visualisasi Kubus",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 39,
+   "materi": "Visualisasi Kubus",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 40,
+   "materi": "Visualisasi Kubus",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 41,
+   "materi": "Jaring-jaring Kubus",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 42,
+   "materi": "Jaring-jaring Kubus",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 43,
+   "materi": "Jaring-jaring Kubus",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 44,
+   "materi": "Jaring-jaring Kubus",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 45,
+   "materi": "Jaring-jaring Kubus",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 46,
+   "materi": "Kotak 3x3",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 47,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 48,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 49,
+   "materi": "Kotak 3x3",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 50,
+   "materi": "Kotak 3x3",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 51,
+   "materi": "Kotak 3x3",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 52,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 53,
+   "materi": "Kotak 3x3",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 54,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 55,
+   "materi": "Kotak 3x3",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 56,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 57,
+   "materi": "Kotak 3x3",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 58,
+   "materi": "Kotak 3x3",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 59,
+   "materi": "Kotak 3x3",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 60,
+   "materi": "Kotak 3x3",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 61,
+   "materi": "The Next Box",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 62,
+   "materi": "The Next Box",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 63,
+   "materi": "The Next Box",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 64,
+   "materi": "The Next Box",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 65,
+   "materi": "The Next Box",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 66,
+   "materi": "The Next Box",
+   "kunci": "E",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 67,
+   "materi": "The Next Box",
+   "kunci": "A",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 68,
+   "materi": "The Next Box",
+   "kunci": "B",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 69,
+   "materi": "The Next Box",
+   "kunci": "C",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  },
+  {
+   "subtes": "penalaran",
+   "nomor": 70,
+   "materi": "The Next Box",
+   "kunci": "D",
+   "status": "perlu-cek",
+   "catatan": "Gambar belum terbaca, kunci belum bisa diperiksa."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+  "versi": 2,
+  "diperbarui": "2026-11-05",
+  "nama": "TPA Bappenas 2026",
+  "section": "Tes Potensi Akademik",
+  "soalPerPaket": 250,
+  "menitPerPaket": 180,
+  "paketTarget": 5,
+  "tingkat": { "mudah": 30, "sedang": 50, "sulit": 20 },
+  "profil": [
+    {
+      "kode": "10to5latol", "nama": "10 tryout + 5 latol", "aktif": true,
+      "susunan": [
+        { "profil": "tryout", "jumlah": 10, "awalan": "TO", "nama": "Tryout" },
+        { "profil": "latol", "jumlah": 5, "awalan": "LT", "nama": "Latol" }
+      ]
+    },
+    { "kode": "tryout", "nama": "Tryout lengkap", "aktif": true },
+    {
+      "kode": "latol", "nama": "Latol 50 soal", "aktif": true,
+      "soal": { "verbal": 18, "kuantitatif": 18, "penalaran": 14 },
+      "menit": { "verbal": 12, "kuantitatif": 12, "penalaran": 12 },
+      "kuota": {
+        "verbal/sinonim": 6, "verbal/antonim": 3, "verbal/analogi": 4, "verbal/bacaan/bacaan-pendek": 5,
+        "kuantitatif/hitung": 5, "kuantitatif/deret": 5, "kuantitatif/komparasi": 5, "kuantitatif/cerita": 3,
+        "penalaran/silogisme": 3, "penalaran/analitis": 3, "penalaran/rotasi-kubus": 1, "penalaran/visualisasi-kubus": 1, "penalaran/jaring-kubus": 1, "penalaran/kotak-3x3": 3, "penalaran/next-box": 2
+      }
+    },
+    { "kode": "latihan-bebas", "nama": "Latihan bebas", "aktif": true }
+  ],
+  "subtes": [
+    {
+      "kode": "verbal",
+      "nama": "Verbal",
+      "soal": 90,
+      "menit": 60,
+      "skalaSkor": [20, 80],
+      "materi": [
+        { "kode": "sinonim", "nama": "Sinonim", "soal": 35, "sumber": "ai", "rentang": [1, 35], "labelFr": "PADANAN KATA", "submateri": [] },
+        { "kode": "antonim", "nama": "Antonim", "soal": 15, "sumber": "ai", "rentang": [36, 50], "labelFr": "LAWAN KATA", "submateri": [] },
+        {
+          "kode": "analogi", "nama": "Analogi", "soal": 25, "sumber": "ai", "rentang": [51, 75], "labelFr": "ANALOGI KATA",
+          "submateri": [
+            { "kode": "lengkapi-pasangan", "nama": "Lengkapi pasangan", "soal": 13 },
+            { "kode": "pilih-pasangan", "nama": "Pilih pasangan", "soal": 12 }
+          ]
+        },
+        {
+          "kode": "bacaan", "nama": "Pemahaman Bacaan", "soal": 15, "sumber": "ai", "rentang": [76, 90], "labelFr": "BACAAN",
+          "submateri": [
+            { "kode": "bacaan-pendek", "nama": "Bacaan pendek", "soal": 5, "bacaan": 1 },
+            { "kode": "bacaan-panjang", "nama": "Bacaan panjang", "soal": 10, "bacaan": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "kode": "kuantitatif",
+      "nama": "Kuantitatif",
+      "soal": 90,
+      "menit": 60,
+      "skalaSkor": [20, 80],
+      "materi": [
+        {
+          "kode": "hitung", "nama": "Hitung Menghitung", "soal": 25, "sumber": "variasi", "rentang": [1, 25], "labelFr": "Hitung Berhitung",
+          "submateri": [
+            { "kode": "berhitung", "nama": "Berhitung", "soal": 7 },
+            { "kode": "analitis", "nama": "Analitis", "soal": 6 },
+            { "kode": "aljabar", "nama": "Aljabar", "soal": 4 },
+            { "kode": "persamaan", "nama": "Persamaan", "soal": 2 },
+            { "kode": "geometri", "nama": "Geometri", "soal": 2 },
+            { "kode": "fungsi", "nama": "Fungsi", "soal": 1 },
+            { "kode": "operasi-biner", "nama": "Operasi Biner", "soal": 1 },
+            { "kode": "jkw", "nama": "JKW (Jarak, Kecepatan, Waktu)", "soal": 1 },
+            { "kode": "vdw", "nama": "VDW (Volume, Debit, Waktu)", "soal": 1 }
+          ]
+        },
+        {
+          "kode": "deret", "nama": "Deret Bilangan", "soal": 25, "sumber": "variasi", "rentang": [26, 50], "labelFr": "Deret Bilangan",
+          "submateri": [
+            { "kode": "deret-angka", "nama": "Deret Angka", "soal": 17 },
+            { "kode": "matriks-deret", "nama": "Matriks Deret", "soal": 6 },
+            { "kode": "deret-non-angka", "nama": "Deret Non-Angka", "soal": 2 }
+          ]
+        },
+        {
+          "kode": "komparasi", "nama": "Komparasi Kuantitatif", "soal": 25, "sumber": "variasi", "rentang": [51, 75], "labelFr": "Komparasi Kuantitatif",
+          "submateri": [
+            { "kode": "perbandingan", "nama": "Perbandingan Kuantitatif", "soal": 10 },
+            { "kode": "pertidaksamaan", "nama": "Pertidaksamaan", "soal": 7 },
+            { "kode": "geometri-komparasi", "nama": "Geometri", "soal": 6 },
+            { "kode": "analitis-perbandingan", "nama": "Analitis - Perbandingan", "soal": 1 },
+            { "kode": "rasio", "nama": "Rasio", "soal": 1 }
+          ]
+        },
+        {
+          "kode": "cerita", "nama": "Soal Cerita", "soal": 15, "sumber": "variasi", "rentang": [76, 90], "labelFr": "Soal Cerita",
+          "submateri": [
+            { "kode": "aritmatika-sosial", "nama": "Aritmatika Sosial", "soal": 5 },
+            { "kode": "diagram-venn", "nama": "Diagram Venn", "soal": 4 },
+            { "kode": "geometri-cerita", "nama": "Geometri", "soal": 4 },
+            { "kode": "aljabar-cerita", "nama": "Aljabar", "soal": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "kode": "penalaran",
+      "nama": "Penalaran",
+      "soal": 70,
+      "menit": 60,
+      "skalaSkor": [20, 80],
+      "materi": [
+        {
+          "kode": "silogisme", "nama": "Verbal Silogisme", "soal": 15, "sumber": "variasi", "rentang": [1, 15], "labelFr": "PENALARAN LOGIS",
+          "submateri": [
+            { "kode": "logika-kuantor", "nama": "Logika Kuantor", "soal": 5 },
+            { "kode": "ekuivalen-ingkaran", "nama": "Bentuk Ekuivalen dan Ingkaran", "soal": 5 },
+            { "kode": "periksa-kebenaran", "nama": "Periksa Kebenaran", "soal": 5 }
+          ]
+        },
+        { "kode": "analitis", "nama": "Verbal Analitis", "soal": 15, "sumber": "variasi", "rentang": [16, 30], "labelFr": "PENALARAN ANALITIS", "submateri": [] },
+        { "kode": "rotasi-kubus", "nama": "Rotasi Kubus", "soal": 5, "sumber": "figural", "rentang": [31, 35], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
+        { "kode": "visualisasi-kubus", "nama": "Visualisasi Kubus", "soal": 5, "sumber": "figural", "rentang": [36, 40], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
+        { "kode": "jaring-kubus", "nama": "Jaring-jaring Kubus", "soal": 5, "sumber": "figural", "rentang": [41, 45], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
+        { "kode": "kotak-3x3", "nama": "Kotak 3x3", "soal": 15, "sumber": "figural", "rentang": [46, 60], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR", "submateri": [] },
+        { "kode": "next-box", "nama": "The Next Box", "soal": 10, "sumber": "figural", "rentang": [61, 70], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR", "submateri": [] }
+      ]
+    }
+  ]
+}

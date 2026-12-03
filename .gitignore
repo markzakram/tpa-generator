@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+output/
+references/
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+__pycache__/

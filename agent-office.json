@@ -1,0 +1,92 @@
+{
+  "_keterangan": "Daftar pekerjaan tanpa token untuk Agent Office (operator TPA Generator). Meniru script di package.json. Kalau script atau opsi project berubah, sesuaikan file ini. Pemanggilan AI berbayar (npm run ai -- buat, ambil, qc) sengaja tidak didaftarkan.",
+  "nama": "TPA Generator",
+  "pekerjaan": [
+    {
+      "id": "aplikasi",
+      "judul": "Buka TPA Generator",
+      "singkat": "Buka TPA Generator",
+      "jenis": "aplikasi",
+      "prioritas": 2,
+      "kata_kunci": ["tpa generator", "generator tpa", "jagotpa", "jago tpa", "tpa", "bappenas", "aplikasi", "buka", "jalankan", "nyalakan", "dev"],
+      "wajib_salah_satu": ["buka tpa generator", "jalankan tpa generator", "nyalakan tpa generator", "buka generator tpa", "buka aplikasi tpa", "buka jagotpa"],
+      "perintah": ["npm", "run", "dev"],
+      "gagal": "(Another next dev [^\\r\\n]+)|Error: ([^\\r\\n]+)",
+      "catatan": ["sama dengan npm run dev; alamat biasanya http://localhost:3000"]
+    },
+    {
+      "id": "generate",
+      "judul": "Generate 10 tryout + 5 latol TPA",
+      "singkat": "Generate paket TPA",
+      "kata_kunci": ["generate", "buat", "paket", "tryout", "latol", "ekspor", "siadu"],
+      "wajib_salah_satu": ["generate tpa", "buat paket tpa", "generate paket tpa", "ekspor paket tpa"],
+      "perintah": ["npm", "run", "generate", "--", "--seed", "JAGOTPA-2026"],
+      "catatan": ["menulis output/batch-<seed>-10to5latol/ berisi Word SiAdu, naskah, kunci, CSV, JSON, dan laporan", "gagal bila stok kurang; opsi lain: --paket N untuk tryout saja, --profil latol --paket N untuk latol saja, --izinkan-kurang, --tanpa-naskah"],
+      "hasil": "^(?:RINGKASAN|BERKAS) -> (.+)$",
+      "gagal": "^GAGAL -> (.+)$"
+    },
+    {
+      "id": "imporfr",
+      "judul": "Impor ulang soal FR TPA",
+      "singkat": "Impor FR TPA",
+      "kata_kunci": ["impor", "import", "fr", "field report", "indeks"],
+      "wajib_salah_satu": ["impor fr", "import fr", "impor ulang fr", "impor soal fr"],
+      "perintah": ["npm", "run", "impor:fr"],
+      "catatan": ["membaca references/fr/verbal-penalaran.md dan references/fr/kuantitatif.pdf", "menulis data/fr-indeks.json, data/fr-sidik.json, dan data/fr-sumber.json"],
+      "hasil": "^(?:RINGKASAN|BERKAS) -> (.+)$"
+    },
+    {
+      "id": "verify",
+      "judul": "Periksa seluruh mesin soal TPA",
+      "singkat": "Periksa TPA",
+      "kata_kunci": ["periksa", "cek", "verify", "verifikasi", "blueprint", "kuota", "famili", "figural"],
+      "wajib_salah_satu": ["periksa tpa", "cek tpa", "verify tpa", "verifikasi tpa", "cek blueprint tpa"],
+      "perintah": ["npm", "run", "verify"],
+      "catatan": ["menjalankan verify:blueprint, verify:fr, verify:famili, verify:figural, verify:ai, verify:telaah, dan verify:rakit", "verify:ai memakai model tiruan, tanpa token"],
+      "hasil": "^RINGKASAN -> (.+)$",
+      "gagal": "^GAGAL\\s+(.+)$"
+    },
+    {
+      "id": "stok",
+      "judul": "Ukur stok soal variasi dan figural TPA",
+      "singkat": "Ukur stok TPA",
+      "kata_kunci": ["stok", "kapasitas", "ukur"],
+      "wajib_salah_satu": ["ukur stok tpa", "cek stok tpa", "stok soal tpa"],
+      "perintah": ["npm", "run", "stok"],
+      "catatan": ["menulis data/stok-famili.json"],
+      "hasil": "^(?:RINGKASAN|BERKAS) -> (.+)$"
+    },
+    {
+      "id": "ai-status",
+      "judul": "Lihat status soal Verbal AI TPA",
+      "singkat": "Status Verbal TPA",
+      "kata_kunci": ["status", "verbal", "ai", "draf", "sinonim", "antonim", "analogi", "bacaan"],
+      "wajib_salah_satu": ["status verbal tpa", "status ai tpa", "stok verbal tpa"],
+      "perintah": ["npm", "run", "ai", "--", "status"],
+      "catatan": ["hanya membaca data/ai-draf.json dan data/ai-disetujui.json, tanpa memanggil API"],
+      "hasil": "^RINGKASAN -> (.+)$",
+      "gagal": "^GAGAL -> (.+)$"
+    },
+    {
+      "id": "kosakata",
+      "judul": "Susun ulang calon kata uji TPA",
+      "singkat": "Susun kosakata TPA",
+      "kata_kunci": ["kosakata", "kata uji", "kbbi", "sinonim", "antonim"],
+      "wajib_salah_satu": ["susun kosakata tpa", "kosakata tpa", "kata uji tpa"],
+      "perintah": ["npm", "run", "kosakata"],
+      "catatan": ["membaca KBBI Generator/public/data/kbbi-soal.json dan Scrape KBBI/data/kbbi.db", "menulis references/ai/kosakata.json"],
+      "hasil": "^(?:RINGKASAN|BERKAS) -> (.+)$"
+    },
+    {
+      "id": "telaah-status",
+      "judul": "Lihat status telaah contoh TPA",
+      "singkat": "Status telaah TPA",
+      "kata_kunci": ["telaah", "penelaah", "contoh", "keputusan"],
+      "wajib_salah_satu": ["status telaah tpa", "hasil telaah tpa"],
+      "perintah": ["npm", "run", "telaah", "--", "status"],
+      "catatan": ["membaca data/telaah.json; untuk menerapkan keputusan: npm run telaah -- impor <berkas>"],
+      "hasil": "^RINGKASAN -> (.+)$",
+      "gagal": "^GAGAL -> (.+)$"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "tpa-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Generator paket tryout dan latihan TPA Bappenas 2026 untuk JagoTPA.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "impor:fr": "python -I scripts/impor-fr.py",
+    "verify": "npm run verify:blueprint && npm run verify:fr && npm run verify:famili && npm run verify:figural && npm run verify:ai && npm run verify:telaah && npm run verify:rakit",
+    "verify:telaah": "tsx scripts/verify-telaah.ts",
+    "telaah": "tsx scripts/telaah.ts",
+    "verify:figural": "tsx scripts/verify-figural.ts 60",
+    "verify:ai": "tsx scripts/verify-ai.ts",
+    "ai": "tsx scripts/ai.ts",
+    "kosakata": "python -I scripts/kosakata.py",
+    "verify:blueprint": "tsx scripts/verify-blueprint.ts",
+    "verify:fr": "tsx scripts/verify-fr.ts",
+    "verify:famili": "tsx scripts/verify-famili.ts 120",
+    "stok": "tsx scripts/ukur-stok.ts 200",
+    "generate": "tsx scripts/generate.ts",
+    "verify:rakit": "tsx scripts/verify-rakit.ts",
+    "verify:ekspor": "python -I scripts/verify_ekspor.py output/batch-JAGOTPA-2026-10to5latol"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "docx": "^9.15.2",
+    "fflate": "^0.8.3",
+    "katex": "^0.16.47",
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

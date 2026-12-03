@@ -1,0 +1,1736 @@
+{
+ "putaran": {
+  "1": {
+   "versi": 1,
+   "seed": "P1",
+   "putaran": 1,
+   "diekspor": "2026-11-05T12:00:00.000Z",
+   "keputusan": {
+    "AI-sinonim-b6a2c3f29537": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-a0ad720ec338": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-sesi-pilot"
+    },
+    "AI-sinonim-270e905a383a": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-4da831d2101c": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-6aa697fbfd83": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-29cba86e9a8b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-29a30fb27e75": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-ed04b05941d3": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5",
+     "catatan": "Pembahasan keliru: kalimat 'Bentuk turunannya, perbatasan' tidak tepat untuk kata uji PERINGGAN."
+    },
+    "AI-sinonim-0deda3308763": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-e9456008ae18": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-c2027851cfcc": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-d4af4fcde5b9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-sesi-pilot"
+    },
+    "AI-antonim-0c9b023cb2dc": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5",
+     "catatan": "Lolos. Semua pengecoh berupa sinonim kata uji, jadi soal cukup mudah."
+    },
+    "AI-antonim-6fcf109a20f1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-dcfa8d00569b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-86c23b5225be": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-ac002dc38c7b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-694e165f7377": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-548821b67d5e": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-sesi-pilot"
+    },
+    "AI-antonim-895d552fc3b4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-sesi-pilot"
+    },
+    "AI-analogi-412f6ad2fa65": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-e4dfe19d00dd": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-800a5bdf6634": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-41004011877e": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-a3b632920d5c": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-e4245b64ed50": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-47d064f4dd07": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-55062494ab2d": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5",
+     "catatan": "'vitamin d' salah tulis akibat penyeragaman huruf, dan kata 'kekurangan' hanya ada pada kunci sehingga kunci mudah ditebak."
+    },
+    "AI-analogi-9110a44e0971": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-0a7f4aba5fe0": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-22ac4c2f8298": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-7c225b6f7028": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-f785695f02b4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-ccd07e6e5e11": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-471270e3f153": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-b174332b50a1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-48c2f9e81608": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-68a87850de17": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-afec361cb8a2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-d20e0a6c453c": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "T-hitung-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-jkw-susul"
+    },
+    "T-hitung-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-komposisi",
+     "catatan": "Lolos. Label sulit terlalu tinggi, famili diturunkan ke mudah dan sedang."
+    },
+    "T-hitung-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-jkw-rata"
+    },
+    "T-hitung-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-akar-gabung"
+    },
+    "T-hitung-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-jarak-akar",
+     "catatan": "Lolos. Alasan opsi D kurang tepat, tetapi kunci benar."
+    },
+    "T-hitung-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-vdw-dua-pipa",
+     "catatan": "Lolos. Label sulit terlalu tinggi untuk angka sesederhana ini."
+    },
+    "T-hitung-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-vdw-pompa"
+    },
+    "T-hitung-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-pythagoras"
+    },
+    "T-hitung-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-berurutan",
+     "catatan": "Lolos. Alasan opsi D kurang tepat, tetapi kunci benar."
+    },
+    "T-hitung-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "hitung",
+     "asal": "hitung-persen-berantai"
+    },
+    "T-deret-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-jumlah-bertanda"
+    },
+    "T-deret-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-dua-berikutnya"
+    },
+    "T-deret-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "matriks-jumlah"
+    },
+    "T-deret-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-dua-larik"
+    },
+    "T-deret-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-unsur-pertama"
+    },
+    "T-deret-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-huruf-angka"
+    },
+    "T-deret-7": {
+     "keputusan": "tolak",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-selang-tambah-kali",
+     "kunciSalah": true,
+     "catatan": "Kunci salah. Barisan 3, 4, 8, 10, 20, 23 berpola +1, x2, +2, x2, +3, sehingga suku berikutnya 46, bukan 27. Pemeriksa otomatis lolos karena mengulang logika pembuatnya. Famili dan pemeriksanya diperbaiki, dan penyelesai deret mandiri ditambahkan."
+    },
+    "T-deret-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "matriks-kali"
+    },
+    "T-deret-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "matriks-tambah"
+    },
+    "T-deret-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-pecahan-selang"
+    },
+    "T-komparasi-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-sisi-ketiga"
+    },
+    "T-komparasi-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-rantai"
+    },
+    "T-komparasi-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-rasio-banding"
+    },
+    "T-komparasi-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-eksponen"
+    },
+    "T-komparasi-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-linear-rentang"
+    },
+    "T-komparasi-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-persen-banding"
+    },
+    "T-komparasi-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-garis-tinggi"
+    },
+    "T-komparasi-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-kuadrat-kecuali"
+    },
+    "T-komparasi-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-sudut-sisi"
+    },
+    "T-komparasi-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "komparasi",
+     "asal": "komparasi-banding-pecahan"
+    },
+    "T-cerita-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-tiang-keliling"
+    },
+    "T-cerita-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-persegi-panjang"
+    },
+    "T-cerita-3": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-rata-ulangan",
+     "catatan": "Rata-rata 112 dan nilai 192 tidak wajar untuk nilai ulangan. Famili diperbaiki agar nilai paling tinggi 100."
+    },
+    "T-cerita-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-venn-irisan"
+    },
+    "T-cerita-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-bagi-kue"
+    },
+    "T-cerita-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-venn-satu"
+    },
+    "T-cerita-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-venn-tepat-dua"
+    },
+    "T-cerita-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-harga-label"
+    },
+    "T-cerita-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-persegi-bertambah"
+    },
+    "T-cerita-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "cerita",
+     "asal": "cerita-naik-diskon"
+    },
+    "T-silogisme-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-ekuivalen"
+    },
+    "T-silogisme-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-periksa"
+    },
+    "T-silogisme-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-kuantor"
+    },
+    "T-silogisme-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-ekuivalen"
+    },
+    "T-silogisme-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-periksa"
+    },
+    "T-silogisme-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-kuantor"
+    },
+    "T-silogisme-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-ekuivalen"
+    },
+    "T-silogisme-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-periksa"
+    },
+    "T-silogisme-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-kuantor"
+    },
+    "T-silogisme-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "silogisme",
+     "asal": "silogisme-ekuivalen"
+    },
+    "T-analitis-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-jadwal"
+    },
+    "T-analitis-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-duduk"
+    },
+    "T-analitis-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-kelompok"
+    },
+    "T-analitis-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-seleksi",
+     "catatan": "Lolos. Label sulit terlalu tinggi untuk dua ketentuan."
+    },
+    "T-analitis-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-kota"
+    },
+    "T-analitis-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-matkul"
+    },
+    "T-analitis-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-urutan"
+    },
+    "T-analitis-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-jadwal"
+    },
+    "T-analitis-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-duduk"
+    },
+    "T-analitis-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "analitis",
+     "asal": "analitis-kelompok"
+    },
+    "T-rotasi-kubus-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-rotasi-kubus-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "rotasi-kubus",
+     "asal": "kubus-rotasi"
+    },
+    "T-visualisasi-kubus-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-5": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi",
+     "catatan": "Kubus ketiga sama kedudukannya dengan kubus kedua, jadi jawaban tinggal disalin. Famili diperbaiki agar kedudukan itu ditolak."
+    },
+    "T-visualisasi-kubus-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-visualisasi-kubus-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "visualisasi-kubus",
+     "asal": "kubus-visualisasi"
+    },
+    "T-jaring-kubus-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-jaring-kubus-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "jaring-kubus",
+     "asal": "kubus-jaring"
+    },
+    "T-kotak-3x3-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-distribusi"
+    },
+    "T-kotak-3x3-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-posisi"
+    },
+    "T-kotak-3x3-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-atribut"
+    },
+    "T-kotak-3x3-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-gabung"
+    },
+    "T-kotak-3x3-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-distribusi"
+    },
+    "T-kotak-3x3-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-posisi"
+    },
+    "T-kotak-3x3-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-atribut",
+     "catatan": "Lolos. Semua opsi hanya berbeda pada arah panah, jadi lebih mudah dari labelnya."
+    },
+    "T-kotak-3x3-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-gabung"
+    },
+    "T-kotak-3x3-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-distribusi"
+    },
+    "T-kotak-3x3-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "kotak-3x3",
+     "asal": "kotak-posisi"
+    },
+    "T-next-box-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-corak-putar"
+    },
+    "T-next-box-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-atribut"
+    },
+    "T-next-box-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-jumlah-ukuran",
+     "catatan": "Lolos. Panah sedikit menimpa bintang, tetapi tetap terbaca."
+    },
+    "T-next-box-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-corak-ganti"
+    },
+    "T-next-box-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-corak-putar"
+    },
+    "T-next-box-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-atribut"
+    },
+    "T-next-box-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-jumlah-ukuran"
+    },
+    "T-next-box-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-corak-ganti"
+    },
+    "T-next-box-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-corak-putar",
+     "catatan": "Lolos. Jawaban sama dengan kotak pertama karena periode pola 4."
+    },
+    "T-next-box-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "penalaran",
+     "materi": "next-box",
+     "asal": "next-atribut"
+    }
+   }
+  },
+  "2": {
+   "versi": 1,
+   "seed": "P2",
+   "putaran": 2,
+   "diekspor": "2026-11-05T12:00:00.000Z",
+   "keputusan": {
+    "T-deret-1": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-rasio-berulang"
+    },
+    "T-deret-2": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-bagi-tambah"
+    },
+    "T-deret-3": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "matriks-tambah"
+    },
+    "T-deret-4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-selang-tambah-kali"
+    },
+    "T-deret-5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-selisih-dikali"
+    },
+    "T-deret-6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-huruf-angka"
+    },
+    "T-deret-7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-jumlah-bertanda"
+    },
+    "T-deret-8": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-romawi"
+    },
+    "T-deret-9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "deret-tiga-larik"
+    },
+    "T-deret-10": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T12:00:00.000Z",
+     "subtes": "kuantitatif",
+     "materi": "deret",
+     "asal": "matriks-kali"
+    }
+   }
+  },
+  "3": {
+   "versi": 1,
+   "seed": "P3-stok-10to5",
+   "putaran": 3,
+   "diekspor": "2026-11-05T15:00:00.000Z",
+   "keputusan": {
+    "AI-sinonim-c0e585dc8cc0": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-60efb3477698": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-eb456be0d280": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-b3288dd477ec": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-c5f246435844": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-d028cc793001": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-3f302998643a": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5",
+     "catatan": "Lolos. Makna benak sebagai sumsum jarang dikenal, jadi label mudah terlalu rendah."
+    },
+    "AI-sinonim-89aa458d173a": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-008126c542e0": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-cd32aa9b3e0f": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-afbddc61443e": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-ab66a35f44eb": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-a8f9c13c9afe": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-a9554ca0434d": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-8e9893ba4518": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-bcdce63b510a": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-8c828fef2406": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-e6ed8b8b9d8f": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-c8e74eab13ff": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-antonim-da60e00004f6": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "antonim",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-4439a6ecbc03": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-e5300e61f822": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-1ecba12c1d50": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-73b0f90ad8c7": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5",
+     "catatan": "Istilah 'Abatoir' tidak baku. KBBI menulis 'abatoar'."
+    },
+    "AI-analogi-616626944a6d": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-0d1b9e97f125": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-f616006dd975": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-ac247e323b5b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5",
+     "catatan": "Lolos. Pasangan Bioskop : Menonton juga dipakai soal lain, dan perakit kini mencegahnya berada dalam satu paket."
+    },
+    "AI-analogi-e1716abbc64b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-analogi-acffa9752f2b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "analogi",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-56f2def36c26": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-1ab73733e1ca": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-1f4d21f2fbbc": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-1c3ebf68575a": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-8286610e793b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-ab5fc91862c4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-d3e0d0eeb140": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-1e98ecd04fc5": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-7da47a8d6497": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-e0ad2ab8bdd4": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-5e0cd6d81d39": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5",
+     "catatan": "Lolos. Nama tokoh pada teks ini sama dengan teks lain, dan namanya dirapikan."
+    },
+    "AI-bacaan-488449c5d60b": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-b41aef0ace00": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-a61f186c2dc7": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-fe23256a7adf": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-688759b8c02c": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-7db699e460d9": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-c77779104582": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-f045c0e9475e": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-bacaan-8916ef0b7a4f": {
+     "keputusan": "lolos",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "bacaan",
+     "asal": "claude-opus-5-5"
+    },
+    "AI-sinonim-2e38283222d3": {
+     "keputusan": "revisi",
+     "oleh": "Claude",
+     "pada": "2026-11-05T15:00:00.000Z",
+     "subtes": "verbal",
+     "materi": "sinonim",
+     "asal": "claude-opus-5-5",
+     "catatan": "Temuan simulasi. Jahil juga dipakai untuk makna usil, dan 'usil' ada di opsi, jadi jawabannya bisa dua."
+    }
+   }
+  }
+ }
+}

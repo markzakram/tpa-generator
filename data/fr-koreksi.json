@@ -1,0 +1,38 @@
+{
+  "_keterangan": "Status audit FR dari pemeriksaan manual 4 November 2026. Menimpa hasil pemeriksaan otomatis saat npm run impor:fr dijalankan. Catatan tidak boleh memuat teks soal FR.",
+  "koreksi": [
+    { "subtes": "verbal", "nomor": 5, "status": "kunci-janggal", "catatan": "Makna KBBI adalah 'telah merah'; tidak ada opsi yang cocok." },
+    { "subtes": "verbal", "nomor": 8, "status": "ok", "catatan": "Opsi B salah tulis di sumber; kuncinya benar." },
+    { "subtes": "verbal", "nomor": 16, "status": "kunci-janggal", "catatan": "Makna KBBI adalah 'gunung'; kunci berbeda dan tidak ada opsi yang cocok." },
+    { "subtes": "verbal", "nomor": 26, "status": "perlu-cek", "catatan": "Kata uji slang; hubungan kunci bukan sinonim." },
+    { "subtes": "verbal", "nomor": 30, "status": "ok", "catatan": "Penomoran opsi di sumber rusak; kuncinya benar." },
+    { "subtes": "verbal", "nomor": 53, "status": "kunci-janggal", "catatan": "Hubungan di pembahasan tidak cocok dengan kunci; opsi E lebih sesuai." },
+
+    { "subtes": "kuantitatif", "nomor": 2, "status": "kunci-janggal", "catatan": "Kedua rumus sama, sehingga A, B, dan E sama-sama benar. Pembahasan juga salah tanda." },
+    { "subtes": "kuantitatif", "nomor": 3, "status": "tanpa-kunci", "catatan": "Tidak ada baris jawaban; pembahasan mengarah ke B." },
+    { "subtes": "kuantitatif", "nomor": 11, "status": "kunci-janggal", "catatan": "Opsi C, D, dan E sama-sama selalu benar. Sama dengan nomor 56." },
+    { "subtes": "kuantitatif", "nomor": 12, "status": "kunci-janggal", "catatan": "Kunci D, tetapi pembahasan menghasilkan bentuk yang tidak ada di opsi." },
+    { "subtes": "kuantitatif", "nomor": 13, "status": "kunci-janggal", "catatan": "Kunci B bernilai 5, tetapi hasil hitungan 6 dan tidak ada di opsi." },
+    { "subtes": "kuantitatif", "nomor": 26, "status": "perlu-cek", "catatan": "Pola deret tidak konsisten; pembahasan tidak menurunkan aturan." },
+    { "subtes": "kuantitatif", "nomor": 31, "status": "perlu-cek", "catatan": "Soal meminta dua bilangan, tetapi opsi berisi satu bilangan." },
+    { "subtes": "kuantitatif", "nomor": 51, "status": "kunci-janggal", "catatan": "Opsi B dan C sama-sama benar." },
+    { "subtes": "kuantitatif", "nomor": 52, "status": "kunci-janggal", "catatan": "Opsi B dan C sama-sama benar." },
+    { "subtes": "kuantitatif", "nomor": 56, "status": "kunci-janggal", "catatan": "Opsi C, D, dan E sama-sama selalu benar. Sama dengan nomor 11." },
+    { "subtes": "kuantitatif", "nomor": 58, "status": "kunci-janggal", "catatan": "Contoh di pembahasan menunjukkan kunci A tidak selalu benar." },
+    { "subtes": "kuantitatif", "nomor": 60, "status": "perlu-cek", "catatan": "Domain a dan b tidak ditulis di soal." },
+    { "subtes": "kuantitatif", "nomor": 64, "status": "tanpa-kunci", "catatan": "Tidak ada baris jawaban; pembahasan mengarah ke D, dan D tidak berlaku bila P berada di B." },
+    { "subtes": "kuantitatif", "nomor": 71, "status": "kunci-janggal", "catatan": "Opsi A dan B sama-sama benar." },
+    { "subtes": "kuantitatif", "nomor": 79, "status": "kunci-janggal", "catatan": "Kunci A, tetapi pembahasan berakhir pada 100 kali nilainya, yaitu opsi D." },
+    { "subtes": "kuantitatif", "nomor": 85, "status": "perlu-cek", "catatan": "Soal tidak menyatakan apakah pengisian berhenti saat air dipompa." },
+    { "subtes": "kuantitatif", "nomor": 88, "status": "perlu-cek", "catatan": "Sudut x di titik D tidak tampak di gambar; kunci diambil dari ketaksamaan." },
+    { "subtes": "kuantitatif", "nomor": 89, "status": "kunci-janggal", "catatan": "Opsi kunci salah tulis; urutan di pembahasan tidak persis sama dengan opsi mana pun." },
+    { "subtes": "kuantitatif", "nomor": 90, "status": "kunci-janggal", "catatan": "Kunci D bernilai 50, tetapi pembahasan menghasilkan 30, yaitu opsi B." },
+
+    { "subtes": "penalaran", "nomor": 2, "status": "perlu-cek", "catatan": "Opsi C juga benar jika memakai premis pertama saja." },
+    { "subtes": "penalaran", "nomor": 3, "status": "perlu-cek", "catatan": "Opsi C dan D sama persis." },
+    { "subtes": "penalaran", "nomor": 11, "status": "perlu-cek", "catatan": "Kunci bergantung pada alasan di luar bentuk logika." },
+    { "subtes": "penalaran", "nomor": 20, "status": "kunci-janggal", "catatan": "Posisi tengah hanya tunggal bila R tepat di kiri S; soal tidak menyatakannya." },
+    { "subtes": "penalaran", "nomor": 22, "status": "perlu-cek", "catatan": "Bergantung pada data yang tidak terbaca di teks." },
+    { "subtes": "penalaran", "nomor": 23, "status": "perlu-cek", "catatan": "Bergantung pada data yang tidak terbaca di teks." }
+  ]
+}

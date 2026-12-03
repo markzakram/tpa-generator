@@ -1,0 +1,15 @@
+{
+  "label": "Estimasi, belum dikonfirmasi penyelenggara",
+  "batas": [20, 80],
+  "pengali": 10,
+  "subtes": {
+    "verbal": { "mu": 47.15, "sigma": 15.15, "soal": 90 },
+    "kuantitatif": { "mu": 41.99, "sigma": 20.83, "soal": 90 },
+    "penalaran": { "mu": 31.37, "sigma": 11.76, "soal": 70 }
+  },
+  "catatan": [
+    "Rata-rata dan simpangan baku berasal dari perkiraan satu peserta, bukan data resmi.",
+    "Dengan rumus ini, total skor hanya bergerak dari 244 sampai 771.",
+    "Semua soal Kuantitatif benar hanya menghasilkan skor 73 untuk subtes itu."
+  ]
+}
