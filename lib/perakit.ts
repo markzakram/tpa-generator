@@ -58,6 +58,8 @@ const pasanganOpsi = (s: Soal) => (s.materi === 'analogi' ? s.opsi.map((o) => ra
  */
 function kataBentrok(s: Soal, terpakai: ReadonlySet<string>): boolean {
   if (s.asal.kataUji && (terpakai.has(s.asal.kataUji) || terpakai.has(kunciKata(s)))) return true;
+  // Telaah ulang 11 Desember 2026: dua soal analogi berkunci sama dalam satu paket saling membocorkan jawaban.
+  if (s.materi === 'analogi' && terpakai.has(`kunci-analogi:${kunciKata(s)}`)) return true;
   const stem = pasanganStem(s);
   return (!!stem && terpakai.has(`opsi:${stem}`)) || pasanganOpsi(s).some((x) => terpakai.has(`stem:${x}`));
 }
@@ -67,6 +69,7 @@ function catatKata(s: Soal, terpakai: Set<string>) {
     terpakai.add(s.asal.kataUji);
     terpakai.add(kunciKata(s));
   }
+  if (s.materi === 'analogi') terpakai.add(`kunci-analogi:${kunciKata(s)}`);
   const stem = pasanganStem(s);
   if (stem) terpakai.add(`stem:${stem}`);
   for (const x of pasanganOpsi(s)) terpakai.add(`opsi:${x}`);

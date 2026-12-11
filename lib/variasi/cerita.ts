@@ -1,4 +1,4 @@
-import { angkaDari, cocok, drafAngka, famili, fmt, m, mpDari, NAMA, nilaiLatex, p, rp, sama, teksKunci, teksStem, type Famili } from './dasar';
+import { angkaDari, cocok, drafAngka, famili, fmt, m, mpDari, NAMA, nilaiLatex, p, pecahan, rp, sama, teksKunci, teksStem, type Famili } from './dasar';
 
 const dasar = { subtes: 'kuantitatif' as const, materi: 'cerita' };
 
@@ -12,16 +12,29 @@ const naikDiskon = famili({
     const akhir = (100 + naik) * (100 - diskon) / 100;
     const hasil = akhir - 100;
     if (hasil === 0 || !Number.isInteger(hasil * 10)) return null;
+    // Dua kombinasi ini dulu selalu ditolak karena opsinya kembar. Tetap dilewati agar seed lama menghasilkan soal yang sama.
+    if (naik === 50 && (diskon === 10 || diskon === 40)) return null;
     const tulis = (x: number) => (x > 0 ? `Untung ${fmt(x)}%` : `Rugi ${fmt(-x)}%`);
+    const silang = (naik * diskon) / 100;
+    const calon = [
+      { n: naik - diskon, alasan: 'persentase dikurangkan langsung, padahal potongan dihitung dari harga yang sudah naik' },
+      { n: -hasil, alasan: 'untung dan rugi tertukar' },
+      { n: naik - diskon + silang, alasan: `pada ${m(`${naik} - ${diskon} - \\frac{${naik} \\times ${diskon}}{100}`)}, suku ${m(`\\frac{${naik} \\times ${diskon}}{100} = ${fmt(silang)}`)} ditambahkan, padahal seharusnya dikurangkan` },
+      { n: -diskon, alasan: `harga akhir ${fmt(akhir)} dibandingkan dengan harga setelah naik (${100 + naik}), bukan dengan harga pokok (100)` },
+      { n: naik, alasan: 'potongan harga belum diperhitungkan, yang dihitung hanya kenaikannya' },
+      { n: -(diskon + silang), alasan: `kenaikan harga tidak diperhitungkan; besar potongan, yaitu ${diskon}% × ${100 + naik} = ${fmt(diskon + silang)}, dianggap sebagai kerugian` },
+    ];
+    const pengecoh: { teks: string; alasan: string }[] = [];
+    for (const c of calon) {
+      const teks = tulis(c.n);
+      // Opsi 0% tidak bermakna untung atau rugi.
+      if (c.n === 0 || teks === tulis(hasil) || pengecoh.some((x) => x.teks === teks)) continue;
+      pengecoh.push({ teks, alasan: c.alasan });
+    }
     return {
       stem: [p(`Seorang pedagang menaikkan harga barang ${naik}% dari harga pokok. Pada akhir tahun, ia memberi potongan ${diskon}% dari harga yang sudah dinaikkan. Maka pedagang tersebut …`)],
       kunci: tulis(hasil),
-      pengecoh: [
-        { teks: tulis(naik - diskon), alasan: 'persentase dikurangkan langsung, padahal potongan dihitung dari harga yang sudah naik' },
-        { teks: tulis(-hasil), alasan: 'untung dan rugi tertukar' },
-        { teks: tulis(hasil + (hasil > 0 ? 5 : -5)), alasan: 'hasil hitung persentase kurang teliti' },
-        { teks: tulis(hasil + (hasil > 0 ? -2 : 2) || 1), alasan: 'hasil hitung persentase kurang teliti' },
-      ],
+      pengecoh: pengecoh.slice(0, 4),
       konsep: 'Persen berturut-turut dihitung dari harga terbaru, bukan dari harga awal.',
       langkah: ['Misalkan harga pokok 100.', `Setelah naik ${naik}%: ${100 + naik}.`, `Setelah potongan ${diskon}%: ${fmt(akhir)}.`, `Dibanding 100, hasilnya ${tulis(hasil).toLowerCase()}.`],
       caraCepat: 'Misalkan harga pokok 100 agar persentase langsung terbaca.',
@@ -74,17 +87,21 @@ const kembaliSemula = famili({
     const nilai = (a / (a + b)) * 100;
     const benda = r.pick(['sepasang sepatu', 'sebuah tas', 'sebuah jam tangan']);
     const tampil = (n: number) => `${fmt(n, 2)}%`;
+    // Persen yang dibulatkan ditulis dengan tanda kira-kira.
+    const samaDengan = (n: number) => (Math.abs(n * 100 - Math.round(n * 100)) < 1e-6 ? '=' : '≈');
     return drafAngka({
       stem: [p(`Harga ${benda} naik sebesar ${mpDari(a / b)} dari harga semula. Pada masa promo, barang itu didiskon sehingga kembali ke harga semula. Besar diskon yang diberikan adalah …`)],
       nilai, tampil,
       salah: [
         { n: (a / b) * 100, alasan: 'persen kenaikan dianggap sama dengan persen diskon, padahal dasar hitungnya berbeda' },
-        { n: nilai + 5, alasan: 'hasil pembagian kurang teliti' },
-        { n: nilai - 5, alasan: 'hasil pembagian kurang teliti' },
-        { n: (a / (a + b + 1)) * 100, alasan: 'penyebut harga baru tidak dihitung dengan benar' },
+        { n: (b / (a + b)) * 100, alasan: `yang dihitung harga semula sebagai persen dari harga setelah naik, yaitu ${b} dari ${a + b}, bukan besar diskonnya` },
+        { n: a / (a + b), alasan: `pecahan ${mpDari(a / (a + b))} langsung ditulis sebagai persen tanpa dikali 100` },
+        // Diskon 100% atau lebih tidak masuk akal, jadi tidak dipakai.
+        { n: b - a > a ? (a / (b - a)) * 100 : NaN, alasan: `harga setelah naik dihitung ${b} − ${a} = ${b - a} bagian, padahal seharusnya ${b} + ${a} = ${a + b} bagian` },
+        { n: 100 - (a / b) * 100, alasan: `diskon dihitung sebagai 100% dikurangi persen kenaikan ${tampil((a / b) * 100)}` },
       ],
       konsep: 'Diskon dihitung dari harga yang sudah naik.',
-      langkah: [`Misalkan harga semula ${b}. Harga naik menjadi ${a + b}.`, `Diskon yang diperlukan: ${a} dari ${a + b}.`, `Besarnya ${mpDari(a / (a + b))} = ${tampil(nilai)}.`],
+      langkah: [`Misalkan harga semula ${b}. Harga naik menjadi ${a + b}.`, `Diskon yang diperlukan: ${a} dari ${a + b}.`, `Besarnya ${mpDari(a / (a + b))} ${samaDengan(nilai)} ${tampil(nilai)}.`],
       jebakan: 'Naik sekian persen lalu turun dengan persen yang sama tidak kembali ke harga semula.',
     });
   },
@@ -103,12 +120,12 @@ const bungaLipat = famili({
     const k = r.pick([2, 3]);
     const akar = `${k}^{\\frac{1}{${n}}}`;
     return {
-      stem: [p(`Tingkat bunga majemuk pada sebuah bank membuat simpanan menjadi ${k === 2 ? 'dua' : 'tiga'} kali lipat dalam ${n} tahun. Tingkat bunga per tahun bank tersebut adalah …`)],
+      stem: [p(`Tingkat bunga majemuk tahunan pada sebuah bank membuat simpanan menjadi ${k === 2 ? 'dua' : 'tiga'} kali lipat dalam ${n} tahun. Tingkat bunga per tahun bank tersebut adalah …`)],
       kunci: m(`100(${akar} - 1)\\%`),
       pengecoh: [
         { teks: m(`(${akar} - 1)\\%`), alasan: 'hasilnya belum dikali 100 untuk menjadi persen' },
         { teks: m(`100 \\times ${akar}\\%`), alasan: 'modal awal belum dikurangkan' },
-        { teks: m(`\\frac{${100 * (k - 1)}}{${n}}\\%`), alasan: 'rumus bunga tunggal yang dipakai' },
+        { teks: m(`${pecahan(100 * (k - 1), n)}\\%`), alasan: 'rumus bunga tunggal yang dipakai' },
         { teks: m(`100(${k}^{${n}} - 1)\\%`), alasan: 'pangkatnya seharusnya kebalikan dari lama tahun' },
       ],
       konsep: `Bunga majemuk: ${m('A = P(1 + r)^t')}.`,
@@ -143,6 +160,8 @@ const bagiKue = famili({
         { n: sisa1 * (b1 / b2) * 100, alasan: `yang dihitung bagian yang dimakan ${B}` },
         { n: sisa1 * 100, alasan: `bagian yang dimakan ${B} belum dikurangkan` },
         { n: (1 - sisa) * 100, alasan: 'yang dihitung bagian yang sudah dimakan' },
+        { n: (1 - b1 / b2) * 100, alasan: `bagian yang dimakan ${A} tidak diperhitungkan, sehingga sisa dihitung ${m(`1 - ${pecahan(b1, b2)}`)}` },
+        { n: (a1 / a2) * 100, alasan: `yang dihitung bagian yang dimakan ${A}` },
       ],
       konsep: 'Pecahan "dari sisanya" dihitung terhadap sisa, bukan terhadap keseluruhan.',
       langkah: [`Sisa setelah ${A}: ${mpDari(sisa1)}.`, `${B} makan ${mpDari(b1 / b2)} dari ${mpDari(sisa1)}, sehingga sisa ${mpDari(sisa)}.`, `Dalam persen: ${tampil(nilai)}.`],
@@ -172,14 +191,24 @@ const vennSatu = famili({
     const satu = A + B - 2 * both;
     const nilai = tanyaTotal ? total : satu;
     return drafAngka({
-      stem: [p(`Hasil pendataan klub sekolah: anggota klub ${x} ${A} siswa, anggota klub ${y} ${B} siswa, dan ${both} siswa menjadi anggota keduanya. Sebanyak ${none} siswa tidak menjadi anggota kedua klub itu. ${tanyaTotal ? 'Banyak seluruh siswa' : 'Banyak siswa yang menjadi anggota satu klub saja'} adalah …`)],
+      stem: [p(`Hasil pendataan klub sekolah: anggota klub ${x} ${A} siswa, anggota klub ${y} ${B} siswa, dan ${both} siswa menjadi anggota keduanya. Sebanyak ${none} siswa tidak menjadi anggota klub mana pun. ${tanyaTotal ? 'Banyak seluruh siswa' : 'Banyak siswa yang menjadi anggota satu klub saja'} adalah …`)],
       nilai,
-      salah: [
-        { n: A + B + none, alasan: 'siswa yang mengikuti keduanya terhitung dua kali' },
-        { n: A + B - both, alasan: tanyaTotal ? 'siswa yang tidak ikut klub belum dihitung' : 'siswa yang mengikuti keduanya ikut terhitung' },
-        { n: tanyaTotal ? satu : total, alasan: tanyaTotal ? 'yang dihitung siswa yang hanya mengikuti satu klub' : 'yang dihitung seluruh siswa' },
-        { n: A + B, alasan: 'irisan belum dikurangkan' },
-      ],
+      salah: tanyaTotal
+        ? [
+          { n: A + B + none, alasan: `irisan belum dikurangkan, sehingga ${both} siswa anggota kedua klub terhitung dua kali` },
+          { n: A + B - both, alasan: `${none} siswa yang tidak menjadi anggota klub mana pun belum dihitung` },
+          { n: satu, alasan: 'yang dihitung siswa yang hanya menjadi anggota satu klub' },
+          { n: A + B - 2 * both + none, alasan: `irisan dikurangkan dua kali, sehingga ${both} siswa anggota kedua klub tidak terhitung sama sekali` },
+          { n: A + B, alasan: `irisan belum dikurangkan dan ${none} siswa yang tidak menjadi anggota klub mana pun belum dihitung` },
+        ]
+        : [
+          { n: A + B - both, alasan: `${both} siswa anggota kedua klub ikut terhitung` },
+          { n: total, alasan: 'yang dihitung seluruh siswa' },
+          { n: A + B, alasan: `irisan belum dikurangkan, sehingga ${both} siswa anggota kedua klub terhitung dua kali` },
+          { n: A - both, alasan: `yang dihitung hanya siswa yang menjadi anggota klub ${x} saja` },
+          { n: B - both, alasan: `yang dihitung hanya siswa yang menjadi anggota klub ${y} saja` },
+          { n: satu + none, alasan: `${none} siswa yang tidak menjadi anggota klub mana pun ikut dihitung` },
+        ],
       konsep: 'Irisan harus dikurangkan agar tidak terhitung dua kali.',
       langkah: [`Hanya ${x}: ${A} − ${both} = ${A - both}.`, `Hanya ${y}: ${B} − ${both} = ${B - both}.`, tanyaTotal ? `Seluruh siswa: ${A - both} + ${B - both} + ${both} + ${none} = ${total}.` : `Hanya satu klub: ${A - both} + ${B - both} = ${satu}.`],
     });
@@ -202,9 +231,9 @@ const vennTepatDua = famili({
       nilai,
       salah: [
         { n: a + b + c, alasan: 'siswa yang mengikuti dua kegiatan terhitung dua kali' },
-        { n: a + b + c - 2 * k, alasan: 'pengurangannya dihitung dua kali' },
+        { n: a + b + c - 2 * k, alasan: `yang dihitung siswa yang mengikuti tepat satu kegiatan, karena ${k} siswa dikurangkan dua kali` },
         { n: a + b + c + k, alasan: 'siswa yang mengikuti dua kegiatan malah ditambahkan' },
-        { n: nilai - 1, alasan: 'hasil hitung kurang teliti' },
+        { n: k, alasan: 'yang dihitung hanya siswa yang mengikuti dua kegiatan' },
       ],
       konsep: 'Setiap siswa yang mengikuti dua kegiatan terhitung dua kali pada penjumlahan.',
       langkah: [`Jumlah peserta tiap kegiatan: ${a} + ${b} + ${c} = ${a + b + c}.`, `Kurangi kelebihan hitung sebanyak ${k}, sehingga ${nilai} siswa.`],
@@ -230,7 +259,8 @@ const vennIrisan = famili({
         { n: A + B, alasan: 'kedua klub dijumlahkan tanpa mengurangi banyak siswa' },
         { n: T - A, alasan: `yang dihitung siswa yang hanya mengikuti klub ${y}` },
         { n: T - B, alasan: `yang dihitung siswa yang hanya mengikuti klub ${x}` },
-        { n: both + 1, alasan: 'hasil hitung kurang teliti' },
+        { n: Math.min(A, B), alasan: `irisan dianggap sama dengan banyak anggota klub ${A <= B ? x : y}, seolah-olah semua anggotanya juga mengikuti klub ${A <= B ? y : x}` },
+        { n: 2 * T - A - B, alasan: `yang dihitung siswa yang hanya mengikuti satu klub, yaitu ${T - A} + ${T - B}` },
       ],
       konsep: `${m('n(A \\cap B) = n(A) + n(B) - n(A \\cup B)')}.`,
       langkah: [`Jumlah keduanya: ${A} + ${B} = ${A + B}.`, `Kelebihannya dari ${T} adalah irisan: ${A + B} − ${T} = ${both}.`],
@@ -248,9 +278,13 @@ const tiangKeliling = famili({
   ...dasar, submateri: 'geometri-cerita', id: 'cerita-tiang-keliling', kapasitas: 200,
   buat(r) {
     const jarak = r.pick([2, 3, 4, 5, 6, 7, 8]);
-    const pjg = r.int(10, 60), lbr = r.int(8, 40);
+    const pjgAcak = r.int(10, 60), lbrAcak = r.int(8, 40);
+    // Syarat lama dipertahankan agar seed yang dulu sudah menghasilkan soal sah tetap menghasilkan soal yang sama.
+    if ((2 * (pjgAcak + lbrAcak)) % jarak !== 0 || pjgAcak === lbrAcak) return null;
+    // Panjang dan lebar dibulatkan ke atas menjadi kelipatan jarak agar setiap sudut kebun tepat mendapat tiang.
+    const pjg = Math.ceil(pjgAcak / jarak) * jarak, lbr = Math.ceil(lbrAcak / jarak) * jarak;
+    if (pjg === lbr) return null;
     const K = 2 * (pjg + lbr);
-    if (K % jarak !== 0 || pjg === lbr) return null;
     const nilai = K / jarak;
     const nama = r.pick(NAMA);
     return drafAngka({
@@ -259,8 +293,9 @@ const tiangKeliling = famili({
       salah: [
         { n: nilai + 1, alasan: 'rumus garis terbuka dipakai, padahal keliling kebun adalah garis tertutup' },
         { n: K, alasan: 'yang dihitung keliling kebun' },
-        { n: (pjg + lbr) / jarak, alasan: 'keliling dihitung setengah' },
-        { n: Math.round((pjg * lbr) / jarak), alasan: 'luas dipakai, seharusnya keliling' },
+        { n: (pjg + lbr) / jarak, alasan: `keliling dihitung setengah, yaitu ${pjg} + ${lbr} = ${pjg + lbr} m` },
+        { n: (pjg * lbr) / jarak, alasan: 'luas dipakai, seharusnya keliling' },
+        { n: nilai + 4, alasan: 'setiap sisi dihitung sebagai garis terbuka (ditambah satu tiang), sehingga tiang di keempat sudut terhitung dua kali' },
       ],
       konsep: 'Pada garis tertutup, banyak tiang sama dengan keliling dibagi jarak.',
       langkah: [`Keliling: 2 × (${pjg} + ${lbr}) = ${K} m.`, `Banyak tiang: ${K} : ${jarak} = ${nilai}.`],
@@ -285,8 +320,11 @@ const persegiBertambah = famili({
       salah: [
         { n: (s + k) * (s + k), alasan: 'yang dihitung luas persegi setelah diperbesar' },
         { n: tambah, alasan: 'yang dihitung pertambahan luas' },
-        { n: (s + 1) * (s + 1), alasan: 'panjang sisi kurang tepat' },
-        { n: (s - 1) * (s - 1), alasan: 'panjang sisi kurang tepat' },
+        { n: 4 * s * s, alasan: `koefisien 2 pada ${m('2sk')} terlewat, sehingga persamaannya ${m(`${k}s + ${k}^2 = ${tambah}`)} dan sisi yang diperoleh ${2 * s} cm` },
+        // Tanpa mengurangi k², sisi menjadi s + k/2; hanya dipakai bila hasilnya bulat.
+        { n: k % 2 === 0 ? (s + k / 2) ** 2 : NaN, alasan: `${m(`${k}^2`)} belum dikurangkan, sehingga persamaannya ${m(`${2 * k}s = ${tambah}`)} dan sisi yang diperoleh ${s + k / 2} cm` },
+        { n: s, alasan: 'yang dihitung panjang sisi, belum dikuadratkan' },
+        { n: 4 * s, alasan: 'yang dihitung keliling persegi semula, bukan luasnya' },
       ],
       konsep: `${m('(s + k)^2 - s^2 = 2sk + k^2')}.`,
       langkah: [`${m(`2s \\times ${k} + ${k}^2 = ${tambah}`)}.`, `${m(`${2 * k}s = ${tambah - k * k}`)}, jadi ${m(`s = ${s}`)}.`, `Luas semula ${s * s} cm².`],
@@ -307,18 +345,32 @@ const persegiPanjangBertambah = famili({
     const K = 2 * (pjg + lbr);
     const tambah = (pjg + u) * (lbr + v) - pjg * lbr;
     const benda = r.pick(['taman', 'kolam', 'lapangan', 'halaman']);
+    const S = K / 2;
+    const vp = v === 1 ? '' : String(v);
+    /** Luas dari sistem p + l = jumlah dan vp + ul = kanan, bila panjang dan lebarnya bilangan bulat positif. */
+    const luasSalah = (jumlah: number, kanan: number) => {
+      const pp = (kanan - u * jumlah) / (v - u), ll = jumlah - pp;
+      return Number.isInteger(pp) && pp > 0 && ll > 0 ? { n: pp * ll, pp, ll } : { n: NaN, pp, ll };
+    };
+    const tanpaUV = luasSalah(S, tambah);
+    const kelilingPenuh = luasSalah(K, tambah - u * v);
+    const tandaUV = luasSalah(S, tambah + u * v);
     return drafAngka({
       stem: [p(`Sebuah ${benda} berbentuk persegi panjang memiliki keliling ${K} m. Jika panjangnya ditambah ${u} m dan lebarnya ditambah ${v} m, luasnya bertambah ${tambah} m². Luas ${benda} semula adalah …`)],
       nilai: pjg * lbr,
       tampil: (n) => `${fmt(n)} m²`,
       salah: [
         { n: (pjg + u) * (lbr + v), alasan: 'yang dihitung luas setelah bertambah' },
-        { n: (pjg + 1) * (lbr - 1), alasan: 'panjang dan lebar kurang tepat' },
-        { n: (pjg - 1) * (lbr + 1), alasan: 'panjang dan lebar kurang tepat' },
         { n: tambah, alasan: 'yang dihitung pertambahan luas' },
+        { n: tanpaUV.n, alasan: `suku ${m(`${u} \\times ${v} = ${u * v}`)} terlewat, sehingga persamaannya ${m(`${vp}p + ${u}l = ${tambah}`)} dan diperoleh ${m(`p = ${tanpaUV.pp}`)}, ${m(`l = ${tanpaUV.ll}`)}` },
+        { n: kelilingPenuh.n, alasan: `keliling dianggap sama dengan ${m('p + l')}, padahal ${m(`p + l = ${K} : 2 = ${S}`)}; diperoleh ${m(`p = ${kelilingPenuh.pp}`)}, ${m(`l = ${kelilingPenuh.ll}`)}` },
+        { n: K % 4 === 0 ? (K / 4) ** 2 : NaN, alasan: `${benda} dianggap persegi, sehingga sisinya ${K} : 4 = ${K / 4} m` },
+        { n: pjg * (K - pjg), alasan: `lebar dihitung ${K} − ${pjg} = ${K - pjg}, padahal seharusnya ${S} − ${pjg} = ${lbr}` },
+        { n: lbr * (K - lbr), alasan: `panjang dihitung ${K} − ${lbr} = ${K - lbr}, padahal seharusnya ${S} − ${lbr} = ${pjg}` },
+        { n: tandaUV.n, alasan: `tanda suku ${u * v} tidak dibalik saat dipindahkan ke ruas kanan, sehingga persamaannya ${m(`${vp}p + ${u}l = ${tambah + u * v}`)} dan diperoleh ${m(`p = ${tandaUV.pp}`)}, ${m(`l = ${tandaUV.ll}`)}` },
       ],
       konsep: 'Susun dua persamaan dari keliling dan pertambahan luas.',
-      langkah: [`${m(`p + l = ${K / 2}`)}.`, `${m(`(p + ${u})(l + ${v}) - pl = ${v}p + ${u}l + ${u * v} = ${tambah}`)}.`, `Diperoleh ${m(`p = ${pjg}`)} dan ${m(`l = ${lbr}`)}, sehingga luas ${pjg * lbr} m².`],
+      langkah: [`${m(`p + l = ${K / 2}`)}.`, `${m(`(p + ${u})(l + ${v}) - pl = ${vp}p + ${u}l + ${u * v} = ${tambah}`)}.`, `Diperoleh ${m(`p = ${pjg}`)} dan ${m(`l = ${lbr}`)}, sehingga luas ${pjg * lbr} m².`],
     });
   },
   periksa(s) {
@@ -372,8 +424,17 @@ const nilaiTahap = famili({
       salah: [
         { n: x, alasan: 'yang dihitung nilai tahap pertama' },
         { n: k * x + tambah, alasan: 'yang dihitung nilai tahap ketiga' },
-        { n: Math.round(total / 3), alasan: 'yang dihitung rata-rata ketiga tahap' },
-        { n: total - tambah, alasan: 'persamaan belum dibagi koefisien' },
+        { n: Number.isInteger(total / 3) ? total / 3 : NaN, alasan: 'yang dihitung rata-rata ketiga tahap' },
+        { n: total - tambah, alasan: `persamaan ${m(`${2 * k + 1}x = ${total - tambah}`)} belum dibagi ${2 * k + 1}` },
+        // Salah susun persamaan; dipakai hanya bila nilai tahap pertamanya bulat.
+        { n: Number.isInteger((total - tambah) / (k + 2)) ? (k * (total - tambah)) / (k + 2) : NaN, alasan: `tahap ketiga dianggap ${tambah} poin lebih besar daripada tahap pertama, sehingga persamaannya ${m(`${k + 2}x + ${tambah} = ${total}`)}` },
+        { n: Number.isInteger(total / (2 * k + 1)) ? (k * total) / (2 * k + 1) : NaN, alasan: `tambahan ${tambah} poin belum dikurangkan, sehingga persamaannya ${m(`${2 * k + 1}x = ${total}`)}` },
+        { n: Number.isInteger((total - tambah) / (2 * k)) ? (total - tambah) / 2 : NaN, alasan: `nilai tahap pertama tidak ikut dijumlahkan, sehingga persamaannya ${m(`${2 * k}x + ${tambah} = ${total}`)}` },
+        { n: Number.isInteger((total + tambah) / (2 * k + 1)) ? (k * (total + tambah)) / (2 * k + 1) : NaN, alasan: `tanda ${tambah} tidak dibalik saat dipindahkan ke ruas kanan, sehingga persamaannya ${m(`${2 * k + 1}x = ${total + tambah}`)}` },
+        { n: Number.isInteger((total - tambah) / (k + 1)) ? (k * (total - tambah)) / (k + 1) : NaN, alasan: `nilai tahap ketiga ditulis ${tambah} saja, padahal ${m(`${k}x + ${tambah}`)}, sehingga persamaannya ${m(`${k + 1}x + ${tambah} = ${total}`)}` },
+        { n: Number.isInteger((total - tambah) / 3) ? (total - tambah) / 3 : NaN, alasan: `setelah ${tambah} dikurangkan, ${total - tambah} dibagi tiga seolah-olah ketiga tahap bernilai sama` },
+        { n: total - x, alasan: `nilai tahap kedua dihitung ${total} − ${x}, padahal nilai tahap ketiga juga harus dikurangkan dari jumlah` },
+        { n: (k + 1) * x, alasan: `nilai tahap kedua dihitung ${total} − ${k * x + tambah}, padahal nilai tahap pertama juga harus dikurangkan dari jumlah` },
       ],
       konsep: 'Nyatakan semua nilai dengan satu variabel, lalu susun persamaan.',
       langkah: [`Misalkan tahap pertama ${m('x')}. Tahap kedua ${m(`${k}x`)}, tahap ketiga ${m(`${k}x + ${tambah}`)}.`, `${m(`${2 * k + 1}x + ${tambah} = ${total}`)}, sehingga ${m(`x = ${x}`)}.`, `Nilai tahap kedua: ${nilai}.`],

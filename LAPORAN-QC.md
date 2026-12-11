@@ -574,3 +574,142 @@ Temuan [Hasil QC 1](https://docs.google.com/document/d/1bAM9Zh938nZjyV_nptDnGXmw
 | Penalaran | 19, 23, 25, 27, 28, 29, 56, 57, 60, 69 | Soal baru dari pola Analitis, Kotak 3x3, atau The Next Box lain, dengan tingkat dan posisi kunci yang sama |
 
 Impor ke SiAdu produksi tetap perlu dicoba langsung.
+
+## Hasil QC 2 (11 Desember 2026)
+
+[Hasil QC 2](https://docs.google.com/document/d/1LcO47zaJOq83L-AWjgW5D87U_Bfd2S35ss4oK5zRZ9o) memeriksa TO1 versi 27 November. Verbal dan Penalaran dinyatakan sesuai: revisi 51, 61, 65 serta 8, 12, 13 diterima, dan gambar nomor 31–70 lengkap tanpa opsi kembar. Pada Kuantitatif, nomor 2, 60, 62, dan 84 diterima, dan kelompok 68/69/75, 80/83, serta 82/89 dinyatakan sudah berbeda konsep.
+
+Satu revisi wajib tersisa: **Kuantitatif nomor 23**. Opsi B bernilai 4, yaitu nilai diskriminan D, tetapi alasannya ditulis "akar diskriminan tidak dibagi dengan a dengan benar". Akarnya ada di famili `hitung-jarak-akar`. Pengecoh itu dibuat dari jawaban × 2, dan pada $x^2 - 1 = 0$ angkanya kebetulan sama dengan D.
+
+Perbaikan di mesin, berlaku untuk semua paket:
+
+- Pengecoh famili jarak akar kini dibuat dari kesalahan nyata dan alasannya menyebut asal angkanya:
+  - $D$ dipakai tanpa diakarkan. Untuk TO1 nomor 23 alasannya menjadi "pilihan ini memakai nilai $D = 4$ secara langsung, padahal jarak kedua akar adalah $\frac{\sqrt{D}}{|a|} = 2$".
+  - Penyebut $2a$ dipakai.
+  - $\sqrt{D}$ belum dibagi $|a|$.
+  - Yang dihitung jumlah akar, hasil kali akar, salah satu akar, atau titik tengah kedua akar.
+- Pengecoh cadangan ("nilai … tidak diperoleh dari langkah hitung yang benar") pada famili ini turun dari 25% menjadi 10% pada 600 sampel.
+- Famili lain yang pengecohnya berupa jawaban dikali, dibagi, atau ditambah konstanta sudah diperiksa. Alasannya sesuai hitungannya.
+
+Rakit ulang 15 paket hanya mengubah 13 nomor, semuanya soal jarak akar: TO1-23, TO2-16, TO3-13, TO4-4, TO5-14, TO6-2, TO7-4, TO8-23, TO9-22, TO10-20, LT1-4, LT2-5, dan LT5-5. Stem dan kunci tetap sama.
+- **TO1-23 dan TO6-2:** nilai opsinya juga sama, hanya alasan pengecoh yang berubah.
+- **Sebelas nomor lainnya:** satu pengecoh bernilai jawaban × 2 diganti dengan pengecoh dari salah satu kesalahan di atas.
+
+Hasil pemeriksaan:
+- 15 paket, 2.750 soal, tanpa kembar dan tanpa kekurangan stok.
+- Ketujuh pemeriksaan `npm run verify` lulus, begitu juga pemeriksaan ekspor (5.526 persamaan Word, 2.976 gambar) dan build.
+- Yang belum, sesuai catatan penelaah: tampilan persamaan, simbol, dan gambar setelah input ke SiAdu.
+
+## QC ulang menyeluruh (11 Desember 2026)
+
+Setelah Hasil QC 2, seluruh 15 paket diperiksa ulang. Pemeriksaan dikerjakan beberapa agen secara paralel: telaah TO1 per subtes, perbaikan per berkas famili, dan perbaikan stok Verbal. Hasil kerja setiap agen dicek ulang dengan menghitung contoh soalnya.
+
+### Kesesuaian dengan QC 1 dan QC 2
+
+36 dari 36 temuan QC 1 dan QC 2 masih terpenuhi di batch baru, baik di `batch.json` maupun di berkas Word SiAdu. Yang dicek:
+- Verbal 51, 61, 65 dan Penalaran 8, 12, 13.
+- Kuantitatif 2 dan 23, serta pemisahan pola 52/62, 59/60, dan 81/84.
+- Sebaran materi dan kunci.
+- Tidak ada penanda `$`, rumus menjadi persamaan Word, dan gambar figural lengkap.
+
+### Temuan
+
+Telaah TO1 tidak menemukan kunci salah atau soal berjawaban ganda. Temuannya ada pada alasan pengecoh dan beberapa template.
+
+Catatan di Hasil QC 2 bahwa alasan famili lain "sudah sesuai hitungannya" ternyata terlalu luas.
+
+**Kuantitatif**
+- **Alasan karangan:** sekitar 45 famili (19 hitung, 15 deret, 10 cerita, dan 2 komparasi) masih membuat pengecoh dari jawaban ±1, ×2, atau +konstanta dengan alasan yang tidak menghasilkan angka itu. Contohnya "hasil hitung akhir kurang teliti", "pola dilanjutkan satu langkah terlalu jauh", dan "konstanta tidak ikut dikalikan" pada angka yang sebenarnya berasal dari kesalahan lain.
+- **Opsi bernilai sama:** 11 soal `hitung-selisih-persen` punya dua opsi dengan nilai sama, misalnya 135% dan 1,35.
+- **TO1 nomor 25** (`hitung-pecahan-silang`) memuat pecahan $\frac{5}{5}$.
+- **TO1 nomor 64** (`komparasi-rasio-banding`) menulis perbandingan 2 : 4 yang belum disederhanakan.
+- **TO1 nomor 82** (`cerita-tiang-keliling`): sisi 17 m tidak habis dibagi jarak tiang 2 m.
+- **TO1 nomor 63 dan 74** (`komparasi-kebalikan`, `komparasi-urut-tanda`): kuncinya $a + b > 0$, yang sudah benar hanya dari tanda bilangan, sehingga syarat urutan di stem tidak terpakai.
+
+**Verbal**
+- Klaim sebab-akibat yang terlalu mutlak: wajib diperbaiki di TO4-V65 dan TO10-V71, dan disarankan di 10 soal lain.
+- Alasan atau pembahasan yang tipis di 22 soal TO1, misalnya nomor 33 dan 71.
+- Kunci analogi berulang dalam satu paket di 5 kasus: TO1 "canting" (53 dan 60), TO2 "menambatkan", TO2 "iktiologi : ikan", serta "menyimpan" di TO3 dan TO6.
+
+**Penalaran**
+- **TO1 nomor 2:** langkah menyebut "peneliti" sebagai istilah penghubung, padahal kata itu tidak ada di premis kedua.
+- **Silogisme kuantor dan ekuivalen:** alasan masih umum ("tidak selalu berlaku").
+- **Analitis:** alasan tidak menyebut ketentuan yang dilanggar.
+- **Kubus:** alasan "tertukar" tidak menyebut pembandingnya.
+
+### Perbaikan
+
+Semua perbaikan dibuat di mesin atau stok, jadi berlaku untuk seluruh paket.
+
+- **Pengecoh Kuantitatif** di hitung, deret, cerita, dan komparasi dibuat dari kesalahan nyata. Alasannya menyebut angkanya. Contohnya:
+  - "hasil kali tetap 14 × 8 = 112 belum dibagi 10";
+  - "simpanan 2 dari jumlah angka satuan 21 tidak ditambahkan ke jumlah angka puluhan 10";
+  - "lebar dihitung 90 − 27 = 63, padahal seharusnya 45 − 27 = 18".
+- **Template:**
+  - Pecahan dalam soal pecahan bertingkat tidak boleh bernilai bilangan bulat.
+  - Perbandingan disederhanakan, dan stem rasio berbunyi "m : n = a : b".
+  - Sisi kebun selalu habis dibagi jarak tiang.
+  - Kunci soal "selalu benar" harus memakai syarat urutan.
+  - Redaksi stem diperjelas: "pasti benar", "dua angka", "Suku pertama", "bunga majemuk tahunan", "masing-masing", dan "klub mana pun".
+- **Alasan Penalaran** kini menyebut fakta pada opsi itu:
+  - premis yang dilanggar, atau "belum tentu: bisa saja …" untuk silogisme;
+  - nomor ketentuan dan orangnya untuk analitis;
+  - letak serta arah putaran dibanding opsi yang benar untuk kubus.
+- **Stok Verbal** (`data/ai-disetujui.json`): alasan dan pembahasan 35 soal serta satu paragraf bacaan diperbaiki. Stem, opsi, dan kunci tidak berubah.
+- **Perakit:** satu paket tidak boleh memuat dua analogi berkunci sama. Aturan ini juga berlaku saat ganti nomor.
+- **Pemeriksaan baru di `npm run verify:rakit`:**
+  - opsi Kuantitatif tidak boleh bernilai sama;
+  - tidak ada alasan "tanpa alasan" atau "kurang tepat";
+  - TO1 nomor 23 tetap sesuai QC 2;
+  - kunci analogi tidak berulang dalam satu paket.
+
+  Pemeriksaan opsi bernilai sama menangkap 11 kasus lama dan 0 kasus di batch baru.
+
+### Dampak pada batch
+
+Dibanding batch setelah QC 2, dari 2.750 soal:
+
+| Subtes | Sama | Hanya alasan atau pembahasan | Hanya redaksi stem | Kunci berubah | Soal baru |
+|---|---|---|---|---|---|
+| Verbal (990) | 884 | 31 | 0 | 0 | 75 analogi |
+| Kuantitatif (990) | 281 | 548 | 117 | 15 | 29 |
+| Penalaran (770) | 368 | 402 | 0 | 0 | 0 |
+
+Penjelasan kolom:
+- **Kunci berubah:** hanya famili `komparasi-urut-tanda` dan `komparasi-kebalikan`. Stemnya sama, dan kunci baru memakai syarat urutan.
+- **Soal baru Kuantitatif:**
+  - 10 `cerita-tiang-keliling`, 9 `hitung-pecahan-silang`, dan 1 `komparasi-kebalikan` berasal dari template yang diperbaiki;
+  - 9 sisanya bergeser ke famili lain karena aturan sebaran pola.
+- **Soal baru Verbal:** 75 analogi berganti karena aturan kunci analogi. Pemilihan stok berurutan, jadi melewati satu soal menggeser pilihan sesudahnya. Bacaan, sinonim, dan antonim tidak berubah.
+
+Perubahan di TO1:
+- **Verbal:**
+  - nomor 60 kini soal abatoar (sebelumnya di nomor 63), sehingga "canting" tidak lagi muncul dua kali;
+  - nomor 63 menjadi "KAPAS : KATUN = Minyak bumi : poliester";
+  - nomor 51, 61, dan 65 yang diterima QC tetap sama.
+- **Kuantitatif:**
+  - nomor 25 dan 82 menjadi soal baru dari famili yang sama;
+  - kunci nomor 63 dan 74 berubah menjadi $-a < -b$ dan $a^2 < b^2$;
+  - kunci nomor 62 berubah dari $\frac{1}{m} > \frac{1}{n}$ menjadi $m^2 > n^2$, sebagai efek samping perbaikan famili yang sama. Kunci baru benar, hurufnya tetap E, dan polanya tetap yang diterima QC 2;
+  - nomor 3, 19, 20, 34, 55, 59, 64, 68, 70, 73, 76, 83, dan 90 hanya berubah redaksi stemnya.
+
+Angka audit seluruh batch, sebelum → sesudah:
+- Pengecoh cadangan Kuantitatif: 411 → 32.
+- Opsi bernilai sama: 11 → 0.
+- Bentuk aljabar janggal: 4 → 0.
+- Kunci analogi berulang dalam satu paket: 5 → 0.
+- Soal dengan dua pengecoh beralasan sama: 684 → 424. Sisanya umumnya sah, misalnya satu contoh penyangkal yang menggugurkan beberapa pernyataan, atau dua opsi figural dengan kesalahan yang memang sama.
+
+### Hasil pemeriksaan
+
+- `npx tsc --noEmit`, ketujuh pemeriksaan `npm run verify`, dan `npm run build` lulus. Ke-103 famili lulus pemeriksa independen dengan kapasitas di atas kebutuhan.
+- 15 paket, 2.750 soal, tanpa kembar dan tanpa kekurangan stok.
+- Pemeriksaan ekspor lulus: 6.348 persamaan Word dan 2.976 gambar.
+
+### Yang belum
+
+- Dua kasus kunci analogi yang muncul sebagai pengecoh analogi lain di paket yang sama: TO4 "bercangkang" (63 dan 51) dan TO5 "naskah" (62 dan 58). Mencegahnya di perakit akan menggeser puluhan analogi lagi.
+- Alasan pengecoh figural Kotak 3x3 dan The Next Box masih sering sama untuk beberapa opsi.
+- 32 pengecoh cadangan Kuantitatif tersisa. Semuanya muncul karena kesalahan nyata famili itu menghasilkan angka yang sudah dipakai opsi lain.
+- Tingkat soal masih ditentukan oleh slot, bukan oleh isi soal.
+- Tampilan persamaan, simbol, dan gambar setelah input ke SiAdu belum diuji.

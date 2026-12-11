@@ -1,6 +1,6 @@
 import type { Rng } from '../rng';
 import type { Soal } from '../types';
-import { angkaDari, benarkah, cocok, drafAngka, famili, fmt, m, mp, nilaiLatex, p, pecahan, satuBenar, teksKunci, teksStem, type Draf, type Famili } from './dasar';
+import { angkaDari, benarkah, cocok, drafAngka, famili, fmt, fpb, m, mp, nilaiLatex, p, pecahan, satuBenar, teksKunci, teksStem, type Draf, type Famili } from './dasar';
 
 const dasar = { subtes: 'kuantitatif' as const, materi: 'komparasi' };
 type Nilai = Record<string, number>;
@@ -127,7 +127,7 @@ const persenBanding = famili({
     const [A, B, P, Q] = r.pick([['a', 'b', 'p', 'q'], ['m', 'n', 'x', 'y'], ['c', 'd', 'r', 's']]);
     const contoh = [[1, 1], [1, 2], [5, 5], [3, 40], [10, 11], [2, 3]].map(([x, y]) => ({ [A]: x, [B]: y, [P]: (u / 100) * x, [Q]: (v / 100) * y }));
     return drafPernyataan(r, {
-      stem: `Jika ${m(`0 < ${A} \\le ${B}`)}, ${m(`${P} = ${u}\\% \\text{ dari } ${A}`)}, dan ${m(`${Q} = ${v}\\% \\text{ dari } ${B}`)}, maka …`,
+      stem: `Jika ${m(`0 < ${A} \\le ${B}`)}, ${m(`${P} = ${u}\\% \\text{ dari } ${A}`)}, dan ${m(`${Q} = ${v}\\% \\text{ dari } ${B}`)}, maka pernyataan yang pasti benar adalah …`,
       kandidat: [`${P} < ${Q}`, `${P} > ${Q}`, `${P} = ${Q}`, `${P}^2 > ${Q}^2`, `${B}${P} > ${A}${Q}`, `${P} + ${Q} < ${A}`],
       contoh,
       kunciWajib: `${P} < ${Q}`,
@@ -152,7 +152,7 @@ const rumusPQ = famili({
     const [P, Q] = r.pick([['p', 'q'], ['r', 's'], ['u', 'v']]);
     const contoh = [[0.5, 0.5], [1, 1], [3, 3], [10, 2], [0.2, 9], [5, 7]].map(([a, b]) => ({ a, b, [P]: k * a * b, [Q]: a + b }));
     return drafPernyataan(r, {
-      stem: `Misalkan ${m('a')} dan ${m('b')} bilangan positif, ${m(`${P} = ${k === 1 ? '' : k}ab`)}, dan ${m(`${Q} = a + b`)}. Maka …`,
+      stem: `Misalkan ${m('a')} dan ${m('b')} bilangan positif, ${m(`${P} = ${k === 1 ? '' : k}ab`)}, dan ${m(`${Q} = a + b`)}. Maka pernyataan yang pasti benar adalah …`,
       kandidat: [`${P} < ${Q}^2`, `${P} < ${Q}`, `${P} > ${Q}`, `${Q}^2 < ${P} + ${Q}`, `${P}^2 < ${Q}`],
       contoh,
       kunciWajib: `${P} < ${Q}^2`,
@@ -176,22 +176,28 @@ const rasioBanding = famili({
     const satuan = r.int(2, 10);
     const K = (a + b) * satuan;
     const M = a * satuan, N = b * satuan;
+    // Perbandingan ditulis dalam bentuk paling sederhana; jumlah, nilai m, dan nilai n tetap.
+    const g = fpb(a, b);
+    const [pa, pb] = [a / g, b / g];
+    const bagian = g * satuan;
     const kunci = M < N ? 'm < n' : 'm > n';
+    const calon = [
+      { teks: m(M < N ? 'm > n' : 'm < n'), alasan: 'arah perbandingan terbalik' },
+      { teks: m('m = n'), alasan: 'perbandingannya bukan 1 : 1' },
+      { teks: m(`m = ${N}`), alasan: `perbandingan dibaca terbalik sehingga nilai ${m('m')} dan ${m('n')} tertukar, padahal ${m(`m = ${pa} \\times ${bagian} = ${M}`)}` },
+      { teks: m(`m = ${pa}`), alasan: `angka perbandingan ${pa} dianggap sebagai nilai ${m('m')}, padahal harus dikali nilai satu bagian, yaitu ${bagian}, sehingga ${m(`m = ${M}`)}` },
+      { teks: m(`n = ${M}`), alasan: `perbandingan dibaca terbalik sehingga nilai ${m('m')} dan ${m('n')} tertukar, padahal ${m(`n = ${pb} \\times ${bagian} = ${N}`)}` },
+    ];
     return {
-      stem: [p(`Jika ${m(`m + n = ${K}`)} dan ${m(`\\frac{m}{n} = \\frac{${a}}{${b}}`)}, maka …`)],
+      stem: [p(`Jika ${m(`m + n = ${K}`)} dan ${m(`m : n = ${pa} : ${pb}`)}, maka pernyataan yang benar adalah …`)],
       kunci: m(kunci),
-      pengecoh: [
-        { teks: m(M < N ? 'm > n' : 'm < n'), alasan: 'arah perbandingan terbalik' },
-        { teks: m('m = n'), alasan: `perbandingannya bukan 1 : 1` },
-        { teks: m(`m = ${M + 1}`), alasan: `${m('m')} seharusnya ${M}` },
-        { teks: m(`n = ${N + 1}`), alasan: `${m('n')} seharusnya ${N}` },
-      ],
+      pengecoh: calon.filter((c, i) => calon.findIndex((x) => x.teks === c.teks) === i).slice(0, 4),
       konsep: 'Bagi jumlah sesuai perbandingan untuk memperoleh setiap nilai.',
-      langkah: [`Satu bagian: ${K} : ${a + b} = ${satuan}.`, `Maka ${m(`m = ${M}`)} dan ${m(`n = ${N}`)}.`, `Jadi ${m(kunci)}.`],
+      langkah: [`Satu bagian: ${K} : ${pa + pb} = ${bagian}.`, `Maka ${m(`m = ${pa} \\times ${bagian} = ${M}`)} dan ${m(`n = ${pb} \\times ${bagian} = ${N}`)}.`, `Jadi ${m(kunci)}.`],
     };
   },
   periksa(s) {
-    const g = /m \+ n = (\d+)\$ dan \$\\frac\{m\}\{n\} = \\frac\{(\d+)\}\{(\d+)\}/.exec(teksStem(s))!;
+    const g = /m \+ n = (\d+)\$ dan \$m : n = (\d+) : (\d+)\$/.exec(teksStem(s))!;
     const [K, a, b] = [Number(g[1]), Number(g[2]), Number(g[3])];
     return satuBenar(s, [{ m: (K * a) / (a + b), n: (K * b) / (a + b) }]);
   },
@@ -264,18 +270,17 @@ const urutTanda = famili({
     const negatif = r.next() < 0.65;
     const [X, Y] = r.pick([['x', 'y'], ['a', 'b'], ['m', 'n']]);
     const pasangan = negatif ? [[-5, -2], [-9, -1], [-3, -2], [-20, -7]] : [[2, 5], [1, 9], [2, 3], [7, 20]];
-    const tanda = negatif ? '<' : '>';
     const relasiKuadrat = negatif ? '>' : '<';
     const bukti: Record<string, string> = {
       [m(`-${X} > -${Y}`)]: `Kalikan ${m(`${X} < ${Y}`)} dengan −1 untuk membalik arah pertidaksamaan.`,
-      [m(`${X} > 0`)]: `Soal menyatakan bahwa ${m(X)} dan ${m(Y)} positif.`,
-      [m(`${X} + ${Y} ${tanda} 0`)]: `Karena ${m(`${X} ${tanda} 0`)} dan ${m(`${Y} ${tanda} 0`)}, jumlahnya juga ${negatif ? 'negatif' : 'positif'}.`,
       [m(`${X}^2 ${relasiKuadrat} ${Y}^2`)]: `Gunakan ${m(`${X}^2 - ${Y}^2 = (${X} - ${Y})(${X} + ${Y})`)}. Faktor pertama negatif dan faktor kedua ${negatif ? 'negatif' : 'positif'}, sehingga selisih kuadratnya ${negatif ? 'positif' : 'negatif'}.`,
       [m(`\\frac{1}{${X}} > \\frac{1}{${Y}}`)]: `Selisih ${m(`\\frac{1}{${X}} - \\frac{1}{${Y}} = \\frac{${Y} - ${X}}{${X}${Y}}`)} positif karena pembilang dan penyebutnya positif.`,
     };
+    // Pernyataan yang benar hanya karena tanda kedua bilangan tidak dipakai, sebab tidak memerlukan syarat urutan.
+    const tandaSaja = negatif ? [`${X} + ${Y} < 0`] : [`${X} > 0`, `${X} + ${Y} > 0`];
     return drafPernyataan(r, {
       stem: `Diketahui ${m(X)} dan ${m(Y)} bilangan ${negatif ? 'negatif' : 'positif'} dengan ${m(`${X} < ${Y}`)}. Pernyataan yang selalu benar adalah …`,
-      kandidat: [`-${X} > -${Y}`, `${X} > ${Y}`, `${X} > 0`, `${X} + ${Y} > 0`, `${X}${Y} < 0`, `${X}^2 < ${Y}^2`, `${X}^2 > ${Y}^2`, `\\frac{1}{${X}} > \\frac{1}{${Y}}`, `\\frac{1}{${X}} < \\frac{1}{${Y}}`, `${X} + ${Y} < 0`],
+      kandidat: [`-${X} > -${Y}`, `${X} > ${Y}`, `${X} > 0`, `${X} + ${Y} > 0`, `${X}${Y} < 0`, `${X}^2 < ${Y}^2`, `${X}^2 > ${Y}^2`, `\\frac{1}{${X}} > \\frac{1}{${Y}}`, `\\frac{1}{${X}} < \\frac{1}{${Y}}`, `${X} + ${Y} < 0`].filter((e) => !tandaSaja.includes(e)),
       contoh: pasangan.map(([u, v]) => ({ [X]: u, [Y]: v })),
       konsep: 'Gunakan tanda dan urutan kedua bilangan untuk menentukan hubungan yang selalu berlaku.',
       langkah: (k) => [bukti[k], `Maka ${k} untuk semua nilai yang memenuhi syarat.`],
@@ -296,12 +301,18 @@ const kebalikanTanda = famili({
     const negatif = r.next() < 0.65;
     const [X, Y] = r.pick([['x', 'y'], ['p', 'q'], ['a', 'b']]);
     const pasangan = negatif ? [[-2, -5], [-1, -9], [-3, -4], [-0.5, -8]] : [[5, 2], [9, 1], [4, 3], [8, 0.5]];
+    // Pernyataan yang benar hanya karena tanda kedua bilangan tidak dipakai, sebab tidak memerlukan syarat urutan.
+    const tandaSaja = negatif ? [`${X} + ${Y} < 0`] : [`-${Y} < ${X}`, `${X} + ${Y} > 0`];
     return drafPernyataan(r, {
       stem: `Diketahui ${m(X)} dan ${m(Y)} bilangan ${negatif ? 'negatif' : 'positif'} dengan ${m(`\\frac{1}{${X}} < \\frac{1}{${Y}}`)}. Pernyataan yang selalu benar adalah …`,
-      kandidat: [`${X} > ${Y}`, `-${X} < -${Y}`, `${X} < ${Y}`, `-${Y} < ${X}`, `-${X} > -${Y}`, `${X} + ${Y} > 0`, `${X} + ${Y} < 0`, `${X} = ${Y}`],
+      kandidat: [`${X} > ${Y}`, `-${X} < -${Y}`, `${X} < ${Y}`, `-${Y} < ${X}`, `-${X} > -${Y}`, `${X} + ${Y} > 0`, `${X} + ${Y} < 0`, `${X} = ${Y}`].filter((e) => !tandaSaja.includes(e)),
       contoh: pasangan.map(([u, v]) => ({ [X]: u, [Y]: v })),
-      konsep: 'Bilangan yang bertanda sama: kebalikannya membalik urutan.',
-      langkah: (k) => [`Karena ${m(`${X}${Y} > 0`)}, kedua ruas boleh dikali ${m(`${X}${Y}`)} tanpa mengubah tanda.`, `Diperoleh ${m(`${Y} < ${X}`)}, sehingga ${k}.`],
+      konsep: 'Untuk dua bilangan bertanda sama, kebalikannya membalik urutan.',
+      langkah: (k) => [
+        `${m(X)} dan ${m(Y)} bertanda sama, jadi ${m(`${X}${Y} > 0`)}. Kedua ruas boleh dikali ${m(`${X}${Y}`)} tanpa mengubah arah pertidaksamaan.`,
+        `${m(`\\frac{1}{${X}} \\times ${X}${Y} < \\frac{1}{${Y}} \\times ${X}${Y}`)} menjadi ${m(`${Y} < ${X}`)}, atau ${m(`${X} > ${Y}`)}.`,
+        k === m(`${X} > ${Y}`) ? `Jadi ${k}.` : `Kalikan kedua ruas ${m(`${X} > ${Y}`)} dengan −1 sehingga arahnya berbalik: ${k}.`,
+      ],
     });
   },
   periksa(s) {
@@ -325,7 +336,7 @@ const kuadratKecuali = famili({
     return {
       stem: [p(`Semua bilangan berikut memenuhi pertidaksamaan ${m(`x^2${tanda} \\le ${C}`)}, kecuali …`)],
       kunci: fmt(luar),
-      pengecoh: dalam.map((x) => ({ teks: fmt(x), alasan: `${fmt(x)} berada di antara ${fmt(-a)} dan ${b}, jadi memenuhi` })),
+      pengecoh: dalam.map((x) => ({ teks: fmt(x), alasan: `${fmt(x)} berada pada rentang ${m(`${-a} \\le x \\le ${b}`)}, jadi memenuhi` })),
       konsep: 'Pindahkan semua suku ke satu ruas, faktorkan, lalu tentukan daerah penyelesaian.',
       langkah: [`${m(`(x + ${a})(x - ${b}) \\le 0`)}.`, `Parabola terbuka ke atas, jadi penyelesaiannya ${m(`${-a} \\le x \\le ${b}`)}.`, `Yang berada di luar rentang itu adalah ${fmt(luar)}.`],
       jebakan: 'Soal meminta bilangan yang tidak memenuhi.',
@@ -602,7 +613,7 @@ const sisiKetiga = famili({
     const pilih = r.shuffle(mungkin).slice(0, 4);
     const luar = r.pick([atas, atas + r.int(1, 4), ...(bawah > 0 ? [bawah] : [])]);
     return {
-      stem: [p(`Dua sisi sebuah segitiga panjangnya ${a} cm dan ${b} cm. Bilangan berikut mungkin menjadi panjang sisi ketiga dalam cm, kecuali …`)],
+      stem: [p(`Dua sisi sebuah segitiga panjangnya ${a === b ? `masing-masing ${a} cm` : `${a} cm dan ${b} cm`}. Bilangan berikut mungkin menjadi panjang sisi ketiga dalam cm, kecuali …`)],
       kunci: fmt(luar),
       pengecoh: pilih.map((x) => ({ teks: fmt(x), alasan: `${x} berada di antara ${bawah} dan ${atas}, jadi mungkin` })),
       konsep: 'Sisi ketiga harus lebih besar dari selisih dan lebih kecil dari jumlah dua sisi lainnya.',
@@ -611,7 +622,9 @@ const sisiKetiga = famili({
     };
   },
   periksa(s) {
-    const [a, b] = angkaDari(teksStem(s));
+    const t = teksStem(s);
+    const angka = angkaDari(t);
+    const [a, b] = /masing-masing/.test(t) ? [angka[0], angka[0]] : angka;
     const tidak = s.opsi.map((o) => {
       const x = angkaDari(o.teks!)[0];
       return !(x > Math.abs(a - b) && x < a + b);

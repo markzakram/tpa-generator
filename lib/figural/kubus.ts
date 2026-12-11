@@ -110,6 +110,23 @@ const besarAwal = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 /** Daftar dalam kalimat: "a", "a dan b", "a, b, dan c". */
 const daftar = (xs: string[]) => (xs.length < 3 ? xs.join(' dan ') : `${xs.slice(0, -1).join(', ')}, dan ${xs[xs.length - 1]}`);
 
+/** Penanda huruf opsi kunci di dalam alasan pengecoh; diganti saat opsi sudah diurutkan. */
+const KUNCI = '{kunci}';
+
+/**
+ * Besar putaran k kali seperempat putaran berlawanan arah jarum jam, dilihat dari luar sisi (sama dengan arah pada gambar).
+ * Tanda bersimetri 2 tampak sama setelah setengah putaran, jadi arah seperempat putarannya tidak disebut.
+ */
+function kataPutar(k: number, tanda: string): string {
+  const m = ((k % 4) + 4) % 4;
+  if (m === 2) return 'setengah putaran';
+  if (TANDA[tanda]?.simetri === 2) return 'seperempat putaran';
+  return m === 1 ? 'seperempat putaran berlawanan arah jarum jam' : 'seperempat putaran searah jarum jam';
+}
+
+/** Banyak seperempat putaran (berlawanan arah jarum jam) dari arah `dari` ke arah `ke` pada sisi n. */
+const selisihArah = (n: V3, dari: V3, ke: V3) => [0, 1, 2, 3].find((k) => sama(putarK(n, dari, k), ke)) ?? 0;
+
 /** Tanda tanya digambar sebagai garis, agar tampil sama tanpa bergantung pada huruf yang terpasang. */
 const TANYA: Bentuk[] = (() => {
   const titik: [number, number][] = [];
@@ -394,7 +411,7 @@ function rakit(a: Rakitan): Soal | null {
   const asli = [a.kunci, ...a.pengecoh];
   const urutLain = r.shuffle([1, 2, 3, 4]);
   const urut = [...urutLain.slice(0, posisi), 0, ...urutLain.slice(posisi)];
-  const opsi = urut.map((i) => asli[i]);
+  const opsi = urut.map((i) => asli[i]).map((o) => (o.alasan ? { ...o, alasan: o.alasan.split(KUNCI).join(HURUF[posisi]) } : o));
   if (new Set(opsi.map((o) => o.svg)).size !== 5) return null;
   return {
     id: '',
@@ -433,22 +450,26 @@ function calonPengecohRotasi(kunci: Sisi[]): CalonPengecoh[] {
   const hasil: CalonPengecoh[] = [];
   const pasang: [number, number][] = [[0, 1], [0, 2], [1, 2]];
   const tukar = (i: number, j: number) => kunci.map((s, x) => (x === i ? sisiPada(s.n, kunci[j].tanda, arahK(kunci[j])) : x === j ? sisiPada(s.n, kunci[i].tanda, arahK(kunci[i])) : s));
+  // Semua alasan membandingkan pengecoh dengan opsi kunci, yaitu kubus yang benar setelah diputar.
+  const banding = `Dibanding opsi ${KUNCI} yang benar,`;
+  const seharusnya = (i: number, j: number) => `${nama(kunci[i].tanda)} seharusnya di sisi ${namaPosisi(kunci[i].n)} dan ${nama(kunci[j].tanda)} di sisi ${namaPosisi(kunci[j].n)}`;
   for (const [i, j] of pasang) {
-    hasil.push({ v: tukar(i, j), jenis: 'tukar', alasan: `Letak ${nama(kunci[i].tanda)} dan ${nama(kunci[j].tanda)} tertukar, sehingga tidak ada putaran yang menghasilkan susunan ini` });
+    hasil.push({ v: tukar(i, j), jenis: 'tukar', alasan: `${banding} letak ${nama(kunci[i].tanda)} dan ${nama(kunci[j].tanda)} tertukar (${seharusnya(i, j)}). Tidak ada putaran kubus yang menghasilkan susunan ini` });
   }
   kunci.forEach((s, i) => {
     for (const k of [1, 2, 3]) {
       if (TANDA[s.tanda].simetri === 4) continue;
       if (TANDA[s.tanda].simetri === 2 && k === 2) continue;
       const v = kunci.map((x, y) => (y === i ? { ...x, u: putarK(x.n, x.u, k) } : x));
-      hasil.push({ v, jenis: 'putar', alasan: `Arah ${nama(s.tanda)} berubah terhadap sisi di sebelahnya, padahal putaran kubus tidak mengubah hubungan arah itu` });
+      hasil.push({ v, jenis: 'putar', alasan: `${banding} ${nama(s.tanda)} di sisi ${namaPosisi(s.n)} terputar ${kataPutar(k, s.tanda)}, padahal memutar kubus tidak mengubah arah tanda terhadap sisi di sebelahnya` });
     }
   });
   for (const [i, j] of pasang) {
     const dasar = tukar(i, j);
     if (TANDA[dasar[i].tanda].simetri === 4) continue;
     const v = dasar.map((x, y) => (y === i ? { ...x, u: putarK(x.n, x.u, 1) } : x));
-    hasil.push({ v, jenis: 'campur', alasan: `Letak ${nama(kunci[i].tanda)} dan ${nama(kunci[j].tanda)} tertukar dan arahnya ikut berubah` });
+    // Setelah ditukar, sisi i berisi tanda kunci[j]; tanda itulah yang arahnya ikut diubah.
+    hasil.push({ v, jenis: 'campur', alasan: `${banding} letak ${nama(kunci[i].tanda)} dan ${nama(kunci[j].tanda)} tertukar (${seharusnya(i, j)}), dan arah ${nama(kunci[j].tanda)} yang kini di sisi ${namaPosisi(kunci[i].n)} juga berubah. Tidak ada putaran kubus yang menghasilkan susunan ini` });
   }
   return hasil;
 }
@@ -500,7 +521,14 @@ function buatRotasi(f: Famili, seed: string, t: Tingkat, posisi?: number): Soal 
       konsep: 'Memutar kubus mengubah letak sisi, tetapi tidak mengubah sisi yang bertetangga dan arah tanda terhadap sisi tetangganya.',
       langkah: (h) => [
         `Catat kubus utama: ${daftar(utama.map((s) => `${nama(s.tanda)} di sisi ${namaPosisi(s.n)}`))}.`,
-        `Pada opsi ${h}, ${daftar(tetap.map((x) => (sama(x.s.n, x.ke.n) ? `${nama(x.s.tanda)} tetap di sisi ${namaPosisi(x.ke.n)}, tetapi ikut berputar` : `${nama(x.s.tanda)} berpindah dari sisi ${namaPosisi(x.s.n)} ke sisi ${namaPosisi(x.ke.n)}`)))}.`,
+        `Pada opsi ${h}: ${tetap.map((x) => {
+          if (!sama(x.s.n, x.ke.n)) return `${nama(x.s.tanda)} berpindah dari sisi ${namaPosisi(x.s.n)} ke sisi ${namaPosisi(x.ke.n)}`;
+          const diam = `${nama(x.s.tanda)} tetap di sisi ${namaPosisi(x.ke.n)} karena kubus diputar pada sumbu yang menembus sisi itu`;
+          if (TANDA[x.s.tanda].simetri === 4) return diam;
+          const k = selisihArah(x.ke.n, x.s.u, x.ke.u);
+          const samaRupa = TANDA[x.s.tanda].simetri === 2 && k === 2 ? ' (bentuknya tetap tampak sama karena simetris)' : '';
+          return `${diam}, sehingga tandanya ikut berputar ${kataPutar(k, x.s.tanda)}${samaRupa}`;
+        }).join('; ')}.`,
         'Perubahan itu berasal dari satu putaran yang sama, dan arah setiap tanda sesuai dengan putaran tersebut.',
         ...(baru.length ? [`${besarAwal(nama(baru[0].tanda))} menempati sisi yang semula tidak terlihat, jadi tidak bertentangan dengan kubus utama.`] : []),
       ],
@@ -546,7 +574,8 @@ function pengecohSisi(r: Rng, kunci: Sisi, kubusPose: Sisi[], tampakLain: Sisi[]
   for (const s of arahLain) {
     if (pakaiArah >= arahSaja) break;
     if (sidikSisi(s) === sidikSisi(kunci)) continue;
-    tambah(s, `Tandanya benar, yaitu ${nama(kunci.tanda)}, tetapi arahnya tidak sesuai dengan kedudukan sisi itu pada kubus`);
+    // Arah s adalah arah kunci yang diputar (s.u dibanding kunci.u); arah yang benar tampak pada opsi kunci dan gambar penjelas.
+    tambah(s, `Tandanya benar, yaitu ${nama(kunci.tanda)}, tetapi terputar ${kataPutar(selisihArah(n, kunci.u, s.u), kunci.tanda)} dibanding arah yang benar pada opsi ${KUNCI}`);
     pakaiArah = hasil.length;
   }
   // Tanda sisi berhadapan.

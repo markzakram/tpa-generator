@@ -1002,15 +1002,15 @@
         },
         {
           "teks": "lampiran",
-          "alasan": "Lampiran adalah tambahan di akhir naskah."
+          "alasan": "Lampiran adalah bahan tambahan yang disertakan pada naskah, bukan ringkasan isinya."
         },
         {
           "teks": "kutipan",
-          "alasan": "Kutipan adalah bagian tulisan yang diambil dari sumber lain."
+          "alasan": "Kutipan adalah bagian tulisan yang diambil dari sumber lain, bukan ringkasan isinya."
         },
         {
           "teks": "catatan",
-          "alasan": "Catatan adalah tulisan pendek untuk mengingat sesuatu."
+          "alasan": "Catatan adalah tulisan singkat untuk mengingat sesuatu. Isinya tidak harus berupa ringkasan pokok-pokok karangan."
         },
         {
           "teks": "sinopsis"
@@ -1024,7 +1024,7 @@
         },
         {
           "t": "p",
-          "teks": "**Kata Kunci:** ikhtisar"
+          "teks": "**Kata Kunci:** ikhtisar = ringkasan = sinopsis"
         },
         {
           "t": "p",
@@ -1036,7 +1036,7 @@
         },
         {
           "t": "p",
-          "teks": "2. Pilih kata yang menunjuk tulisan ringkas."
+          "teks": "2. Pilih kata yang menunjuk tulisan ringkas. Catatan, lampiran, pendahuluan, dan kutipan memang berkaitan dengan tulisan, tetapi tidak bermakna ringkasan."
         },
         {
           "t": "p",
@@ -1052,23 +1052,23 @@
         },
         {
           "t": "p",
-          "teks": "B. Lampiran adalah tambahan di akhir naskah."
+          "teks": "B. Lampiran adalah bahan tambahan yang disertakan pada naskah, bukan ringkasan isinya."
         },
         {
           "t": "p",
-          "teks": "C. Kutipan adalah bagian tulisan yang diambil dari sumber lain."
+          "teks": "C. Kutipan adalah bagian tulisan yang diambil dari sumber lain, bukan ringkasan isinya."
         },
         {
           "t": "p",
-          "teks": "D. Catatan adalah tulisan pendek untuk mengingat sesuatu."
+          "teks": "D. Catatan adalah tulisan singkat untuk mengingat sesuatu. Isinya tidak harus berupa ringkasan pokok-pokok karangan."
         },
         {
           "t": "p",
-          "teks": "**Jebakan Soal:** Semua opsi adalah bagian buku, tetapi hanya satu yang berupa ringkasan."
+          "teks": "**Jebakan Soal:** Semua opsi berkaitan dengan tulisan, tetapi hanya sinopsis yang bermakna ringkasan."
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Kata kuncinya ringkas."
+          "teks": "**Cara Cepat:** Uji dalam kalimat: 'ikhtisar novel itu' sama artinya dengan 'sinopsis novel itu'."
         }
       ],
       "sumber": "ai",
@@ -4393,11 +4393,11 @@
         },
         {
           "teks": "Kamera : Suara",
-          "alasan": "Kamera merekam gambar."
+          "alasan": "Kamera merekam gambar, bukan mengukur suara. Pasangan ini tidak berisi alat ukur dan besarannya."
         },
         {
           "teks": "Jam : Berat",
-          "alasan": "Jam mengukur waktu."
+          "alasan": "Jam mengukur waktu, bukan berat."
         }
       ],
       "kunci": 2,
@@ -4408,7 +4408,7 @@
         },
         {
           "t": "p",
-          "teks": "**Kata Kunci:** alat dan fungsinya"
+          "teks": "**Kata Kunci:** alat ukur dan besaran yang diukur"
         },
         {
           "t": "p",
@@ -4420,7 +4420,11 @@
         },
         {
           "t": "p",
-          "teks": "2. Meteran mengukur panjang."
+          "teks": "2. Meteran mengukur panjang, jadi hubungan dan urutannya sama."
+        },
+        {
+          "t": "p",
+          "teks": "3. Panjang : meteran memakai hubungan yang sama, tetapi urutannya terbalik. Kompas menunjukkan arah, bukan kecepatan; kamera merekam gambar, bukan suara; dan jam mengukur waktu, bukan berat."
         },
         {
           "t": "p",
@@ -4440,11 +4444,11 @@
         },
         {
           "t": "p",
-          "teks": "D. Kamera merekam gambar."
+          "teks": "D. Kamera merekam gambar, bukan mengukur suara. Pasangan ini tidak berisi alat ukur dan besarannya."
         },
         {
           "t": "p",
-          "teks": "E. Jam mengukur waktu."
+          "teks": "E. Jam mengukur waktu, bukan berat."
         },
         {
           "t": "p",
@@ -4452,7 +4456,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Pastikan alat berada di kiri."
+          "teks": "**Cara Cepat:** Uji kalimat 'X dipakai untuk mengukur Y', lalu pastikan alat ukur berada di kiri dan besarannya di kanan."
         }
       ],
       "sumber": "ai",
@@ -4638,7 +4642,11 @@
         },
         {
           "t": "p",
-          "teks": "2. Erosi dapat mengakibatkan tanah longsor."
+          "teks": "2. Erosi dapat mengakibatkan tanah longsor, jadi hubungan dan urutannya sama."
+        },
+        {
+          "t": "p",
+          "teks": "3. Banjir : hujan deras, hujan : awan, dan panen : menanam berurutan terbalik, sedangkan kayu adalah bahan yang dibakar api, bukan akibatnya."
         },
         {
           "t": "p",
@@ -4670,7 +4678,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Ubah menjadi kalimat \"X mengakibatkan Y\", lalu uji setiap opsi."
+          "teks": "**Cara Cepat:** Ubah menjadi kalimat \"X dapat mengakibatkan Y\", lalu uji setiap opsi."
         }
       ],
       "sumber": "ai",
@@ -9954,7 +9962,7 @@
       "opsi": [
         {
           "teks": "Banjir : Curah hujan",
-          "alasan": "Curah hujan adalah penyebab banjir, sehingga urutannya akibat lalu sebab dan terbalik dari soal."
+          "alasan": "Curah hujan yang tinggi dapat menyebabkan banjir, sehingga urutannya akibat lalu sebab dan terbalik dari soal."
         },
         {
           "teks": "Erosi : Abrasi",
@@ -9966,7 +9974,7 @@
         },
         {
           "teks": "Imunisasi : Wabah",
-          "alasan": "Imunisasi mencegah wabah, bukan menyebabkannya."
+          "alasan": "Imunisasi membantu mencegah atau menekan wabah, bukan menyebabkannya."
         },
         {
           "teks": "Sedimentasi : Pendangkalan"
@@ -10000,7 +10008,7 @@
         },
         {
           "t": "p",
-          "teks": "4. Banjir dan curah hujan terbalik, erosi dan abrasi sejenis, polusi dan pencemaran bersinonim, sedangkan imunisasi justru mencegah wabah."
+          "teks": "4. Banjir dan curah hujan terbalik, erosi dan abrasi sejenis, polusi dan pencemaran bersinonim, sedangkan imunisasi justru membantu mencegah wabah."
         },
         {
           "t": "p",
@@ -10012,7 +10020,7 @@
         },
         {
           "t": "p",
-          "teks": "A. Curah hujan adalah penyebab banjir, sehingga urutannya akibat lalu sebab dan terbalik dari soal."
+          "teks": "A. Curah hujan yang tinggi dapat menyebabkan banjir, sehingga urutannya akibat lalu sebab dan terbalik dari soal."
         },
         {
           "t": "p",
@@ -10024,7 +10032,7 @@
         },
         {
           "t": "p",
-          "teks": "D. Imunisasi mencegah wabah, bukan menyebabkannya."
+          "teks": "D. Imunisasi membantu mencegah atau menekan wabah, bukan menyebabkannya."
         },
         {
           "t": "p",
@@ -10032,7 +10040,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Bacalah kata pertama + menyebabkan + kata kedua. Hanya kalimat tentang sedimentasi yang benar dan berurutan sama dengan soal."
+          "teks": "**Cara Cepat:** Bacalah kata pertama + dapat menyebabkan + kata kedua. Hanya kalimat tentang sedimentasi yang benar dan berurutan sama dengan soal."
         }
       ],
       "sumber": "ai",
@@ -15989,7 +15997,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Ingat istilah varisela, yaitu cacar air. Kata variola dan varisela sama-sama merujuk pada cacar."
+          "teks": "**Cara Cepat:** Ingat istilah varisela, yaitu cacar air. Varisela dan variola berakar dari kata Latin yang sama dan sama-sama disebut cacar, meskipun penyakitnya berbeda."
         }
       ],
       "sumber": "ai",
@@ -17043,7 +17051,7 @@
       "opsi": [
         {
           "teks": "kereta",
-          "alasan": "Kata ini muncul karena frasa kereta kencana, padahal kencana menerangkan bahan keretanya, bukan keretanya."
+          "alasan": "Kereta adalah kendaraan. Pengecoh ini muncul dari frasa kereta kencana, padahal kencana menerangkan bahan keretanya, yaitu emas."
         },
         {
           "teks": "emas"
@@ -17097,7 +17105,7 @@
         },
         {
           "t": "p",
-          "teks": "A. Kata ini muncul karena frasa kereta kencana, padahal kencana menerangkan bahan keretanya, bukan keretanya."
+          "teks": "A. Kereta adalah kendaraan. Pengecoh ini muncul dari frasa kereta kencana, padahal kencana menerangkan bahan keretanya, yaitu emas."
         },
         {
           "t": "p",
@@ -20325,7 +20333,7 @@
       "opsi": [
         {
           "teks": "pulang",
-          "alasan": "Pulang berarti kembali ke rumah, yang mengecoh karena bunyinya mirip dan sama-sama bermakna kembali."
+          "alasan": "Pulang berarti kembali ke rumah. Pengecoh ini memanfaatkan bunyi yang mirip dan makna 'kembali', padahal pulih berarti kembali sehat."
         },
         {
           "teks": "berobat",
@@ -20337,7 +20345,7 @@
         },
         {
           "teks": "menular",
-          "alasan": "Menular berarti berpindah kepada orang lain, tentang penyakit, bukan menjadi sehat kembali."
+          "alasan": "Menular berarti berpindah kepada orang lain (tentang penyakit), bukan menjadi sehat kembali."
         },
         {
           "teks": "sembuh"
@@ -20379,7 +20387,7 @@
         },
         {
           "t": "p",
-          "teks": "A. Pulang berarti kembali ke rumah, yang mengecoh karena bunyinya mirip dan sama-sama bermakna kembali."
+          "teks": "A. Pulang berarti kembali ke rumah. Pengecoh ini memanfaatkan bunyi yang mirip dan makna 'kembali', padahal pulih berarti kembali sehat."
         },
         {
           "t": "p",
@@ -20391,7 +20399,7 @@
         },
         {
           "t": "p",
-          "teks": "D. Menular berarti berpindah kepada orang lain, tentang penyakit, bukan menjadi sehat kembali."
+          "teks": "D. Menular berarti berpindah kepada orang lain (tentang penyakit), bukan menjadi sehat kembali."
         },
         {
           "t": "p",
@@ -21499,7 +21507,7 @@
         },
         {
           "teks": "bendahara",
-          "alasan": "Beskal berasal dari bahasa Belanda fiscaal yang mirip dengan kata fiskal, padahal beskal tidak berkaitan dengan pengelolaan keuangan."
+          "alasan": "Bendahara adalah orang yang mengurus keuangan. Pengecoh ini memanfaatkan asal kata beskal, yaitu fiscaal, yang mirip dengan kata fiskal, padahal beskal adalah penuntut perkara."
         }
       ],
       "kunci": 3,
@@ -21554,7 +21562,7 @@
         },
         {
           "t": "p",
-          "teks": "E. Beskal berasal dari bahasa Belanda fiscaal yang mirip dengan kata fiskal, padahal beskal tidak berkaitan dengan pengelolaan keuangan."
+          "teks": "E. Bendahara adalah orang yang mengurus keuangan. Pengecoh ini memanfaatkan asal kata beskal, yaitu fiscaal, yang mirip dengan kata fiskal, padahal beskal adalah penuntut perkara."
         },
         {
           "t": "p",
@@ -35296,7 +35304,7 @@
         },
         {
           "teks": "sinis",
-          "alasan": "Sinis berarti mengejek atau memandang rendah. Sikap ini sering menyertai sikap skeptis."
+          "alasan": "Sinis berarti mengejek atau memandang rendah. Kata ini menyangkut sikap merendahkan, bukan kadar percaya, jadi bukan lawan skeptis."
         },
         {
           "teks": "kritis",
@@ -35334,7 +35342,7 @@
         },
         {
           "t": "p",
-          "teks": "3. Ragu dan waswas adalah sinonim. Sinis dan kritis adalah sikap yang sering menyertai skeptis."
+          "teks": "3. Ragu dan waswas adalah sinonim. Sinis dan kritis tidak menyatakan sikap percaya sepenuhnya."
         },
         {
           "t": "p",
@@ -35354,7 +35362,7 @@
         },
         {
           "t": "p",
-          "teks": "B. Sinis berarti mengejek atau memandang rendah. Sikap ini sering menyertai sikap skeptis."
+          "teks": "B. Sinis berarti mengejek atau memandang rendah. Kata ini menyangkut sikap merendahkan, bukan kadar percaya, jadi bukan lawan skeptis."
         },
         {
           "t": "p",
@@ -36906,7 +36914,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Baca 'X menyebabkan Y' dari kiri ke kanan. Jika baru masuk akal saat dibalik, pasangan itu salah."
+          "teks": "**Cara Cepat:** Baca 'X dapat menyebabkan Y' dari kiri ke kanan. Jika baru masuk akal saat dibalik, pasangan itu salah."
         }
       ],
       "sumber": "ai",
@@ -37412,7 +37420,7 @@
         },
         {
           "t": "p",
-          "teks": "**Kata Kunci:** X menyebabkan Y"
+          "teks": "**Kata Kunci:** X dapat menyebabkan Y"
         },
         {
           "t": "p",
@@ -37460,7 +37468,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Uji dengan kalimat \"X menyebabkan Y\" sambil menjaga urutan kata."
+          "teks": "**Cara Cepat:** Uji dengan kalimat \"X dapat menyebabkan Y\" sambil menjaga urutan kata."
         }
       ],
       "sumber": "ai",
@@ -39946,7 +39954,7 @@
         },
         {
           "t": "p",
-          "teks": "2. Uji setiap pasangan dengan kalimat 'X menyebabkan Y'."
+          "teks": "2. Uji setiap pasangan dengan kalimat 'X dapat menyebabkan Y'."
         },
         {
           "t": "p",
@@ -45042,11 +45050,11 @@
       "pembahasan": [
         {
           "t": "p",
-          "teks": "**Konsep:** Begadang menyebabkan rasa mengantuk. Kata pertama adalah sebab dan kata kedua adalah akibatnya."
+          "teks": "**Konsep:** Begadang dapat menyebabkan rasa mengantuk. Kata pertama adalah sebab dan kata kedua adalah akibatnya."
         },
         {
           "t": "p",
-          "teks": "**Kata Kunci:** menyebabkan"
+          "teks": "**Kata Kunci:** dapat menyebabkan"
         },
         {
           "t": "p",
@@ -45054,7 +45062,7 @@
         },
         {
           "t": "p",
-          "teks": "1. Buat kalimat: begadang menyebabkan mengantuk."
+          "teks": "1. Buat kalimat: begadang dapat menyebabkan mengantuk."
         },
         {
           "t": "p",
@@ -45094,7 +45102,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Uji dengan kalimat \"X menyebabkan Y\". Hanya satu pasangan yang masuk akal."
+          "teks": "**Cara Cepat:** Uji dengan kalimat \"X dapat menyebabkan Y\". Hanya satu pasangan yang masuk akal."
         }
       ],
       "sumber": "ai",
@@ -47365,7 +47373,7 @@
         },
         {
           "t": "p",
-          "teks": "3. Akibat kondensasi adalah terbentuknya embun, sehingga jawabannya embun."
+          "teks": "3. Hasil kondensasi uap air adalah titik-titik air yang tampak sebagai embun, sehingga jawabannya embun."
         },
         {
           "t": "p",
@@ -48713,7 +48721,7 @@
         },
         {
           "t": "p",
-          "teks": "1. Kemarau panjang membuat tanaman kekurangan air sehingga panen gagal. Kata pertama adalah sebab, kata kedua akibat."
+          "teks": "1. Kemarau panjang dapat membuat tanaman kekurangan air sehingga panen gagal. Kata pertama adalah sebab, kata kedua akibat."
         },
         {
           "t": "p",
@@ -48753,7 +48761,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Uji kalimat 'A menyebabkan B'. Hanya 'gempa bumi dapat menyebabkan tsunami' yang benar."
+          "teks": "**Cara Cepat:** Uji kalimat 'A dapat menyebabkan B'. Hanya 'gempa bumi dapat menyebabkan tsunami' yang benar."
         }
       ],
       "sumber": "ai",
@@ -50273,7 +50281,7 @@
         },
         {
           "teks": "berputar",
-          "alasan": "Berputar menggambarkan perubahan arah dan dapat terjadi selama penerbangan."
+          "alasan": "Berputar adalah perubahan arah yang dapat terjadi kapan saja selama penerbangan, bukan kegiatan khas pesawat saat tiba di bandara."
         },
         {
           "teks": "bersandar",
@@ -50324,7 +50332,7 @@
         },
         {
           "t": "p",
-          "teks": "C. Berputar menggambarkan perubahan arah dan dapat terjadi selama penerbangan."
+          "teks": "C. Berputar adalah perubahan arah yang dapat terjadi kapan saja selama penerbangan, bukan kegiatan khas pesawat saat tiba di bandara."
         },
         {
           "t": "p",
@@ -52257,7 +52265,7 @@
         },
         {
           "t": "p",
-          "teks": "2. Cari jenis yang termasuk puisi baru. Soneta masuk ke sastra Indonesia lewat Pujangga Baru."
+          "teks": "2. Cari jenis yang termasuk puisi baru. Soneta berasal dari sastra Italia, diperkenalkan dalam sastra Indonesia oleh Muhammad Yamin dan Roestam Effendi pada 1920-an, lalu berkembang pada masa Pujangga Baru."
         },
         {
           "t": "p",
@@ -52573,7 +52581,7 @@
         },
         {
           "teks": "intrusi air laut",
-          "alasan": "Intrusi air laut disebabkan oleh pengambilan air tanah berlebihan di daerah pesisir."
+          "alasan": "Intrusi air laut terutama disebabkan oleh pengambilan air tanah berlebihan di daerah pesisir."
         }
       ],
       "kunci": 2,
@@ -52592,7 +52600,7 @@
         },
         {
           "t": "p",
-          "teks": "1. Rumuskan hubungan: pemupukan berlebih adalah sebab, dan eutrofikasi adalah akibat langsungnya."
+          "teks": "1. Rumuskan hubungan: pemupukan berlebih adalah sebab, dan eutrofikasi adalah akibat yang dapat ditimbulkannya."
         },
         {
           "t": "p",
@@ -52624,7 +52632,7 @@
         },
         {
           "t": "p",
-          "teks": "E. Intrusi air laut disebabkan oleh pengambilan air tanah berlebihan di daerah pesisir."
+          "teks": "E. Intrusi air laut terutama disebabkan oleh pengambilan air tanah berlebihan di daerah pesisir."
         },
         {
           "t": "p",
@@ -53986,7 +53994,7 @@
         },
         {
           "t": "p",
-          "teks": "**Kata Kunci:** A menyebabkan B"
+          "teks": "**Kata Kunci:** A dapat menyebabkan B"
         },
         {
           "t": "p",
@@ -54002,7 +54010,7 @@
         },
         {
           "t": "p",
-          "teks": "3. Yodium dibutuhkan kelenjar tiroid; kekurangannya membuat kelenjar itu membesar (gondok)."
+          "teks": "3. Yodium dibutuhkan kelenjar tiroid; kekurangan yodium yang berlangsung lama dapat membuat kelenjar itu membesar (gondok)."
         },
         {
           "t": "p",
@@ -55177,7 +55185,7 @@
         },
         {
           "t": "p",
-          "teks": "3. Panas merusak lapisan kulit sehingga timbul gelembung berisi cairan."
+          "teks": "3. Panas dapat merusak lapisan kulit sehingga timbul gelembung berisi cairan."
         },
         {
           "t": "p",
@@ -55213,7 +55221,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Pasangkan penyebab dengan akibat khasnya: panas pada kulit menimbulkan lepuh."
+          "teks": "**Cara Cepat:** Pasangkan penyebab dengan akibat khasnya: kulit yang tersiram air panas dapat melepuh."
         }
       ],
       "sumber": "ai",
@@ -57966,7 +57974,7 @@
         },
         {
           "teks": "Perdebatan tentang klasifikasi tokoh dalam novel",
-          "alasan": "Kritik Bonifasius hanya mengisi paragraf 11–13 dan menyangkut pola etos kerja, bukan klasifikasi tokoh secara umum."
+          "alasan": "Kritik Bonifasius hanya dibahas di paragraf 11–12 (ditanggapi Nurul di paragraf 13) dan menyangkut pola etos kerja, bukan klasifikasi tokoh secara umum."
         },
         {
           "teks": "Perubahan jenis pekerjaan masyarakat Indonesia",
@@ -58024,7 +58032,7 @@
         },
         {
           "t": "p",
-          "teks": "C. Kritik Bonifasius hanya mengisi paragraf 11–13 dan menyangkut pola etos kerja, bukan klasifikasi tokoh secara umum."
+          "teks": "C. Kritik Bonifasius hanya dibahas di paragraf 11–12 (ditanggapi Nurul di paragraf 13) dan menyangkut pola etos kerja, bukan klasifikasi tokoh secara umum."
         },
         {
           "t": "p",
@@ -59007,11 +59015,11 @@
         },
         {
           "t": "p",
-          "teks": "2. Paragraf 17 memberi syarat: sastra tidak boleh dipersempit menjadi alat pesan moral."
+          "teks": "2. Paragraf 17 memberi catatan: sastra sebaiknya tidak dipersempit menjadi alat menanamkan nilai."
         },
         {
           "t": "p",
-          "teks": "3. Simpulan yang tepat memadukan manfaat dan syarat tersebut."
+          "teks": "3. Simpulan yang tepat memadukan manfaat dan catatan tersebut."
         },
         {
           "t": "p",
@@ -67174,7 +67182,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Bedakan alat dan bahan, lalu pilih alat yang khas untuk profesi pada C."
+          "teks": "**Cara Cepat:** Bedakan alat dan bahan, lalu pilih alat yang khas untuk pembatik."
         }
       ],
       "sumber": "ai",
@@ -69344,7 +69352,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Hafalkan pasangan optimum dan pesimum: optimis berarti melihat sisi terbaik, sedangkan pesimis melihat sisi terburuk."
+          "teks": "**Cara Cepat:** Ingat akar Latinnya, optimus 'terbaik' dan pessimus 'terburuk': optimis melihat sisi terbaik, sedangkan pesimis melihat sisi terburuk."
         }
       ],
       "sumber": "ai",
@@ -70347,7 +70355,7 @@
       "opsi": [
         {
           "teks": "mungil",
-          "alasan": "Mungil berarti kecil dan menarik. Kata ini menyangkut ukuran, bukan kecantikan."
+          "alasan": "Mungil berarti kecil dan menarik. Maknanya terikat pada ukuran kecil, sedangkan molek tidak menyangkut ukuran, sehingga keduanya tidak setara."
         },
         {
           "teks": "elok"
@@ -70405,7 +70413,7 @@
         },
         {
           "t": "p",
-          "teks": "A. Mungil berarti kecil dan menarik. Kata ini menyangkut ukuran, bukan kecantikan."
+          "teks": "A. Mungil berarti kecil dan menarik. Maknanya terikat pada ukuran kecil, sedangkan molek tidak menyangkut ukuran, sehingga keduanya tidak setara."
         },
         {
           "t": "p",
@@ -71210,7 +71218,7 @@
         },
         {
           "t": "p",
-          "teks": "1. Tetapkan hubungan soal: peristiwa A mengakibatkan B."
+          "teks": "1. Tetapkan hubungan soal: peristiwa A dapat mengakibatkan B."
         },
         {
           "t": "p",
@@ -71254,7 +71262,7 @@
         },
         {
           "t": "p",
-          "teks": "**Cara Cepat:** Buat kalimat \"A menyebabkan B\", lalu pilih opsi yang tetap logis."
+          "teks": "**Cara Cepat:** Buat kalimat \"A dapat menyebabkan B\", lalu pilih opsi yang tetap logis."
         }
       ],
       "sumber": "ai",
@@ -74118,22 +74126,22 @@
       "opsi": [
         {
           "teks": "tarian",
-          "alasan": "Tarian gerak berirama. Gending sering mengiringinya, tetapi gending sendiri bunyi musik."
+          "alasan": "Tarian adalah gerak berirama. Gending sering mengiringinya, tetapi gending sendiri adalah bunyi musik."
         },
         {
           "teks": "gamelan",
-          "alasan": "Gamelan seperangkat alat musik yang memainkan gending, bukan gendingnya."
+          "alasan": "Gamelan adalah seperangkat alat musik untuk memainkan gending, bukan gendingnya."
         },
         {
           "teks": "lagu"
         },
         {
           "teks": "pantun",
-          "alasan": "Pantun puisi lama yang diucapkan atau dibacakan, bukan komposisi musik."
+          "alasan": "Pantun adalah puisi lama yang diucapkan atau dibacakan, bukan komposisi musik."
         },
         {
           "teks": "sajak",
-          "alasan": "Sajak karya puisi, bukan lagu."
+          "alasan": "Sajak adalah karya puisi, bukan lagu."
         }
       ],
       "kunci": 2,
@@ -74172,23 +74180,23 @@
         },
         {
           "t": "p",
-          "teks": "A. Tarian gerak berirama. Gending sering mengiringinya, tetapi gending sendiri bunyi musik."
+          "teks": "A. Tarian adalah gerak berirama. Gending sering mengiringinya, tetapi gending sendiri adalah bunyi musik."
         },
         {
           "t": "p",
-          "teks": "B. Gamelan seperangkat alat musik yang memainkan gending, bukan gendingnya."
+          "teks": "B. Gamelan adalah seperangkat alat musik untuk memainkan gending, bukan gendingnya."
         },
         {
           "t": "p",
-          "teks": "D. Pantun puisi lama yang diucapkan atau dibacakan, bukan komposisi musik."
+          "teks": "D. Pantun adalah puisi lama yang diucapkan atau dibacakan, bukan komposisi musik."
         },
         {
           "t": "p",
-          "teks": "E. Sajak karya puisi, bukan lagu."
+          "teks": "E. Sajak adalah karya puisi, bukan lagu."
         },
         {
           "t": "p",
-          "teks": "**Jebakan Soal:** Gamelan selalu dikaitkan dengan gending sehingga mudah disamakan."
+          "teks": "**Jebakan Soal:** Gamelan sangat erat dengan gending sehingga mudah disamakan."
         },
         {
           "t": "p",
@@ -79767,7 +79775,7 @@
       "pembahasan": [
         {
           "t": "p",
-          "teks": "**Konsep:** Aerologi (nomina) dalam KBBI disepadankan dengan meteorologi, yaitu ilmu tentang atmosfer dan cuaca. Unsurnya berasal dari bahasa Yunani: aer berarti 'udara' dan -logi berarti 'ilmu'."
+          "teks": "**Konsep:** Aerologi (nomina) adalah ilmu tentang udara atau atmosfer, terutama lapisan atas, dan termasuk dalam meteorologi, yaitu ilmu tentang atmosfer dan cuaca. Unsur kata aerologi berasal dari bahasa Yunani: aer berarti 'udara' dan -logi berarti 'ilmu'. Di antara opsi, meteorologi adalah padanan terdekat."
         },
         {
           "t": "p",
@@ -90525,7 +90533,7 @@
         },
         {
           "teks": "pengawal",
-          "alasan": "Pengawal adalah orang yang menjaga keselamatan pihak lain. Konteksnya dekat dengan dunia kekerasan, tetapi maknanya berbeda."
+          "alasan": "Pengawal adalah orang yang menjaga keselamatan pihak lain. Kata ini tidak bermakna penjahat."
         },
         {
           "teks": "petualang",
@@ -90576,7 +90584,7 @@
         },
         {
           "t": "p",
-          "teks": "D. Pengawal adalah orang yang menjaga keselamatan pihak lain. Konteksnya dekat dengan dunia kekerasan, tetapi maknanya berbeda."
+          "teks": "D. Pengawal adalah orang yang menjaga keselamatan pihak lain. Kata ini tidak bermakna penjahat."
         },
         {
           "t": "p",
@@ -91657,7 +91665,7 @@
       "pembahasan": [
         {
           "t": "p",
-          "teks": "**Konsep:** Gimnospermae adalah kelompok tumbuhan dengan ciri pembeda berupa biji yang tidak terbungkus daging buah. Pasangannya kelompok makhluk hidup dan ciri khasnya, dengan urutan kelompok lebih dulu."
+          "teks": "**Konsep:** Gimnospermae adalah kelompok tumbuhan dengan ciri pembeda berupa bakal biji yang tidak terlindung oleh bakal buah. Pasangannya kelompok makhluk hidup dan ciri khasnya, dengan urutan kelompok lebih dulu."
         },
         {
           "t": "p",
@@ -98282,7 +98290,7 @@
         },
         {
           "t": "p",
-          "teks": "**Jebakan Soal:** Semua opsi berkaitan dengan batik. Malam dan soga mudah dipilih karena selalu dipakai saat membatik, padahal keduanya bahan, bukan alat."
+          "teks": "**Jebakan Soal:** Semua opsi berkaitan dengan batik. Malam dan soga mudah dipilih karena lazim dipakai dalam membatik, padahal keduanya bahan, bukan alat."
         },
         {
           "t": "p",
@@ -106747,7 +106755,7 @@
       "opsi": [
         {
           "teks": "Tanggul : Banjir",
-          "alasan": "Tanggul mencegah banjir. Tanggul tidak menyebabkan banjir."
+          "alasan": "Tanggul dibangun untuk menahan atau mengurangi risiko banjir, bukan menyebabkannya."
         },
         {
           "teks": "Limbah pabrik : Air tercemar"
@@ -106785,7 +106793,7 @@
         },
         {
           "t": "p",
-          "teks": "2. Uji tiap pasangan dengan kalimat 'X menyebabkan Y'."
+          "teks": "2. Uji tiap pasangan dengan kalimat 'X dapat menyebabkan Y'."
         },
         {
           "t": "p",
@@ -106793,7 +106801,7 @@
         },
         {
           "t": "p",
-          "teks": "4. Tanggul justru mencegah banjir, dan erupsi sama artinya dengan letusan."
+          "teks": "4. Tanggul justru dibangun untuk menahan banjir, dan erupsi sama artinya dengan letusan."
         },
         {
           "t": "p",
@@ -106809,7 +106817,7 @@
         },
         {
           "t": "p",
-          "teks": "A. Tanggul mencegah banjir. Tanggul tidak menyebabkan banjir."
+          "teks": "A. Tanggul dibangun untuk menahan atau mengurangi risiko banjir, bukan menyebabkannya."
         },
         {
           "t": "p",
@@ -117231,7 +117239,7 @@
         },
         {
           "teks": "cepat",
-          "alasan": "Cepat menyangkut laju gerak. Kata ini terkecoh oleh frekuensi dalam fisika, padahal frekuen berarti kerap terjadi."
+          "alasan": "Cepat menyangkut laju gerak. Pengecoh ini memanfaatkan kata frekuensi dalam fisika, padahal frekuen berarti kerap terjadi."
         },
         {
           "teks": "ramai",
@@ -117289,7 +117297,7 @@
         },
         {
           "t": "p",
-          "teks": "B. Cepat menyangkut laju gerak. Kata ini terkecoh oleh frekuensi dalam fisika, padahal frekuen berarti kerap terjadi."
+          "teks": "B. Cepat menyangkut laju gerak. Pengecoh ini memanfaatkan kata frekuensi dalam fisika, padahal frekuen berarti kerap terjadi."
         },
         {
           "t": "p",
@@ -118452,7 +118460,7 @@
         },
         {
           "t": "p",
-          "teks": "4. Kedinginan menyebabkan menggigil, jadi urutan dalam opsi itu terbalik."
+          "teks": "4. Kedinginan dapat menyebabkan menggigil, jadi urutan dalam opsi itu terbalik."
         },
         {
           "t": "p",
@@ -119746,7 +119754,7 @@
         },
         {
           "t": "p",
-          "teks": "3. Perawat adalah pelaku, demam adalah penyebab menggigil, dan kayu jati adalah bahan lemari."
+          "teks": "3. Perawat adalah pelaku, demam dapat membuat badan menggigil, dan kayu jati adalah bahan lemari."
         },
         {
           "t": "p",
@@ -125308,7 +125316,7 @@
         },
         {
           "t": "p",
-          "teks": "5) Para ahli menilai adaptasi semacam ini makin penting dipelajari. Pemanasan global membuat sebagian wilayah gurun meluas, sementara prinsip penghematan air pada hewan gurun mulai ditiru dalam rancangan bangunan dan alat penangkap embun."
+          "teks": "5) Para ahli menilai adaptasi semacam ini makin penting dipelajari. Pemanasan global turut mendorong meluasnya sebagian wilayah gurun, sementara prinsip penghematan air pada hewan gurun mulai ditiru dalam rancangan bangunan dan alat penangkap embun."
         }
       ]
     },

@@ -125,15 +125,17 @@ const logikaKuantor = famili({
     const tidakPasti = calon.filter((q) => !model.every((m) => berlaku(q, m, 3)));
     const pakai = r.shuffle(tidakPasti).slice(0, 4);
     if (pakai.length < 4) return null;
-    const alasan = (q: Pernyataan) => `simpulan "${tulis(q, tema)}" tidak selalu berlaku pada semua keadaan yang memenuhi premis`;
+    const alasan = (q: Pernyataan) => alasanKuantor(q, pola.p, kunciQ, model, tema);
     const pengecoh: Pengecoh[] = pakai.map((q) => ({ teks: tulis(q, tema), alasan: alasan(q) }));
     if (kunciQ) {
       const kunci = tulis(kunciQ, tema);
+      // Istilah penghubung adalah istilah yang muncul di kedua premis.
+      const tengah = [pola.p[1].x, pola.p[1].y].find((i) => i === pola.p[0].x || i === pola.p[0].y) ?? 0;
       return {
         stem: [p(`Pilihlah kesimpulan yang paling tepat dari premis berikut.`), p(`${tulis(pola.p[0], tema)}.`), p(`${tulis(pola.p[1], tema)}.`)],
         kunci, pengecoh,
         konsep: 'Kesimpulan yang sah harus benar pada setiap keadaan yang memenuhi semua premis.',
-        langkah: [`Hubungkan kedua premis lewat istilah yang sama, yaitu ${tema[0]}${pola.p[1].y === 1 ? ` atau ${tema[1]}` : ''}.`, `Kesimpulan yang pasti: ${kunci}.`],
+        langkah: [`Hubungkan kedua premis lewat istilah yang sama, yaitu ${tema[tengah]}.`, `Kesimpulan yang pasti: ${kunci}.`],
         caraCepat: 'Gambar dua premis sebagai diagram Venn, lalu uji setiap opsi.',
         bukti: { tema },
       } satisfies Draf;
@@ -190,6 +192,59 @@ const asalEkuivalen = (i: number): Pernyataan => {
   return { b: 'tidak-ada', x: 0, y: 1 };
 };
 
+/** Pernyataan dua istilah sebagai frasa kecil di tengah kalimat alasan. */
+function frasa(q: Pernyataan, istilah: string[]): string {
+  const [x, y] = [istilah[q.x], istilah[q.y]];
+  if (q.b === 'semua') return `semua ${x} adalah ${y}`;
+  if (q.b === 'beberapa') return `ada ${x} yang merupakan ${y}`;
+  if (q.b === 'tidak-ada') return `tidak ada ${x} yang merupakan ${y}`;
+  return `ada ${x} yang bukan ${y}`;
+}
+
+const LAWAN: Record<Bentuk, Bentuk> = { semua: 'beberapa-bukan', beberapa: 'tidak-ada', 'tidak-ada': 'beberapa', 'beberapa-bukan': 'semua' };
+const ingkar = (q: Pernyataan): Pernyataan => ({ ...q, b: LAWAN[q.b] });
+const samaPernyataan = (a: Pernyataan, b: Pernyataan) => a.b === b.b && a.x === b.x && a.y === b.y;
+
+/**
+ * Alasan pengecoh soal setara/ingkaran, menurut bentuk opsinya. `tahu` adalah satu-satunya hal yang dipastikan soal
+ * (sama dengan kunci). Opsi yang salah pada setiap keadaan disebut bertentangan; opsi yang kadang benar disebut
+ * belum tentu, disertai keadaan yang menyangkalnya. Keadaan itu diambil dari model, jadi selalu sesuai dengan soal.
+ */
+function alasanEkuivalen(q: Pernyataan, tahu: Pernyataan, asal: Pernyataan, salah: boolean, model: number[], tema: string[]): string {
+  const sangkal = frasa(ingkar(q), tema);
+  if (salah && samaPernyataan(q, asal)) return 'pernyataan ini sama dengan pernyataan pada soal, yang diketahui salah';
+  if (model.every((m) => !berlaku(q, m, 2))) {
+    if (samaPernyataan(q, ingkar(tahu))) return `bertentangan langsung dengan keterangan soal: ${frasa(tahu, tema)}, jadi tidak mungkin ${frasa(q, tema)}`;
+    return `bertentangan dengan keterangan soal: ${frasa(tahu, tema)}, sehingga pasti ${sangkal}`;
+  }
+  if (q.b === tahu.b && q.x === tahu.y && q.y === tahu.x) {
+    return `merupakan pembalikan yang tidak sah: ${frasa(tahu, tema)} tidak berarti ${frasa(q, tema)}; bisa saja ${sangkal}`;
+  }
+  return `belum tentu benar: soal hanya memastikan ${frasa(tahu, tema)}, sehingga bisa saja ${sangkal}`;
+}
+
+/**
+ * Alasan pengecoh logika kuantor. Opsi yang salah pada setiap keadaan dikaitkan dengan premis yang menyangkalnya,
+ * atau dengan kesimpulan sah bila perlu kedua premis. Opsi yang kadang benar diberi keadaan yang menyangkalnya;
+ * keadaan itu diambil dari model kedua premis, jadi premis tetap terpenuhi.
+ */
+function alasanKuantor(q: Pernyataan, premis: Pernyataan[], kunci: Pernyataan | undefined, model: number[], tema: string[]): string {
+  const sangkal = frasa(ingkar(q), tema);
+  const ke = ['pertama', 'kedua'];
+  if (model.every((m) => !berlaku(q, m, 3))) {
+    const i = premis.findIndex((x) => modelPremis([x], 3).every((m) => !berlaku(q, m, 3)));
+    if (i >= 0 && samaPernyataan(q, ingkar(premis[i]))) return `bertentangan langsung dengan premis ${ke[i]}: ${frasa(premis[i], tema)}, jadi tidak mungkin ${frasa(q, tema)}`;
+    if (i >= 0) return `bertentangan dengan premis ${ke[i]}: ${frasa(premis[i], tema)}, sehingga pasti ${sangkal}`;
+    if (kunci && samaPernyataan(q, ingkar(kunci))) return `bertentangan dengan kesimpulan yang sah dari kedua premis, yaitu ${frasa(kunci, tema)}`;
+    if (kunci) return `bertentangan dengan kedua premis: dari keduanya, ${frasa(kunci, tema)}, sehingga pasti ${sangkal}`;
+    return `bertentangan dengan kedua premis, sehingga pasti ${sangkal}`;
+  }
+  const dikenal = [...premis.map((x, i) => ({ q: x, nama: `premis ${ke[i]}` })), ...(kunci ? [{ q: kunci, nama: 'kesimpulan yang sah' }] : [])];
+  const balik = (q.b === 'semua' || q.b === 'beberapa-bukan') ? dikenal.find((d) => d.q.b === q.b && d.q.x === q.y && d.q.y === q.x) : undefined;
+  if (balik) return `merupakan pembalikan yang tidak sah dari ${balik.nama}: ${frasa(balik.q, tema)} tidak berarti ${frasa(q, tema)}; bisa saja ${sangkal}`;
+  return `belum tentu benar: bisa saja ${sangkal}, dan kedua premis tetap terpenuhi`;
+}
+
 const KONSEP_INGKARAN: Record<Bentuk, string> = {
   semua: 'Ingkaran dari “Semua A adalah B” adalah “Beberapa A bukan B”.',
   beberapa: 'Ingkaran dari “Beberapa A adalah B” adalah “Tidak ada A yang B”.',
@@ -217,7 +272,7 @@ const ekuivalen = famili({
       stem: [p(`Jika pernyataan "${pola.bentuk(tema[0], tema[1])}" ${pola.benar ? 'benar' : 'salah'}, maka pernyataan yang pasti benar adalah …`)],
       kunci: tulis(kunciQ, tema),
       pengecoh: [
-        ...pakai.map((q) => ({ teks: tulis(q, tema), alasan: 'pernyataan ini tidak selalu berlaku pada keadaan yang memenuhi soal' })),
+        ...pakai.map((q) => ({ teks: tulis(q, tema), alasan: alasanEkuivalen(q, kunciQ, asal, !pola.benar, model, tema) })),
         { teks: TAK_BISA, alasan: 'ada pernyataan lain yang pasti benar' },
       ],
       konsep: pola.benar ? 'Pernyataan yang benar bisa ditulis ulang dalam bentuk lain yang setara.' : KONSEP_INGKARAN[asal.b],

@@ -5,6 +5,7 @@ import { kemiripan } from '../lib/kemiripan';
 import { levelSoal, suntingSoal } from '../lib/mutu';
 import type { Batch, Pengaturan, SidikFr, Soal, Stimulus } from '../lib/types';
 import { SEMUA_FAMILI } from '../lib/variasi';
+import { nilaiOpsi } from '../lib/variasi/dasar';
 
 let gagal = 0;
 function cek(nama: string, lulus: boolean, rincian = '') {
@@ -219,6 +220,27 @@ cek('Pola Kuantitatif dan Penalaran tersebar rata dalam setiap paket', lewatBata
 const spldvTertukar = Object.values(bp.soal).filter((s) => s.asal.famili === 'hitung-spldv' && !/\^\{?[a-z]\}?\$ = …/.test(teksSoal(s))
   && s.opsi.some((o) => /tertukar/.test(o.alasan ?? '')));
 cek('Pengecoh persamaan tidak menyebut variabel tertukar bila hasilnya simetris', spldvTertukar.length === 0, spldvTertukar.slice(0, 3).map((s) => s.id).join(', '));
+// Hasil QC 2: alasan pengecoh harus menjelaskan asal angkanya, dan opsi tidak boleh bernilai sama dengan tulisan berbeda.
+const nilaiTampil = (teks: string): number | null => {
+  // Hanya opsi yang berupa satu bilangan (boleh pecahan, akar, persen, Rp, atau satuan di belakang).
+  const t = teks.trim().replace(/^Rp\s?/, '').replace(/\s+[A-Za-z][A-Za-z²³/]*$/u, '');
+  const inti = t.replace(/\$/g, '').replace(/\\(d?frac|sqrt|left|right|%)/g, '');
+  if (/,\s/.test(inti) || !/^[-−]?(\d[\d.,]*|\{\d+\}\{\d+\}|\d*\{\d+\})%?$/.test(inti.replace(/\s/g, ''))) return null;
+  const persen = /%\$?$/.test(t);
+  const n = nilaiOpsi(t.replace(/\\?%(\$?)$/, '$1'));
+  return Number.isFinite(n) ? (persen ? n / 100 : n) : null;
+};
+const opsiSamaNilai = Object.values(bp.soal).filter((s) => s.subtes === 'kuantitatif').filter((s) => {
+  const v = s.opsi.map((o) => nilaiTampil(o.teks ?? '')).filter((x): x is number => x !== null);
+  return v.some((x, i) => v.some((y, j) => j > i && Math.abs(x - y) < 1e-9));
+});
+cek('Opsi Kuantitatif tidak bernilai sama dengan tulisan berbeda', opsiSamaNilai.length === 0, opsiSamaNilai.slice(0, 3).map((s) => `${s.id}: ${s.opsi.map((o) => o.teks).join(' | ')}`).join('; '));
+const alasanKarangan = Object.values(bp.soal).filter((s) => s.opsi.some((o) => /tanpa alasan|kurang tepat$/.test(o.alasan ?? '')));
+cek('Tidak ada alasan pengecoh "tanpa alasan" atau "kurang tepat"', alasanKarangan.length === 0, alasanKarangan.slice(0, 3).map((s) => s.id).join(', '));
+const k23 = kuantitatifTO1Awal()[22];
+cek('TO1 Kuantitatif 23: pengecoh 4 dijelaskan sebagai D yang dipakai langsung', k23.asal.famili === 'hitung-jarak-akar'
+  && k23.opsi.some((o) => o.teks === '$4$' && /D = 4/.test(o.alasan ?? '') && /secara langsung/.test(o.alasan ?? '')));
+function kuantitatifTO1Awal() { return bp.paket[0].soal.kuantitatif.map((id) => bp.soal[id]); }
 const kuantitatifTO1 = bp.paket[0].soal.kuantitatif.map((id) => bp.soal[id]);
 for (const [awal, ulang, pola] of [
   [52, 62, 'komparasi-bagi-positif'],
@@ -296,6 +318,11 @@ if (stokPenuh) {
     for (const s of xs) for (const o of s.opsi) if (stem.has(rapi(o.teks ?? ''))) pasanganUlang += 1;
   }
   cek('Pasangan analogi tidak muncul lagi sebagai opsi dalam satu paket', pasanganUlang === 0, `ulang ${pasanganUlang}`);
+  const kunciAnalogiUlang = bp.paket.flatMap((p) => {
+    const kunci = p.soal.verbal.map((id) => bp.soal[id]).filter((s) => s.materi === 'analogi').map((s) => rapi(s.opsi[s.kunci].teks ?? ''));
+    return kunci.filter((k, i) => kunci.indexOf(k) !== i).map((k) => `${p.id} ${k}`);
+  });
+  cek('Kunci analogi tidak berulang dalam satu paket', kunciAnalogiUlang.length === 0, kunciAnalogiUlang.slice(0, 5).join('; '));
 }
 
 console.log(`RINGKASAN -> verify:rakit ${gagal === 0 ? 'lulus' : `gagal ${gagal}`}`);

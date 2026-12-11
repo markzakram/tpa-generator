@@ -20,17 +20,26 @@ const akarGabung = famili({
     const koefX = a * u;
     const koefY = b * v - c * w;
     if (koefY <= 0) return null;
+    // Susunan ini sejak versi awal ditolak karena opsinya kembar. Tetap ditolak agar seed yang sama memberi soal yang sama.
+    if (a + u === koefX || v === w || b === c || Math.abs(b * w - c * v) === b * v + c * w) return null;
     const ekspr = `${a}\\sqrt{${u * u * x}} - ${b}\\sqrt{${v * v * y}} + ${c}\\sqrt{${w * w * y}}`;
     const bentuk = (kx: number, ky: number, tanda: '+' | '-') => m(`${kx}\\sqrt{${x}} ${tanda} ${ky}\\sqrt{${y}}`);
+    const kunci = bentuk(koefX, koefY, '-');
+    // Hasil QC 2: setiap pengecoh berasal dari satu salah langkah yang angkanya bisa dilacak.
+    const tukar = b * w - c * v;
+    const pengecoh = [
+      { teks: bentuk(koefX, koefY, '+'), alasan: `tanda suku ${m(`\\sqrt{${y}}`)} seharusnya negatif` },
+      { teks: bentuk(koefX, b * v + c * w, '-'), alasan: 'suku ketiga dijumlahkan ke suku kedua, padahal tandanya berbeda' },
+      { teks: bentuk(a + u, koefY, '-'), alasan: `koefisien ${a} dan hasil akar ${u} dijumlahkan, seharusnya dikalikan` },
+      ...(tukar === 0 ? [] : [{
+        teks: bentuk(koefX, Math.abs(tukar), tukar > 0 ? '-' : '+'),
+        alasan: `hasil akar suku kedua dan ketiga tertukar, sehingga suku ${m(`\\sqrt{${y}}`)} dihitung ${m(`-${b} \\times ${w} + ${c} \\times ${v} = ${-tukar}`)}`,
+      }]),
+      { teks: bentuk(a * u * u, koefY, '-'), alasan: `faktor ${u * u} pada suku pertama dikeluarkan tanpa diakarkan, padahal ${m(`\\sqrt{${u * u}} = ${u}`)}` },
+    ].filter((o, i, xs) => o.teks !== kunci && xs.findIndex((z) => z.teks === o.teks) === i).slice(0, 4);
     return {
       stem: [p(`Bentuk sederhana dari ${m(ekspr)} adalah …`)],
-      kunci: bentuk(koefX, koefY, '-'),
-      pengecoh: [
-        { teks: bentuk(koefX, koefY, '+'), alasan: `tanda suku ${m(`\\sqrt{${y}}`)} seharusnya negatif` },
-        { teks: bentuk(koefX, b * v + c * w, '-'), alasan: 'suku ketiga dijumlahkan ke suku kedua, padahal tandanya berbeda' },
-        { teks: bentuk(a + u, koefY, '-'), alasan: `koefisien ${a} dan hasil akar ${u} dijumlahkan, seharusnya dikalikan` },
-        { teks: bentuk(koefX, Math.abs(b * w - c * v) || koefY + 1, '-'), alasan: 'hasil akar suku kedua dan ketiga tertukar' },
-      ],
+      kunci, pengecoh,
       konsep: 'Akar disederhanakan dengan mengeluarkan faktor kuadrat sempurna, lalu suku sejenis digabung.',
       langkah: [
         `${m(`${a}\\sqrt{${u * u * x}} = ${a} \\times ${u}\\sqrt{${x}} = ${koefX}\\sqrt{${x}}`)}.`,
@@ -62,15 +71,17 @@ const akarRasional = famili({
         { n: -nilai, alasan: 'tanda penyebut terbalik, padahal penyebutnya $' + `${a * a} - ${b}` + '$' },
         { n: (a * a + b) / (a * a - b), alasan: 'faktor 2 pada pembilang terlewat' },
         { n: (2 * (a * a - b)) / (a * a - b), alasan: 'pembilang dihitung sebagai selisih kuadrat, seharusnya jumlah kuadrat' },
-        { n: (2 * (a * a + b)) / (a * a + b + 1), alasan: 'penyebut tidak dihitung sebagai selisih kuadrat' },
+        { n: 2 * (a * a + b), alasan: `pembilang ${m(`2(${a * a} + ${b}) = ${2 * (a * a + b)}`)} belum dibagi penyebut ${m(`${a * a} - ${b}`)}` },
+        { n: 1, alasan: 'pembilang dijumlahkan dengan pembilang dan penyebut dengan penyebut, padahal penyebutnya harus disamakan dulu' },
+        { n: (2 * a * a) / (a * a - b), alasan: `saat mengkuadratkan, suku ${m(`(\\sqrt{${b}})^2 = ${b}`)} terlewat sehingga pembilangnya hanya ${m(`2 \\times ${a * a} = ${2 * a * a}`)}` },
       ],
       konsep: 'Dua pecahan yang penyebutnya sekawan dijumlahkan dengan menyamakan penyebut.',
       langkah: [
         `Penyebut bersama: ${m(`(${a} + \\sqrt{${b}})(${a} - \\sqrt{${b}}) = ${a * a} - ${b} = ${a * a - b}`)}.`,
         `Pembilang: ${m(`(${a} - \\sqrt{${b}})^2 + (${a} + \\sqrt{${b}})^2 = 2(${a * a} + ${b}) = ${2 * (a * a + b)}`)}.`,
-        `Hasilnya ${m(`\\frac{${2 * (a * a + b)}}{${a * a - b}}`)} = ${tampil(nilai)}.`,
+        a * a - b === 1 ? `Penyebutnya 1, jadi hasilnya ${tampil(nilai)}.` : `Hasilnya ${m(`\\frac{${2 * (a * a + b)}}{${a * a - b}}`)} = ${tampil(nilai)}.`,
       ],
-      caraCepat: 'Gunakan bentuk $\\frac{2(a^2 + b)}{a^2 - b}$.',
+      caraCepat: `Untuk bentuk ${m('\\frac{a - \\sqrt{b}}{a + \\sqrt{b}} + \\frac{a + \\sqrt{b}}{a - \\sqrt{b}}')}, hasilnya langsung ${m('\\frac{2(a^2 + b)}{a^2 - b}')}.`,
     });
   },
   periksa(s) {
@@ -83,6 +94,8 @@ const pecahanSilang = famili({
   buat(r, t) {
     const ambil = () => r.int(2, besar(t, 7, 9, 12));
     const [a, b, c, d, e, f] = [ambil(), ambil(), ambil(), ambil(), ambil(), ambil()];
+    // Telaah TO1: pecahan pada stem tidak boleh bernilai bulat, misalnya 5/5 atau 12/3.
+    if ([[a, b], [c, d], [e, f], [a, c], [f, b], [e, d]].some(([x, y]) => x % y === 0)) return null;
     // Pembilang dan penyebut dibuat dari bilangan yang sama dengan susunan berbeda.
     const atas = (a * c * e) / (b * d * f);
     const bawah = (a * f) / (b * c) * (e / d);
@@ -98,8 +111,12 @@ const pecahanSilang = famili({
       { teks: m(nilaiBalik), alasan: 'pembilang dan penyebut hasil akhir terbalik' },
       { teks: tampil(c, f), alasan: `hasil belum dikuadratkan; ${c} dan ${f} masing-masing muncul dua kali` },
       { teks: m('1'), alasan: `bilangan ${c} dan ${f} tidak saling habis karena letaknya berbeda` },
-      { teks: tampil(P + Q, Q), alasan: 'hasil pembagian dijumlahkan dengan 1' },
-    ];
+      { teks: m(pecahan(a * a * e * e, b * b * d * d)), alasan: 'pecahan atas dan pecahan bawah dikalikan, padahal seharusnya dibagi' },
+      { teks: tampil(a * c * e, b * d * f), alasan: `yang dihitung hanya pecahan atas ${m(`\\frac{${a} \\times ${c} \\times ${e}}{${b} \\times ${d} \\times ${f}}`)}, pembagian oleh pecahan bawah terlewat` },
+      { teks: tampil(a * f * e, c * b * d), alasan: `yang dihitung hanya pecahan bawah ${m(`\\frac{${a} \\times ${f} \\times ${e}}{${c} \\times ${b} \\times ${d}}`)}, pecahan atas belum dibagi olehnya` },
+      // Cadangan terakhir bila semua salah langkah di atas kebetulan bernilai sama.
+      { teks: tampil(P + Q, Q), alasan: `nilai ${tampil(P + Q, Q)} tidak diperoleh dari langkah hitung yang benar` },
+    ].filter((x, i, xs) => x.teks !== m(nilai) && xs.findIndex((y) => y.teks === x.teks) === i).slice(0, 4);
     return {
       stem: [p(`Nilai dari ${m(ekspr)} adalah …`)],
       kunci: m(nilai), pengecoh,
@@ -124,14 +141,18 @@ const selisihPersen = famili({
     const besarP = skala;
     const kecilP = skala / r.pick([10, 100]);
     const hasil = besarP - kecilP;
+    // Hasil QC 2: opsi tanpa persen bernilai 100 kali lipat, jadi tidak boleh sama nilainya dengan opsi lain yang berpersen.
+    // Koma pada kecilP digeser ke arah yang tidak membuatnya sama dengan besarP.
+    const geserKanan = !sama(kecilP * 10, besarP);
+    const kecilGeser = geserKanan ? kecilP * 10 : kecilP / 10;
     return {
       stem: [p(`${fmt(kecilP)}% = ${fmt(besarP)}% − …`)],
       kunci: `${fmt(hasil)}%`,
       pengecoh: [
-        { teks: `${fmt(hasil / 10)}%`, alasan: 'koma bergeser satu tempat' },
-        { teks: `${fmt(hasil * 10)}%`, alasan: 'koma bergeser satu tempat ke kanan' },
-        { teks: fmt(hasil), alasan: 'tanda persen hilang, sehingga nilainya 100 kali lebih besar' },
-        { teks: fmt(hasil / 10), alasan: 'koma bergeser dan tanda persen hilang' },
+        { teks: `${fmt(besarP + kecilP)}%`, alasan: `kedua persen dijumlahkan, padahal bilangan yang dicari adalah selisih ${fmt(besarP)}% dan ${fmt(kecilP)}%` },
+        { teks: `${fmt(besarP - kecilGeser)}%`, alasan: `koma pada ${fmt(kecilP)}% bergeser satu tempat ke ${geserKanan ? 'kanan' : 'kiri'} sehingga terbaca ${fmt(kecilGeser)}%` },
+        { teks: fmt(hasil), alasan: `tanda persen hilang, padahal ${fmt(hasil)} tanpa persen bernilai 100 kali ${fmt(hasil)}%` },
+        { teks: `${fmt(hasil / 10)}%`, alasan: `koma pada hasil ${fmt(hasil)} bergeser satu tempat ke kiri` },
       ],
       konsep: 'Persen bisa dikurangkan langsung selama satuannya sama-sama persen.',
       langkah: [`Bilangan yang dicari sama dengan ${fmt(besarP)}% − ${fmt(kecilP)}%.`, `Hasilnya ${fmt(hasil)}%.`],
@@ -157,9 +178,12 @@ const desimalBerulang = famili({
       tampil: mpDari,
       salah: [
         { n: b / a, alasan: 'pembagian terbalik' },
-        { n: (a * b) / 9, alasan: 'kedua bilangan dikalikan, padahal soal meminta pembagian' },
-        { n: (a + b) / 9, alasan: 'kedua bilangan dijumlahkan' },
-        { n: (a - b) / 9, alasan: 'kedua bilangan dikurangkan' },
+        { n: (a * b) / 81, alasan: `kedua bilangan dikalikan, ${m(`\\frac{${a}}{9} \\times \\frac{${b}}{9} = \\frac{${a * b}}{81}`)}, padahal soal meminta pembagian` },
+        { n: (a + b) / 9, alasan: `kedua bilangan dijumlahkan, ${m(`\\frac{${a}}{9} + \\frac{${b}}{9}`)}, padahal soal meminta pembagian` },
+        { n: (a - b) / 9, alasan: `kedua bilangan dikurangkan, ${m(`\\frac{${a}}{9} - \\frac{${b}}{9}`)}, padahal soal meminta pembagian` },
+        // Hanya satu bilangan diperlakukan sebagai desimal berulang; yang lain dibaca sebagai desimal satu angka.
+        { n: (9 * a) / (10 * b), alasan: `${m(`0{,}${a}${a}${a}\\ldots`)} dibaca ${m(`\\frac{${a}}{10}`)}, padahal desimal berulang ini bernilai ${m(`\\frac{${a}}{9}`)}` },
+        { n: (10 * a) / (9 * b), alasan: `${m(`0{,}${b}${b}${b}\\ldots`)} dibaca ${m(`\\frac{${b}}{10}`)}, padahal desimal berulang ini bernilai ${m(`\\frac{${b}}{9}`)}` },
       ],
       konsep: 'Desimal berulang satu angka $0,\\overline{d}$ sama dengan $\\frac{d}{9}$.',
       langkah: [`Ubah kedua bilangan menjadi pecahan: ${m(`\\frac{${a}}{9}`)} dan ${m(`\\frac{${b}}{9}`)}.`, `Penyebut 9 saling habis, sehingga hasilnya ${mp(a, b)}.`],
@@ -180,14 +204,29 @@ const duaAngkaTerakhir = famili({
     const total = suku.reduce((x, y) => x + y, 0) % 100;
     const dua = (x: number) => String(((x % 100) + 100) % 100).padStart(2, '0');
     const satuan = suku.reduce((x, y) => x + (y % 10), 0) % 10;
-    const pengecoh = [dua(total + 10), dua(total + 1), dua(total + 90), dua(total + 11), dua(total + 21)].filter((x, i, xs) => x !== dua(total) && xs.indexOf(x) === i).slice(0, 4);
+    // Hasil QC 2: setiap pengecoh berasal dari satu salah langkah pada kolom satuan, kolom puluhan, atau simpanannya.
+    const U = suku.reduce((x, y) => x + (y % 10), 0);
+    const T = suku.reduce((x, y) => x + (Math.floor(y / 10) % 10), 0);
+    const simpan = Math.floor(U / 10);
+    const pengecoh = [
+      ...(simpan % 10 ? [{ teks: dua(10 * T + (U % 10)), alasan: `simpanan ${simpan} dari jumlah angka satuan ${U} tidak ditambahkan ke jumlah angka puluhan ${T}` }] : []),
+      {
+        teks: dua(total + 10),
+        alasan: simpan ? `simpanan dari jumlah angka satuan ${U} dihitung ${simpan + 1}, padahal ${simpan}` : `jumlah angka satuan ${U} kurang dari 10, tetapi tetap diberi simpanan 1 ke puluhan`,
+      },
+      ...(simpan >= 2 ? [{ teks: dua(total - 10), alasan: `simpanan dari jumlah angka satuan ${U} dihitung ${simpan - 1}, padahal ${simpan}` }] : []),
+      { teks: dua(total + 1), alasan: `jumlah angka satuan keliru dihitung ${U + 1}, padahal ${U}` },
+      ...(U >= 1 ? [{ teks: dua(total - 1), alasan: `jumlah angka satuan keliru dihitung ${U - 1}, padahal ${U}` }] : []),
+      { teks: dua(total - 10), alasan: `jumlah angka puluhan keliru dihitung ${T - 1}, padahal ${T}` },
+      { teks: dua(total + 20), alasan: `nilai ${dua(total + 20)} tidak diperoleh dari langkah hitung yang benar` },
+    ].filter((x, i, xs) => x.teks !== dua(total) && xs.findIndex((y) => y.teks === x.teks) === i).slice(0, 4);
     return {
       stem: [p(`Dua angka terakhir dari hasil penjumlahan ${suku.map((x) => fmt(x)).join(' + ')} adalah …`)],
       kunci: dua(total),
-      pengecoh: pengecoh.map((x) => ({ teks: x, alasan: 'simpanan dari puluhan atau satuan tidak dihitung dengan benar' })),
+      pengecoh,
       konsep: 'Dua angka terakhir sebuah jumlah hanya ditentukan oleh dua angka terakhir setiap suku.',
       langkah: [`Ambil dua angka terakhir tiap suku: ${suku.map((x) => dua(x)).join(', ')}.`, `Jumlahkan dan ambil dua angka terakhirnya: ${dua(total)}.`],
-      caraCepat: `Angka satuan kunci harus ${satuan}, jadi opsi bisa langsung disaring.`,
+      caraCepat: `Angka satuan jumlahnya pasti ${satuan}, jadi opsi yang angka satuannya berbeda bisa langsung dibuang.`,
     };
   },
   periksa(s) {
@@ -207,10 +246,12 @@ const persenBerantai = famili({
       stem: [p(`${X} adalah ${a}% dari ${Y}, dan ${Y} adalah ${b}% dari ${Z}. Maka ${X} adalah …% dari ${Z}.`)],
       nilai,
       salah: [
-        { n: a + b, alasan: 'persentase dijumlahkan, seharusnya dikalikan' },
-        { n: nilai / 10, alasan: 'koma bergeser satu tempat ke kiri' },
-        { n: nilai * 10, alasan: 'koma bergeser satu tempat ke kanan' },
-        { n: Math.abs(a - b) || a + 5, alasan: 'persentase dikurangkan, seharusnya dikalikan' },
+        { n: a + b, alasan: `persentase dijumlahkan, ${a} + ${b}, padahal persen dari persen dihitung dengan perkalian` },
+        { n: a === b ? NaN : Math.abs(a - b), alasan: `persentase dikurangkan, ${Math.max(a, b)} − ${Math.min(a, b)}, padahal persen dari persen dihitung dengan perkalian` },
+        { n: a * b, alasan: `hasil kali ${a} × ${b} = ${fmt(a * b)} belum dibagi 100` },
+        { n: nilai / 10, alasan: `koma pada hasil ${fmt(nilai)} bergeser satu tempat ke kiri` },
+        { n: nilai * 10, alasan: `koma pada hasil ${fmt(nilai)} bergeser satu tempat ke kanan` },
+        { n: (100 * a) / b, alasan: `persentase dibagi, ${a} : ${b} × 100, padahal persen dari persen dihitung dengan perkalian` },
       ],
       konsep: 'Persen dari persen dihitung dengan perkalian.',
       langkah: [`${X} = ${a / 100 === 1 ? '' : fmt(a / 100)}${Y} dan ${Y} = ${fmt(b / 100)}${Z}.`, `${X} = ${fmt(a / 100)} × ${fmt(b / 100)} ${Z} = ${fmt(nilai / 100)}${Z}.`, `Dalam persen: ${fmt(nilai)}%.`],
@@ -240,7 +281,7 @@ const berurutan = famili({
       { teks: m(`${y} = \\frac{${x} - ${z}}{2}`), alasan: 'seharusnya penjumlahan di pembilang, bukan pengurangan' },
     ];
     return {
-      stem: [p(`Jika ${x}, ${y}, dan ${z} adalah bilangan ${nama} dengan ${m(`${x} < ${y} < ${z}`)}, maka …`)],
+      stem: [p(`Jika ${x}, ${y}, dan ${z} adalah bilangan ${nama} dengan ${m(`${x} < ${y} < ${z}`)}, maka pernyataan yang pasti benar adalah …`)],
       kunci, pengecoh: salah,
       konsep: `Bilangan ${nama} berselisih tetap ${beda}.`,
       langkah: [`Tulis ${y} = ${x} + ${beda} dan ${z} = ${x} + ${2 * beda}.`, `Substitusikan ke setiap opsi; yang berlaku untuk semua nilai ${x} adalah ${kunci}.`],
@@ -265,7 +306,7 @@ const banyakDuaAngka = famili({
     const S = r.int(4, jenis === 'tiga' ? 20 : 16);
     const nilai = hitungDigit(jenis, S);
     if (nilai < 2) return null;
-    const benda = jenis === 'tiga' ? 'tiga-angka' : jenis === 'dua-genap' ? 'dua-angka genap' : 'dua-angka';
+    const benda = jenis === 'tiga' ? 'tiga angka' : jenis === 'dua-genap' ? 'dua angka genap' : 'dua angka';
     return drafAngka({
       stem: [p(`Banyak bilangan ${benda} yang jumlah angkanya ${S} adalah …`)],
       nilai,
@@ -282,8 +323,8 @@ const banyakDuaAngka = famili({
   },
   periksa(s) {
     const t = teksStem(s);
-    const S = angkaDari(t.replace(/tiga-angka|dua-angka/g, ''))[0];
-    const jenis = /tiga-angka/.test(t) ? 'tiga' : /genap/.test(t) ? 'dua-genap' : 'dua';
+    const S = angkaDari(t.replace(/tiga angka|dua angka/g, ''))[0];
+    const jenis = /tiga angka/.test(t) ? 'tiga' : /genap/.test(t) ? 'dua-genap' : 'dua';
     let n = 0;
     for (let x = jenis === 'tiga' ? 100 : 10; x < (jenis === 'tiga' ? 1000 : 100); x++) {
       if (String(x).split('').reduce((a, c) => a + Number(c), 0) === S && (jenis !== 'dua-genap' || x % 2 === 0)) n++;
@@ -350,15 +391,27 @@ const berbanding = famili({
     return drafAngka({
       stem: [p(`Nilai ${m('x')} ${jenis} dengan ${m('y')}, dan ${m(`x = ${x1}`)} jika ${m(`y = ${y1}`)}. Jika ${m(`x = ${x2}`)}, maka ${m('y')} = …`)],
       nilai, tampil,
-      salah: [
-        { n: balik ? (y1 * x2) / x1 : (x1 * y1) / x2, alasan: `rumus untuk hubungan ${balik ? 'lurus' : 'terbalik'} yang dipakai` },
-        { n: Math.max(1, y1 + x2 - x1), alasan: 'selisih nilai x ditambahkan langsung ke y' },
-        { n: (x1 * y1 + 1) / x2, alasan: 'hasil kali awal tidak dihitung dengan benar' },
-        { n: (x2 * y1 + 1) / x1, alasan: 'perbandingan tidak disusun dengan benar' },
-      ],
+      // Hasil QC 2: setiap pengecoh berasal dari satu salah langkah; nilai yang tidak positif tidak dipakai.
+      salah: balik
+        ? [
+          { n: (y1 * x2) / x1, alasan: `rumus berbanding lurus yang dipakai, ${m(`y = \\frac{${y1} \\times ${x2}}{${x1}}`)}, padahal hubungannya berbanding terbalik` },
+          { n: x1 * y1, alasan: `hasil kali tetap ${m(`${x1} \\times ${y1} = ${x1 * y1}`)} belum dibagi ${x2}` },
+          { n: y1 + x1 - x2 > 0 ? y1 + x1 - x2 : NaN, alasan: `jumlah ${m('x + y')} dianggap tetap sehingga ${m(`y = ${x1} + ${y1} - ${x2}`)}, padahal yang tetap hasil kali ${m('xy')}` },
+          { n: x2 / (x1 * y1), alasan: `pembagian terbalik, yang dihitung ${m(`\\frac{${x2}}{${x1 * y1}}`)}, padahal ${m(`y = \\frac{${x1 * y1}}{${x2}}`)}` },
+          { n: y1 / x2, alasan: `${y1} langsung dibagi ${x2} tanpa dikalikan ${x1} lebih dulu, padahal ${m(`y = \\frac{${x1} \\times ${y1}}{${x2}}`)}` },
+          { n: (x1 * x2) / y1, alasan: `perbandingan disusun ${m(`\\frac{${y1}}{${x1}} = \\frac{${x2}}{y}`)}, padahal pada hubungan terbalik ${m(`${x1} \\times ${y1} = ${x2} \\times y`)}` },
+        ]
+        : [
+          { n: (x1 * y1) / x2, alasan: `rumus berbanding terbalik yang dipakai, ${m(`y = \\frac{${x1} \\times ${y1}}{${x2}}`)}, padahal hubungannya berbanding lurus` },
+          { n: (x1 * x2) / y1, alasan: `perbandingan disusun terbalik menjadi ${m(`\\frac{y}{${x2}} = \\frac{${x1}}{${y1}}`)}` },
+          { n: y1 * x2, alasan: `hasil kali ${m(`${y1} \\times ${x2} = ${y1 * x2}`)} belum dibagi ${x1}` },
+          { n: y1 + x2 - x1 > 0 ? y1 + x2 - x1 : NaN, alasan: `selisih ${m('y - x')} dianggap tetap sehingga ${m(`y = ${y1} + ${x2} - ${x1}`)}, padahal yang tetap hasil bagi ${m('\\frac{y}{x}')}` },
+          { n: y1 / x1, alasan: `yang dihitung baru konstanta ${m(`\\frac{y}{x} = \\frac{${y1}}{${x1}}`)}, belum dikalikan ${x2}` },
+          { n: x2 / x1, alasan: `yang dihitung hanya ${m(`\\frac{${x2}}{${x1}}`)}, belum dikalikan ${y1}` },
+        ],
       konsep: balik ? 'Pada hubungan berbanding terbalik, hasil kali x dan y tetap.' : 'Pada hubungan berbanding lurus, hasil bagi y dan x tetap.',
       langkah: balik
-        ? [`Konstanta: ${m(`k = ${x1} \\times ${y1} = ${x1 * y1}`)}.`, `Maka ${m(`y = \\frac{${x1 * y1}}{${x2}}`)} = ${tampil(nilai)}.`]
+        ? [`Konstanta: ${m(`k = ${x1} \\times ${y1} = ${x1 * y1}`)}.`, `Maka ${m(`y = \\frac{${x1 * y1}}{${x2}}`)}${fpb(x1 * y1, x2) === 1 ? '' : ` = ${tampil(nilai)}`}.`]
         : [`Perbandingan: ${m(`\\frac{y}{${x2}} = \\frac{${y1}}{${x1}}`)}.`, `Maka ${m('y')} = ${tampil(nilai)}.`],
     });
   },
@@ -369,6 +422,22 @@ const berbanding = famili({
   },
 });
 
+/** Jenis tiap suku pada ekspresi paritas, dengan x ganjil dan y genap. */
+const SUKU_PARITAS: Record<string, [string, 'ganjil' | 'genap', string?][]> = {
+  'x^2 + y': [['x^2', 'ganjil'], ['y', 'genap']],
+  '3x + 2y': [['3x', 'ganjil'], ['2y', 'genap']],
+  'x + 4y': [['x', 'ganjil'], ['4y', 'genap']],
+  'x^3 + 2y': [['x^3', 'ganjil'], ['2y', 'genap']],
+  '5x + y': [['5x', 'ganjil'], ['y', 'genap']],
+  '7x + 6y': [['7x', 'ganjil'], ['6y', 'genap']],
+  '2x + 4y': [['2x', 'genap'], ['4y', 'genap']],
+  '6x + y': [['6x', 'genap'], ['y', 'genap']],
+  '4x + 2y': [['4x', 'genap'], ['2y', 'genap']],
+  'x + 3 + y': [['x + 3', 'genap', 'ganjil ditambah ganjil'], ['y', 'genap']],
+  'x^2 + 1 + y': [['x^2 + 1', 'genap', 'ganjil ditambah ganjil'], ['y', 'genap']],
+  '8x + y': [['8x', 'genap'], ['y', 'genap']],
+};
+
 const paritas = famili({
   ...dasar, submateri: 'analitis', id: 'hitung-paritas', kapasitas: 80,
   buat(r) {
@@ -377,12 +446,21 @@ const paritas = famili({
     const genapSelalu = [`2x + 4y`, `6x + y`, `4x + 2y`, `x + 3 + y`, `x^2 + 1 + y`, `8x + y`];
     const [benar, salah] = tanya === 'ganjil' ? [ganjilSelalu, genapSelalu] : [genapSelalu, ganjilSelalu];
     const pilih = r.shuffle(salah).slice(0, 4);
+    const kunci = r.pick(benar);
+    // Hasil QC 2: alasan dan langkah menyebut jenis tiap suku pada ekspresi itu sendiri.
+    const uraian = (e: string) => {
+      const [[s1, j1, c1], [s2, j2]] = SUKU_PARITAS[e];
+      return `${m(s1)} ${j1}${c1 ? ` (${c1})` : ''} dan ${m(s2)} ${j2}, sehingga ${m(e)} selalu ${j1 === j2 ? 'genap' : 'ganjil'}`;
+    };
     return {
       stem: [p(`Jika ${m('x')} adalah bilangan bulat ganjil dan ${m('y')} adalah bilangan bulat genap, ekspresi yang selalu menghasilkan bilangan ${tanya} adalah …`)],
-      kunci: m(r.pick(benar)),
-      pengecoh: pilih.map((e) => ({ teks: m(e), alasan: `hasilnya selalu ${tanya === 'ganjil' ? 'genap' : 'ganjil'}` })),
+      kunci: m(kunci),
+      pengecoh: pilih.map((e) => ({ teks: m(e), alasan: uraian(e) })),
       konsep: 'Ganjil + genap = ganjil, ganjil + ganjil = genap, dan kelipatan bilangan genap selalu genap.',
-      langkah: ['Tentukan jenis setiap suku.', 'Jumlahkan jenisnya untuk menentukan hasil akhir.'],
+      langkah: [
+        `${uraian(kunci)}.`,
+        `Keempat ekspresi lain selalu ${tanya === 'ganjil' ? 'genap' : 'ganjil'}, jadi hanya ${m(kunci)} yang selalu ${tanya}.`,
+      ],
       caraCepat: `Uji ${m('x = 1')} dan ${m('y = 2')}, lalu uji lagi dengan ${m('x = 3')} dan ${m('y = 4')}.`,
     };
   },
@@ -405,7 +483,7 @@ const maksGenap = famili({
     const syarat = r.pick(['genap', 'ganjil']);
     const nilai = cariMaks(K, syarat);
     return drafAngka({
-      stem: [p(`Diberikan ${m('m')} dan ${m('n')} bilangan bulat positif sehingga ${m(`m + n < ${K}`)}. Nilai tertinggi yang mungkin bagi ${m('m')} dengan syarat ${m('mn')} ${syarat} adalah …`)],
+      stem: [p(`Diketahui ${m('m')} dan ${m('n')} bilangan bulat positif dengan ${m(`m + n < ${K}`)}. Nilai terbesar yang mungkin untuk ${m('m')} agar ${m('mn')} ${syarat} adalah …`)],
       nilai,
       salah: [
         { n: nilai + 1, alasan: 'syarat hasil kali atau batas jumlah tidak terpenuhi' },
@@ -414,7 +492,7 @@ const maksGenap = famili({
         { n: nilai - 2, alasan: 'ada nilai yang lebih besar dan masih memenuhi' },
       ],
       konsep: 'Agar m sebesar mungkin, n dipilih sekecil mungkin yang masih memenuhi syarat.',
-      langkah: [`Karena ${m(`m + n < ${K}`)}, jumlahnya paling besar ${K - 1}.`, `Coba ${m('n = 1')}, lalu sesuaikan dengan syarat ${m('mn')} ${syarat}.`, `Nilai tertinggi ${m('m')} adalah ${nilai}.`],
+      langkah: [`Karena ${m(`m + n < ${K}`)}, jumlahnya paling besar ${K - 1}.`, `Coba ${m('n = 1')}, lalu sesuaikan dengan syarat ${m('mn')} ${syarat}.`, `Nilai terbesar ${m('m')} adalah ${nilai}.`],
     });
   },
   periksa(s) {
@@ -446,10 +524,11 @@ const selisihKuadrat = famili({
       stem: [p(`Jika ${m(`${X}${pkt} + ${Y}${pkt} = ${a}`)} dan ${m(`${X}${pkt} - ${Y}${pkt} = ${b}`)}, maka ${m(`${X}^{${2 * k}} - ${Y}^{${2 * k}}`)} = …`)],
       nilai: a * b,
       salah: [
-        { n: a + b, alasan: 'kedua persamaan dijumlahkan, seharusnya dikalikan' },
-        { n: a * a - b * b, alasan: 'selisih kuadrat dikenakan pada hasilnya, padahal bentuknya sudah terurai' },
-        { n: a * a + b * b, alasan: 'kedua hasil dikuadratkan lalu dijumlahkan' },
-        { n: 2 * a * b, alasan: 'hasil kali digandakan tanpa alasan' },
+        { n: a + b, alasan: `kedua nilai yang diketahui dijumlahkan, ${a} + ${b}, padahal keduanya harus dikalikan` },
+        { n: a * a - b * b, alasan: `yang dihitung ${m(`${a}^2 - ${b}^2`)}, padahal ${a} dan ${b} sudah merupakan faktor ${m('(A + B)')} dan ${m('(A - B)')}` },
+        { n: a * a + b * b, alasan: `kedua nilai yang diketahui dikuadratkan lalu dijumlahkan, ${m(`${a}^2 + ${b}^2`)}` },
+        { n: b * b, alasan: `${m(`${X}^{${2 * k}} - ${Y}^{${2 * k}}`)} disamakan dengan ${m(`(${X}${pkt} - ${Y}${pkt})^2`)}, sehingga yang dihitung ${m(`${b}^2`)}` },
+        { n: a * a, alasan: `${m(`${X}^{${2 * k}} - ${Y}^{${2 * k}}`)} disamakan dengan ${m(`(${X}${pkt} + ${Y}${pkt})^2`)}, sehingga yang dihitung ${m(`${a}^2`)}` },
       ],
       konsep: `Selisih kuadrat: ${m('A^2 - B^2 = (A + B)(A - B)')}.`,
       langkah: [`Misalkan ${m(`A = ${X}${pkt}`)} dan ${m(`B = ${Y}${pkt}`)}.`, `${m(`${X}^{${2 * k}} - ${Y}^{${2 * k}} = (A + B)(A - B) = ${a} \\times ${b} = ${a * b}`)}.`],
@@ -476,8 +555,8 @@ const ubahSubjek = famili({
       pengecoh: [
         { teks: m(lain), alasan: 'tanda penyebut terbalik' },
         { teks: m(`\\frac{${a}${c}}{${a} + ${c}}`), alasan: 'penyebut dijumlahkan, seharusnya dikurangkan' },
-        { teks: m(`\\frac{${a} - ${c}}{${a}${c}}`), alasan: 'yang diperoleh adalah kebalikan dari hasilnya' },
-        { teks: m(`\\frac{${a} + ${c}}{${a} - ${c}}`), alasan: 'pembilang seharusnya hasil kali, bukan jumlah' },
+        { teks: m(tambah ? `\\frac{${a} - ${c}}{${a}${c}}` : `\\frac{${c} - ${a}}{${a}${c}}`), alasan: `yang ditulis masih nilai ${m(`\\frac{1}{${b}}`)}; pecahannya belum dibalik` },
+        { teks: m(tambah ? `\\frac{${a} + ${c}}{${a} - ${c}}` : `\\frac{${a} + ${c}}{${c} - ${a}}`), alasan: `pembilang ditulis ${m(`${a} + ${c}`)}, padahal pembilangnya hasil kali ${m(`${a}${c}`)}` },
       ],
       konsep: 'Pindahkan suku yang tidak memuat variabel yang dicari, lalu samakan penyebut.',
       langkah: [
@@ -523,7 +602,7 @@ const hitungCampur = famili({
         { n: Math.abs(v2 - v1), alasan: 'kedua bagian dikurangkan, seharusnya dijumlahkan' },
       ],
       konsep: 'Kerjakan perkalian dan pembagian lebih dulu, lalu penjumlahan.',
-      langkah: [`${pr}% × ${mp(a, b)} = ${fmt(v1)}.`, `${desimal} : ${m(`\\frac{${e}}{${f}}`)} = ${desimal} × ${m(`\\frac{${f}}{${e}}`)} = ${fmt(v2)}.`, `Jumlahnya ${fmt(nilai)}.`],
+      langkah: [`${pr}% × ${mp(a, b)} = ${fmt(v1)}.`, `${desimal} ÷ ${m(`\\frac{${e}}{${f}}`)} = ${desimal} × ${mp(f, e)} = ${fmt(v2)}.`, `Jumlahnya ${fmt(nilai)}.`],
     });
   },
   periksa(s) {
@@ -544,11 +623,15 @@ const pecahanLinear = famili({
     return drafAngka({
       stem: [p(`Jika ${m(`\\frac{x}{${a}} + \\frac{x}{${b}} = ${pecahan(pemb, peny)}`)}, maka ${m('x')} = …`)],
       nilai: x,
+      // Kunci selalu bulat dan tetap tampil sebagai angka biasa; pengecoh pecahan tampil sebagai pecahan.
+      tampil: (n) => (Math.abs(n - Math.round(n)) < 1e-9 ? fmt(Math.round(n)) : mpDari(n)),
+      // Hasil QC 2: setiap pengecoh berasal dari satu salah langkah saat menyelesaikan persamaannya.
       salah: [
-        { n: x + 1, alasan: 'penyebut tidak disamakan dengan benar' },
-        { n: x * 2, alasan: 'hanya satu suku yang diperhitungkan' },
-        { n: x + 2, alasan: 'hasil pembagian kurang teliti' },
-        { n: Math.max(1, x - 1), alasan: 'penyebut tidak disamakan dengan benar' },
+        { n: pemb, alasan: `kedua ruas sudah dikalikan ${a * b} menjadi ${m(`${a + b}x = ${pemb}`)}, tetapi belum dibagi ${a + b}` },
+        { n: pemb / b, alasan: `suku ${m(`\\frac{x}{${b}}`)} terlewat, sehingga yang diselesaikan ${m(`\\frac{x}{${a}} = ${pecahan(pemb, peny)}`)}` },
+        { n: pemb / a, alasan: `suku ${m(`\\frac{x}{${a}}`)} terlewat, sehingga yang diselesaikan ${m(`\\frac{x}{${b}} = ${pecahan(pemb, peny)}`)}` },
+        { n: (pemb * (a + b)) / (2 * peny), alasan: `pembilang dijumlahkan dengan pembilang dan penyebut dengan penyebut, sehingga ruas kiri dianggap ${m(`\\frac{2x}{${a + b}}`)}` },
+        { n: pemb / 2, alasan: `penyebut disamakan menjadi ${a * b} tetapi pembilangnya tidak ikut dikalikan, sehingga ruas kiri dianggap ${m(`\\frac{2x}{${a * b}}`)}` },
       ],
       konsep: 'Samakan penyebut ruas kiri dengan KPK, lalu selesaikan persamaan linear.',
       langkah: [`Ruas kiri menjadi ${m(`\\frac{${a + b}x}{${a * b}}`)}.`, `Selesaikan persamaannya, sehingga ${m(`x = ${x}`)}.`],
@@ -577,7 +660,12 @@ const jumlahKuadrat = famili({
         { n: j * j, alasan: `kuadrat jumlah dipakai langsung, padahal bagian ${m(`${X}${Y}`)} harus dikurangkan` },
         { n: selisih ? j * j - 2 * k : j * j + 2 * k, alasan: selisih ? `yang dihitung ${m(`${X}^2 + ${Y}^2`)}, bukan kuadrat selisihnya` : `${m(`2${X}${Y}`)} ditambahkan, seharusnya dikurangkan` },
         { n: selisih ? j * j + 4 * k : j * j - k, alasan: selisih ? `${m(`4${X}${Y}`)} ditambahkan, seharusnya dikurangkan` : `koefisien ${m(`${X}${Y}`)} seharusnya 2, bukan 1` },
-        { n: selisih ? (j - k) ** 2 : j + k, alasan: 'kedua nilai yang diketahui digabung tanpa memakai bentuk kuadrat' },
+        selisih
+          ? { n: Math.abs(u - v), alasan: `yang dihitung selisih ${m(X)} dan ${m(Y)}, yaitu ${Math.abs(u - v)}, padahal yang diminta kuadrat selisihnya` }
+          : { n: j + k, alasan: `kedua nilai yang diketahui langsung dijumlahkan, ${j} + ${k}, tanpa memakai bentuk kuadrat` },
+        selisih
+          ? { n: j * j - k, alasan: `yang dikurangkan hanya ${m(`${X}${Y}`)}, padahal ${m(`4${X}${Y}`)}` }
+          : { n: j * j - 4 * k, alasan: `yang dikurangkan ${m(`4${X}${Y}`)}, padahal ${m(`2${X}${Y}`)}; ${m(`(${X} + ${Y})^2 - 4${X}${Y}`)} adalah rumus ${m(`(${X} - ${Y})^2`)}` },
       ],
       konsep: selisih ? `Kuadrat selisih dapat dinyatakan lewat jumlah dan hasil kali: ${m('(A - B)^2 = (A + B)^2 - 4AB')}.` : `Jumlah kuadrat dapat dinyatakan lewat jumlah dan hasil kali: ${m('A^2 + B^2 = (A + B)^2 - 2AB')}.`,
       langkah: selisih
@@ -706,17 +794,28 @@ const jarakAkar = famili({
     const koefB = B === 0 ? '' : B === 1 ? ' + x' : B === -1 ? ' - x' : `${tanda(B)}x`;
     const pers = `${A === 1 ? '' : A}x^2${koefB}${tanda(C)} = 0`;
     const tampil = mpDari;
+    const D = B * B - 4 * A * C;
+    const rumus = m('\\frac{\\sqrt{D}}{|a|}');
+    // Hasil QC 2: setiap alasan pengecoh harus menjelaskan dari mana angkanya, misalnya D yang dipakai tanpa diakarkan.
     return drafAngka({
       stem: [p(`Jarak antara akar-akar persamaan ${m(pers)} adalah …`)],
       nilai, tampil,
       salah: [
-        { n: Math.abs(akar1 + akar2), alasan: 'yang dihitung jumlah akar, bukan selisihnya' },
-        { n: Math.abs(akar1 * akar2), alasan: 'yang dihitung hasil kali akar' },
-        { n: nilai * 2, alasan: 'akar diskriminan tidak dibagi dengan a dengan benar' },
-        { n: nilai / 2, alasan: 'penyebut 2a dipakai, padahal jarak akar memakai a' },
+        { n: Math.abs(akar1 + akar2), alasan: `yang dihitung jumlah akar ${m('-\\frac{b}{a}')}, bukan selisihnya` },
+        { n: Math.abs(akar1 * akar2), alasan: `yang dihitung hasil kali akar ${m('\\frac{c}{a}')}, bukan selisihnya` },
+        {
+          n: D / A,
+          alasan: A === 1
+            ? `pilihan ini memakai nilai ${m(`D = ${D}`)} secara langsung, padahal jarak kedua akar adalah ${rumus} = ${tampil(nilai)}`
+            : `${m(`D = ${D}`)} tidak diakarkan sehingga yang dihitung ${m('\\frac{D}{|a|}')}, padahal jarak kedua akar adalah ${rumus} = ${tampil(nilai)}`,
+        },
+        { n: nilai / 2, alasan: `penyebut ${m('2a')} dipakai, padahal jarak kedua akar memakai ${m('|a|')}` },
+        ...(A === 1 ? [] : [{ n: nilai * A, alasan: `${m(`\\sqrt{D} = ${tampil(nilai * A).replace(/\$/g, '')}`)} belum dibagi ${m(`|a| = ${A}`)}` }]),
+        { n: Math.max(Math.abs(akar1), Math.abs(akar2)), alasan: `yang dihitung salah satu akar saja, bukan jarak kedua akar` },
+        { n: Math.abs(akar1 + akar2) / 2, alasan: `yang dihitung titik tengah kedua akar ${m('-\\frac{b}{2a}')}, bukan jaraknya` },
       ],
       konsep: `Jarak akar ${m('|x_1 - x_2| = \\frac{\\sqrt{D}}{|a|}')}.`,
-      langkah: [`Diskriminan: ${m(`D = ${B * B - 4 * A * C}`)}.`, `Jarak akar = ${m(`\\frac{\\sqrt{${B * B - 4 * A * C}}}{${A}}`)} = ${tampil(nilai)}.`],
+      langkah: [`Diskriminan: ${m(`D = b^2 - 4ac = ${D}`)}.`, `Jarak akar = ${m(`\\frac{\\sqrt{${D}}}{${A}}`)} = ${tampil(nilai)}.`],
     });
   },
   periksa(s) {
@@ -746,10 +845,11 @@ const sudutSegitiga = famili({
       nilai: luar,
       tampil: (n) => `${fmt(n)}°`,
       salah: [
-        { n: 180 - luar, alasan: 'yang dihitung sudut dalam di C, bukan sudut luarnya' },
-        { n: 180 - a, alasan: 'hanya sudut pertama yang dipakai' },
-        { n: 180 - b, alasan: 'hanya sudut kedua yang dipakai' },
-        { n: Math.abs(b - a) + 90, alasan: 'sudut luar dihitung dari selisih dua sudut' },
+        { n: 180 - luar, alasan: `yang dihitung sudut dalam di ${C}, yaitu 180° − ${luar}°, bukan sudut luarnya` },
+        { n: 180 - a, alasan: `yang dihitung sudut luar di ${A}, yaitu 180° − ${a}°, bukan di ${C}` },
+        { n: 180 - b, alasan: `yang dihitung sudut luar di ${B}, yaitu 180° − ${b}°, bukan di ${C}` },
+        { n: b - a, alasan: `yang dihitung selisih kedua sudut, ${b}° − ${a}°, padahal sudut luar adalah jumlahnya` },
+        { n: b, alasan: `yang dipakai hanya sudut ${B}, padahal sudut luar di ${C} sama dengan jumlah sudut ${A} dan ${B}` },
       ],
       konsep: 'Sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak bersisian dengannya.',
       langkah: [`Sudut luar di ${C} = ${a}° + ${b}° = ${luar}°.`],
@@ -774,12 +874,22 @@ const pythagorasLuas = famili({
       stem: [p(`Sebuah segitiga siku-siku memiliki sisi miring ${H} cm dan salah satu sisi siku-sikunya ${A} cm. ${tanya === 'luas' ? 'Luas' : 'Keliling'} segitiga tersebut adalah …`)],
       nilai,
       tampil: (n) => `${fmt(n)} ${tanya === 'luas' ? 'cm²' : 'cm'}`,
-      salah: [
-        { n: (A * H) / 2, alasan: 'sisi miring dipakai sebagai tinggi' },
-        { n: A * B, alasan: 'hasil kali alas dan tinggi belum dibagi 2' },
-        { n: A + H, alasan: 'sisi siku-siku yang lain terlewat' },
-        { n: tanya === 'luas' ? A + B + H : (A * B) / 2, alasan: `yang dihitung ${tanya === 'luas' ? 'keliling' : 'luas'}, bukan yang diminta` },
-      ],
+      // Hasil QC 2: pengecoh luas dan keliling berasal dari salah langkah yang berbeda.
+      salah: tanya === 'luas'
+        ? [
+          { n: (A * H) / 2, alasan: `sisi miring ${H} cm dipakai sebagai tinggi, padahal alas dan tinggi adalah kedua sisi siku-siku` },
+          { n: A * B, alasan: `hasil kali ${A} × ${B} belum dibagi 2` },
+          { n: (A * (H - A)) / 2, alasan: `sisi siku-siku yang lain dianggap ${H} − ${A} = ${H - A} cm, padahal ${m(`\\sqrt{${H}^2 - ${A}^2} = ${B}`)}` },
+          { n: A + B + H, alasan: 'yang dihitung keliling, bukan luas' },
+          { n: (B * H) / 2, alasan: `sisi ${B} cm dan sisi miring ${H} cm dipakai sebagai alas dan tinggi, padahal alas dan tinggi adalah kedua sisi siku-siku` },
+        ]
+        : [
+          { n: A + H, alasan: `sisi siku-siku yang lain, ${B} cm, tidak ikut dijumlahkan` },
+          { n: 2 * H, alasan: `sisi siku-siku yang lain dianggap ${H} − ${A} = ${H - A} cm, padahal ${m(`\\sqrt{${H}^2 - ${A}^2} = ${B}`)}` },
+          { n: A + B, alasan: `sisi miring ${H} cm tidak ikut dijumlahkan` },
+          { n: (A * B) / 2, alasan: 'yang dihitung luas, bukan keliling' },
+          { n: B + H, alasan: `sisi ${A} cm yang sudah diketahui tidak ikut dijumlahkan` },
+        ],
       konsep: 'Sisi siku-siku yang belum diketahui dicari dengan teorema Pythagoras.',
       langkah: [`Sisi lainnya ${m(`\\sqrt{${H}^2 - ${A}^2} = ${B}`)} cm.`, tanya === 'luas' ? `Luas = ${m(`\\frac{1}{2} \\times ${A} \\times ${B} = ${nilai}`)} cm².` : `Keliling = ${A} + ${B} + ${H} = ${nilai} cm.`],
       caraCepat: `Kenali tripel Pythagoras ${a}, ${b}, ${c}.`,
@@ -829,15 +939,20 @@ const komposisiSimbol = famili({
     const a = r.int(2, 5), b = r.int(1, 6), k = r.int(2, 3);
     const hasilA = a ** k;
     const hasilB = k === 2 ? b * (a + 1) : b * (a * a + a + 1);
+    const nama = k === 2 ? 'f(f(x))' : 'f(f(f(x)))';
+    const kunci = m(`${hasilA}x + ${hasilB}`);
+    // Hasil QC 2: setiap pengecoh berasal dari satu salah langkah saat menyusun fungsi.
+    // Pada a = 2 dan k = 2 opsinya kembar sehingga soal ditolak, sama seperti versi sebelumnya.
+    const pengecoh = [
+      { teks: m(`${hasilA}x + ${b}`), alasan: `hanya koefisien ${m('x')} yang disusun; konstanta ${b} di dalam kurung terlewat sehingga konstantanya tetap ${b}` },
+      { teks: m(`${a * k}x + ${b * k}`), alasan: `${m(nama)} dianggap sama dengan ${k} kali ${m('f(x)')}` },
+      { teks: m(`${a * k}x + ${hasilB}`), alasan: `koefisien ${m('x')} dikalikan ${k}, padahal seharusnya dipangkatkan ${k}` },
+      { teks: m(`${hasilA}x + ${hasilB - b}`), alasan: `konstanta ${b} pada langkah terakhir belum ditambahkan` },
+      { teks: m(`${hasilA}x + ${k * b}`), alasan: `konstanta ${b} di dalam kurung tidak ikut dikalikan ${a}` },
+    ].filter((o, i, xs) => o.teks !== kunci && xs.findIndex((z) => z.teks === o.teks) === i).slice(0, 4);
     return {
-      stem: [p(`Misalkan ${m(`f(x) = ${a}x + ${b}`)}. Maka ${m(k === 2 ? 'f(f(x))' : 'f(f(f(x)))')} = …`)],
-      kunci: m(`${hasilA}x + ${hasilB}`),
-      pengecoh: [
-        { teks: m(`${hasilA}x + ${b}`), alasan: 'konstanta tidak ikut dikalikan saat fungsi disusun' },
-        { teks: m(`${a * k}x + ${b * k}`), alasan: 'koefisien dikalikan banyak penyusunan, seharusnya dipangkatkan' },
-        { teks: m(`${a * k}x + ${hasilB}`), alasan: 'koefisien x seharusnya dipangkatkan' },
-        { teks: m(`${hasilA}x + ${hasilB + a}`), alasan: 'konstanta dihitung berlebih' },
-      ],
+      stem: [p(`Misalkan ${m(`f(x) = ${a}x + ${b}`)}. Maka ${m(nama)} = …`)],
+      kunci, pengecoh,
       konsep: 'Substitusikan fungsi ke dalam dirinya sendiri, lalu sederhanakan.',
       langkah: [`${m(`f(f(x)) = ${a}(${a}x + ${b}) + ${b} = ${a * a}x + ${b * (a + 1)}`)}.`, ...(k === 3 ? [`${m(`f(f(f(x))) = ${a}(${a * a}x + ${b * (a + 1)}) + ${b} = ${hasilA}x + ${hasilB}`)}.`] : [])],
     };
@@ -876,9 +991,29 @@ const operasiBiner = famili({
       stem: [p(`Misalkan ${definisi} Maka ${m(`(${a} ${lambang} ${b}) ${lambang} ${c}`)} = …`)],
       nilai,
       salah: [
-        { n: dalam, alasan: 'operasi kedua belum dikerjakan' },
+        { n: dalam, alasan: `yang dihitung baru ${m(`${a} ${lambang} ${b} = ${dalam}`)}; operasi kedua dengan ${c} belum dikerjakan` },
         { n: op(a, op(b, c)), alasan: 'tanda kurung diabaikan, operasi dikerjakan dari kanan' },
-        { n: op(c, dalam), alasan: 'urutan bilangan pada operasi kedua tertukar' },
+        { n: op(c, dalam), alasan: `urutan bilangan pada operasi kedua tertukar menjadi ${m(`${c} ${lambang} ${dalam}`)}` },
+        { n: op(op(b, a), c), alasan: `urutan bilangan pada operasi pertama tertukar menjadi ${m(`${b} ${lambang} ${a}`)}` },
+        ...(jenis === 'digit'
+          ? [
+            { n: dalam * c, alasan: `hasil kali ${m(`${dalam} \\times ${c} = ${dalam * c}`)} belum dijumlahkan angka-angkanya` },
+            { n: jumlahAngka(a * b * c), alasan: `hasil kali pertama ${a * b} langsung dikalikan ${c} tanpa dijumlahkan angka-angkanya dulu` },
+            { n: a * b * c, alasan: `angka-angka hasil kali tidak dijumlahkan sama sekali, sehingga yang dihitung ${m(`${a} \\times ${b} \\times ${c}`)}` },
+            { n: jumlahAngka(nilai), alasan: `angka-angka ${nilai} dijumlahkan sekali lagi, padahal operasi kedua hanya meminta satu kali penjumlahan angka` },
+            { n: a + b + c, alasan: `yang dijumlahkan bilangannya sendiri, ${a} + ${b} + ${c}, bukan angka-angka hasil kalinya` },
+            { n: dalam + c, alasan: `operasi kedua dikerjakan sebagai penjumlahan biasa, ${dalam} + ${c}, padahal ${dalam} dan ${c} harus dikalikan dulu` },
+          ]
+          : jenis === 'kali-tambah'
+            ? [
+              { n: dalam * c, alasan: `pada operasi kedua hanya ${m(`xy = ${dalam} \\times ${c}`)} yang dihitung; suku ${m('x - y')} terlewat` },
+              { n: dalam * c - dalam + c, alasan: `pada operasi kedua suku ${m('x - y')} dihitung sebagai ${m(`${c} - ${dalam}`)}` },
+            ]
+            : [
+              { n: 2 * dalam - 2 * c, alasan: `pada operasi kedua ${m(`${dalam}^2`)} dihitung sebagai ${m(`2 \\times ${dalam}`)}` },
+              { n: dalam * dalam - c, alasan: `faktor 2 pada suku ${m('2y')} terlewat di operasi kedua, sehingga yang dikurangkan ${c}, bukan ${2 * c}` },
+              { n: (a * a - b) ** 2 - 2 * c, alasan: `faktor 2 pada suku ${m('2y')} terlewat di operasi pertama, sehingga ${m(`${a} ${lambang} ${b}`)} dihitung ${a * a - b}` },
+            ]),
         { n: nilai + 1, alasan: 'hasil hitung akhir kurang teliti' },
       ],
       konsep: 'Ikuti definisi operasi dan kerjakan dari dalam kurung.',
@@ -915,6 +1050,8 @@ const jkwWaktu = famili({
         { n: (v2 * jeda) / selisih, alasan: 'jarak awal dihitung dari kecepatan yang menyusul' },
         { n: (v1 * jeda) / v2, alasan: 'jarak awal dibagi kecepatan, seharusnya dibagi selisih kecepatan' },
         { n: (v1 * jeda) / (v1 + v2), alasan: 'kecepatan dijumlahkan seperti gerak berlawanan arah' },
+        // Pengecoh kedua selalu sama dengan yang pertama, sehingga satu salah langkah lagi disiapkan.
+        { n: jeda, alasan: `jarak awal ${v1 * jeda} km dibagi kecepatan ${A} ${v1} km/jam, padahal seharusnya dibagi selisih kecepatan ${selisih} km/jam` },
       ],
       konsep: 'Pada gerak searah, waktu menyusul sama dengan jarak awal dibagi selisih kecepatan.',
       langkah: [`Jarak awal: ${v1} × ${jeda} = ${v1 * jeda} km.`, `Selisih kecepatan: ${v2} − ${v1} = ${selisih} km/jam.`, `Waktu: ${v1 * jeda} : ${selisih} = ${fmt(nilai)} jam.`],
@@ -969,7 +1106,9 @@ const vdwPompa = famili({
         { n: V / keluar, alasan: 'aliran masuk dari keran tidak diperhitungkan' },
         { n: V / (keluar + masuk), alasan: 'kedua laju dijumlahkan, seharusnya dikurangkan' },
         { n: V / masuk, alasan: 'yang dipakai hanya laju aliran masuk' },
-        { n: nilai * 2, alasan: 'hasil hitung digandakan tanpa alasan' },
+        { n: V * (keluar - masuk), alasan: `volume dikalikan laju bersih, ${V} × ${keluar - masuk}, padahal waktu = volume : laju bersih` },
+        { n: V / keluar + V / masuk, alasan: `waktu masing-masing dihitung terpisah lalu dijumlahkan, ${V} : ${keluar} + ${V} : ${masuk}, padahal yang digabung seharusnya lajunya` },
+        { n: V / masuk - V / keluar, alasan: `waktu masing-masing dihitung terpisah lalu dikurangkan, ${V} : ${masuk} − ${V} : ${keluar}, padahal yang dikurangkan seharusnya lajunya` },
       ],
       konsep: 'Laju bersih adalah laju keluar dikurangi laju masuk.',
       langkah: [`Laju bersih: ${keluar} − ${masuk} = ${keluar - masuk} liter per menit.`, `Waktu: ${V} : ${keluar - masuk} = ${fmt(nilai)} menit.`],

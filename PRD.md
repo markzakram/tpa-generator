@@ -248,7 +248,14 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
 - F3.4 Soal dengan lebih dari satu jawaban benar ditolak otomatis.
 - F3.5 Kapasitas famili dihitung. Target kapasitas per submateri minimal **2 kali** kebutuhan 10 tryout + 5 latol, agar ganti nomor dan batch berikutnya tetap punya stok. Permintaan di atas kapasitas ditolak sebelum proses mulai.
 - F3.6 **Sebaran pola per paket** (Hasil QC 1, 27 November 2026). Dalam satu paket, satu famili Kuantitatif atau Penalaran muncul paling banyak sebanyak jumlah soal submateri dibagi jumlah familinya, dibulatkan ke atas. Famili bertanda `sekaliPerPaket` hanya boleh sekali. Kelebihan diganti setelah penomoran dengan famili lain dari submateri, tingkat, dan posisi kunci yang sama, sehingga nomor lain tidak bergeser. Ganti nomor di layar Hasil paket mengikuti batas yang sama.
-- F3.7 Alasan pengecoh harus sesuai dengan cara angka itu dihitung. Contoh: pada $pq$ dan $p^2 + q^2$, menukar variabel tidak mengubah hasil, jadi alasan "variabel tertukar" tidak boleh dipakai.
+- F3.7 Alasan pengecoh harus sesuai dengan cara angka itu dihitung. Contoh: pada $pq$ dan $p^2 + q^2$, menukar variabel tidak mengubah hasil, jadi alasan "variabel tertukar" tidak boleh dipakai. Pengecoh tidak dibuat dari jawaban dikali atau dibagi konstanta lalu diberi alasan yang tidak menghasilkan angka itu. Contoh dari Hasil QC 2: pada soal jarak akar, angka 4 adalah $D$ yang dipakai tanpa diakarkan, jadi alasannya harus menyebut itu.
+- F3.8 **Aturan pengecoh dari QC ulang** (11 Desember 2026):
+  - Setiap pengecoh berasal dari satu kesalahan nyata. Angka tidak dibuat dari jawaban ±1, ×2, atau +konstanta lalu diberi alasan "kurang teliti".
+  - Pengecoh cadangan ("nilai … tidak diperoleh dari langkah hitung yang benar") hanya dipakai bila semua kesalahan nyata menghasilkan angka yang sama dengan opsi lain.
+  - Dua opsi tidak boleh bernilai sama walau tulisannya berbeda, misalnya 13,5% dan 0,135.
+  - Pecahan dalam stem tidak boleh bernilai bilangan bulat, dan perbandingan ditulis dalam bentuk paling sederhana.
+  - Soal "pernyataan yang selalu benar" harus memakai semua syarat di stem; pernyataan yang sudah benar hanya dari tanda bilangan tidak dipakai sebagai kunci.
+  - Alasan Penalaran menyebut fakta pada opsi itu: premis yang dilanggar (silogisme), nomor ketentuan (analitis), atau letak dan arah yang benar dibanding opsi kunci (kubus).
 
 ### F4. Mesin figural
 
@@ -288,6 +295,7 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
 - F7.3 Bacaan dan stimulus bersama tidak dipecah.
 - F7.4 Sebaran tingkat dan posisi kunci diperiksa per subtes. Setiap huruf kunci berada di rentang 15-25%.
 - F7.5 **Ganti nomor:** satu atau beberapa nomor bisa diganti dengan soal dari submateri dan tingkat yang sama, tanpa kembar di batch. Dasarnya `UTBK Generator/lib/ganti.ts` dan `SKD Generator/lib/replace.ts`.
+- F7.6 **Kunci analogi tidak berulang dalam satu paket** (QC ulang, 11 Desember 2026), termasuk saat ganti nomor. Dua soal analogi berkunci sama saling membocorkan jawaban.
 
 ### F8. Web app dan ekspor
 
@@ -364,7 +372,7 @@ Berkas data: `data/tpa-blueprint.json`, `data/fr-indeks.json`, `data/fr-sidik.js
 | `npm run verify:figural` | Keunikan kunci kubus dan figural, pengecoh terbukti salah, gambar cocok dengan bukti |
 | `npm run verify:ai` | Skema, status, kata uji unik, kemiripan, dan bacaan utuh |
 | `npm run verify:telaah` | Contoh telaah, aturan kelulusan materi, skor estimasi, dan cadangan |
-| `npm run verify:rakit` | Kuota, tanpa duplikat, stimulus utuh, sebaran kunci, dan ganti nomor |
+| `npm run verify:rakit` | Kuota, tanpa duplikat, stimulus utuh, sebaran kunci, ganti nomor, opsi Kuantitatif tidak bernilai sama, alasan pengecoh tidak dikarang, dan kunci analogi tidak berulang dalam satu paket |
 | `npm run verify:ekspor` | Struktur DOCX sesuai kontrak importir, termasuk rumus dan gambar opsi |
 | `scripts/browser-*.mjs` | Alur web app, ekspor, dan tampilan 1440/1000/375 px |
 
