@@ -43,8 +43,26 @@ type Keadaan = {
   stimulusTerpakai: Set<string>;
   /** Kata uji dan kunci kosakata pada paket yang sedang dirakit. */
   kataPaket: Set<string>;
+  /** Tema soal variasi (misalnya pernyataan pada silogisme kondisional) pada paket yang sedang dirakit. */
+  temaPaket?: Set<string>;
   sumber: SumberStok;
 };
+
+/**
+ * Telaah 14 Desember 2026: dua soal silogisme kondisional bertema sama dalam satu paket saling membocorkan jawaban
+ * (kesimpulan sah satu soal muncul sebagai kesimpulan soal lain). Tema dibaca dari `asal.bukti.tema`.
+ */
+export function temaSoal(s: Pick<Soal, 'asal'>): string[] {
+  const tema = (s.asal.bukti as { tema?: unknown } | undefined)?.tema;
+  const hasil: string[] = [];
+  const kumpul = (x: unknown) => {
+    if (typeof x === 'string') hasil.push(x.trim().toLowerCase());
+    else if (Array.isArray(x)) x.forEach(kumpul);
+  };
+  kumpul(tema);
+  return hasil;
+}
+const temaBentrok = (s: Soal, terpakai?: ReadonlySet<string>) => !!terpakai?.size && temaSoal(s).some((t) => terpakai.has(t));
 
 const kunciKata = (s: Soal) => (s.opsi[s.kunci]?.teks ?? '').trim().toLowerCase();
 
@@ -76,7 +94,7 @@ function catatKata(s: Soal, terpakai: Set<string>) {
 }
 
 /** Soal variasi atau figural untuk satu slot. Kunci selalu diperiksa ulang sebelum dipakai. */
-export function soalDariFamili(daftar: Famili[], seedDasar: string, t: Tingkat, posisi: number, k: Pick<Keadaan, 'sidikTerpakai' | 'sumber'>): Soal | null {
+export function soalDariFamili(daftar: Famili[], seedDasar: string, t: Tingkat, posisi: number, k: Pick<Keadaan, 'sidikTerpakai' | 'sumber' | 'temaPaket'>): Soal | null {
   const r = rng(seedDasar + '|famili');
   const coba = (kelompok: Famili[], awal: number, akhir: number) => {
     if (!kelompok.length) return null;
@@ -85,6 +103,7 @@ export function soalDariFamili(daftar: Famili[], seedDasar: string, t: Tingkat, 
       const f = urut[i % urut.length];
       const s = buatDariFamili(f, `${seedDasar}/${i}`, tingkatTerdekat(f, t), posisi);
       if (!s || k.sidikTerpakai.has(s.sidik)) continue;
+      if (temaBentrok(s, k.temaPaket)) continue;
       if (f.periksa(s) !== null) continue;
       if (k.sumber.sidikFr?.size && kemiripan(teksSoal(s), k.sumber.sidikFr) > BATAS_KEMIRIPAN_FR) continue;
       return s;
@@ -156,6 +175,7 @@ function isiKuota(q: Kuota, seed: string, tingkat: Tingkat[], hitungKunci: numbe
       hasil.push(s);
       hitungKunci[posisi] += 1;
       k.sidikTerpakai.add(s.sidik);
+      for (const x of temaSoal(s)) k.temaPaket?.add(x);
     });
   }
   if (hasil.length < q.soal) kurang.push({ subtes: q.subtes, materi: q.materi, submateri: q.submateri, butuh: q.soal, dapat: hasil.length });
@@ -203,7 +223,9 @@ function variasikanPola(paket: Paket[], soal: Record<string, Soal>, keadaan: Kea
           return m;
         };
         const buat = (g: Famili, s: Soal, tanda: string) => {
-          const baru = soalDariFamili([g], `${s.asal.seed}|variasi-paket/${tanda}`, s.tingkat, s.kunci, keadaan);
+          // Tema soal lain dalam paket tidak boleh dipakai ulang oleh pengganti.
+          const temaPaket = new Set(ids.filter((x) => soal[x] !== s).flatMap((x) => temaSoal(soal[x])));
+          const baru = soalDariFamili([g], `${s.asal.seed}|variasi-paket/${tanda}`, s.tingkat, s.kunci, { ...keadaan, temaPaket });
           if (baru) keadaan.sidikTerpakai.add(baru.sidik);
           return baru;
         };
@@ -259,7 +281,7 @@ export function buatBatch(pengaturan: Pengaturan, sumber: SumberStok, waktu = ne
   const soal: Record<string, Soal> = {};
   const stimulus: Record<string, Stimulus> = {};
   const paket: Paket[] = [];
-  const keadaan: Keadaan = { sidikTerpakai: new Set(), aiTerpakai: new Set(), stimulusTerpakai: new Set(), kataPaket: new Set(), sumber };
+  const keadaan: Keadaan = { sidikTerpakai: new Set(), aiTerpakai: new Set(), stimulusTerpakai: new Set(), kataPaket: new Set(), temaPaket: new Set(), sumber };
   let nomorPaket = 0;
 
   // Semua bagian memakai keadaan yang sama, jadi soal tryout tidak terulang di latol.
@@ -270,6 +292,7 @@ export function buatBatch(pengaturan: Pengaturan, sumber: SumberStok, waktu = ne
       const idPaket = `${bagian.awalan}${n}`;
       nomorPaket += 1;
       keadaan.kataPaket.clear();
+      keadaan.temaPaket?.clear();
       const isi: Record<KodeSubtes, string[]> = { verbal: [], kuantitatif: [], penalaran: [] };
       for (const sub of BLUEPRINT.subtes) {
         const hitungKunci = [0, 0, 0, 0, 0];
@@ -344,8 +367,9 @@ export function gantiSoal(batch: Batch, id: string, sumber: SumberStok, percobaa
   const semua = sumber.famili.filter((f) => sekelompok(f, lama));
   const longgar = daftar.filter((f) => serekan.filter((s) => s.asal.famili === f.id).length < batasFamili(f, serekan.length + 1, semua.length));
   const seedGanti = `ganti/${id}/${percobaan}/${lama.sidik}`;
-  const s = soalDariFamili(longgar, seedGanti, lama.tingkat, lama.kunci, { sidikTerpakai, sumber })
-    ?? soalDariFamili(daftar, seedGanti, lama.tingkat, lama.kunci, { sidikTerpakai, sumber });
+  const temaPaket = new Set(rekan.flatMap(temaSoal));
+  const s = soalDariFamili(longgar, seedGanti, lama.tingkat, lama.kunci, { sidikTerpakai, sumber, temaPaket })
+    ?? soalDariFamili(daftar, seedGanti, lama.tingkat, lama.kunci, { sidikTerpakai, sumber, temaPaket });
   if (!s) return { ok: false, alasan: 'Tidak ditemukan soal pengganti yang lolos pemeriksaan.' };
   return { ok: true, soal: { ...s, id } };
 }

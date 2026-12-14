@@ -13,7 +13,7 @@ Aturan umum:
 5. Opsi seimbang: panjang dan bentuknya sebanding, kelas katanya sama, dan kunci tidak boleh tertebak dari ciri permukaan.
 6. Jangan menyebut huruf opsi di mana pun, karena posisi opsi akan diacak. Sebut opsi lewat katanya.
 7. Tulis jawaban pada kolom "jawaban" dan empat pengecoh pada kolom "pengecoh".
-8. Pembahasan berisi: konsep, kata_kunci, langkah (penalaran bertahap), jebakan, dan cara_cepat. Tulis singkat dan tepat.
+8. Pembahasan berisi: konsep, kata_kunci, langkah, jebakan, dan cara_cepat. Kolom langkah berisi 2 sampai 3 paragraf penjelasan gaya FR (sekitar 90 sampai 170 kata): makna kata uji atau hubungan pasangan kata, mengapa jawaban paling tepat, mengapa pengecoh yang paling menjebak tidak tepat, lalu kalimat penutup "Jadi, ...". Setiap alasan pengecoh 1 sampai 2 kalimat lengkap yang menyebut makna opsi itu.
 
 Materi:
 - Sinonim: opsi berupa satu kata, sebagian boleh frasa pendek. Kunci harus sesuai makna KBBI. Pengecoh bisa berupa kata yang bentuknya mirip atau konteksnya berdekatan, tetapi maknanya berbeda. Pada konsep, tulis makna kata uji dan asal katanya bila relevan.

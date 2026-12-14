@@ -84,7 +84,7 @@ Semua soal berbentuk pilihan ganda A sampai E dengan satu kunci.
 
 | Hal | Kurikulum | FR | Keputusan |
 |---|---|---|---|
-| Kuota figural | Next Box 15, Kotak 3x3 10 | Kotak 3x3 15 (nomor 46-60), Next Box 10 (nomor 61-70) | Ikut FR, disimpan sebagai konfigurasi |
+| Kuota figural | Next Box 15, Kotak 3x3 10 | Next Box 10 (nomor 46-55), Kotak 3x3 15 (nomor 56-70) | Jumlah ikut FR. Urutan Next Box sebelum Kotak 3x3 atas permintaan tim akademik (14 Desember 2026) |
 | Kelompok Kuantitatif | 25/25/25/15 | 26/25/23/16, setelah label salah dibetulkan | Ikut kurikulum |
 | Rincian submateri Kuantitatif | Tidak ada | Ada | Ikut sebaran FR, disesuaikan ke kuota kurikulum (§7) |
 | Geometri | Di Hitung dan Soal Cerita | Juga 6 soal di Komparasi | Ikut FR: Komparasi memuat Geometri |
@@ -256,6 +256,18 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
   - Pecahan dalam stem tidak boleh bernilai bilangan bulat, dan perbandingan ditulis dalam bentuk paling sederhana.
   - Soal "pernyataan yang selalu benar" harus memakai semua syarat di stem; pernyataan yang sudah benar hanya dari tanda bilangan tidak dipakai sebagai kunci.
   - Alasan Penalaran menyebut fakta pada opsi itu: premis yang dilanggar (silogisme), nomor ketentuan (analitis), atau letak dan arah yang benar dibanding opsi kunci (kubus).
+- F3.9 **Pembahasan gaya FR** (masukan tim akademik, 14 Desember 2026):
+  - Famili Kuantitatif dan Penalaran verbal mengisi `penyelesaian`, yang tampil di bawah judul **Penyelesaian** menggantikan Langkah bernomor.
+  - Kuantitatif: dibuka "Diketahui" atau "Misalkan", lalu satu persamaan per baris dengan hitungan antara, dan ditutup "Jadi, …". Sebagian besar famili memuat baris "Periksa".
+  - Silogisme memakai pemisalan "Misalkan: P = …, Q = …, R = …", menuliskan premis dalam simbol, lalu menyebut nama polanya. Analitis menuliskan ulang ketentuan secara ringkas, lalu menyusun kemungkinan sampai tersisa satu.
+  - Pada soal "pernyataan yang pasti benar", setiap opsi salah diberi contoh penyangkal sendiri lengkap dengan hitungannya. Opsi yang selalu salah diberi bukti aljabarnya.
+- F3.11 **Revisi kedua tim akademik** (14 Desember 2026):
+  - Kuantitatif: penyelesaian dibuka "Diketahui:" (dan "Ditanya:" bila perlu), lalu hampir semua baris berupa persamaan LaTeX. Teks di luar LaTeX hanya label pendek ≤ 10 kata. Konsep memuat rumus inti. Alasan opsi lain dibuka dengan nilai opsi dan hitungan kesalahannya, tanpa awalan "Tidak tepat karena".
+  - Silogisme: setiap pembahasan memuat **Aturan Logika** dengan rumus baku ($p \rightarrow q$; $\sim q$; $\therefore \sim p$ dan sejenisnya), lalu baris "Penerapan" yang menyubstitusikan premis soal. Simbol premis memakai LaTeX ($\sim P$, $P \rightarrow Q$, $\lor$, $\land$).
+  - Figural: alasan pengecoh menyebut nilai pada opsi itu dan nilai yang benar beserta sebabnya, diambil dari data mutasi gambar. Dua opsi dalam satu soal tidak boleh beralasan sama persis.
+  - Verbal: soal dengan kata uji polisemi atau homonim, makna yang bergeser menurut ragam, atau analogi yang bisa dibaca dengan dua hubungan diberi Konsep yang menyebut semua makna relevan dan Penjelasan yang menunjukkan cara menentukan makna yang diuji. Pengecoh yang benar menurut makna lain diganti.
+- F3.12 **Jawaban di baris pertama pembahasan** (permintaan pemilik, 14 Desember 2026): semua pembahasan (variasi, figural, dan Verbal AI) dibuka dengan "**Jawaban:** huruf. teks kunci", baru kemudian Konsep dan seterusnya. Penyorotan paragraf bacaan mengambil rujukan dari uraian sebelum "Pembahasan Opsi Lain" tanpa baris Jawaban. Naskah Word berpembahasan tidak lagi menambah baris kunci terpisah, sedangkan ekspor SiAdu tetap menulis "Jawaban: X" sebelum "Pembahasan:".
+- F3.10 **Silogisme kondisional** (14 Desember 2026, di luar FR atas permintaan tim akademik): famili `silogisme-kondisional`, `silogisme-ekuivalen-kondisional`, dan `silogisme-periksa-kondisional` mencakup modus ponens, modus tollens, silogisme hipotetis, silogisme disjungtif, bentuk setara dan ingkaran implikasi, serta bentuk tidak sah (menegaskan konsekuen, menyangkal anteseden). Ketiganya berbagi submateri dengan famili lama, sehingga sekitar separuh soal silogisme per paket berbentuk kondisional. Pemeriksanya menurunkan kunci dari tabel kebenaran.
 
 ### F4. Mesin figural
 
@@ -273,7 +285,7 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
 - F5.4 **Tidak ada kata uji yang dipakai dua kali** di seluruh batch. Kata uji FR tidak dipakai ulang secara bawaan.
 - F5.5 **Analogi** dibuat per jenis hubungan dari daftar hubungan di §8, dengan sebaran bentuk 13:12.
 - F5.6 **Bacaan** dibuat sebagai satu kelompok: satu teks orisinal dan semua soalnya. Topik tidak boleh sama dengan bacaan FR atau bacaan lain di batch.
-- F5.7 **Masukan prompt:** definisi materi, tingkat, format pembahasan, makna KBBI untuk kosakata, serta larangan menyalin FR. Bagian tetap ditaruh di awal agar bisa di-cache.
+- F5.7 **Masukan prompt:** definisi materi, tingkat, format pembahasan (sejak 14 Desember 2026: 2 sampai 3 paragraf penjelasan gaya FR di bawah judul **Penjelasan**), makna KBBI untuk kosakata, serta larangan menyalin FR. Bagian tetap ditaruh di awal agar bisa di-cache.
 - F5.8 **QC otomatis:** skema, penjawab buta tanpa kunci, kesesuaian dengan makna KBBI, opsi tertebak dari ciri permukaan, kemiripan dengan FR dan soal lain, format pembahasan, dan EYD dasar.
 - F5.9 **Status soal:** `draf-ai`, `lolos-qc`, `disetujui`, `ditolak`. Hanya `disetujui` yang masuk perakit. Soal yang gagal QC dibuat ulang, bukan diperbaiki diam-diam.
 - F5.10 **Model:** `claude-opus-5-5` dengan adaptive thinking. Effort diset eksplisit: `high` untuk menulis dan `medium` untuk penjawab buta. Keluaran memakai structured outputs (`output_config.format`). Pembuatan massal memakai Message Batches dan hasilnya dicocokkan lewat `custom_id`. `stop_reason: refusal` ditangani, dan fallback sisi server (`fallbacks: "default"`) diaktifkan pada jalur non-batch; dukungannya di batch dicek saat pilot.
@@ -296,6 +308,7 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
 - F7.4 Sebaran tingkat dan posisi kunci diperiksa per subtes. Setiap huruf kunci berada di rentang 15-25%.
 - F7.5 **Ganti nomor:** satu atau beberapa nomor bisa diganti dengan soal dari submateri dan tingkat yang sama, tanpa kembar di batch. Dasarnya `UTBK Generator/lib/ganti.ts` dan `SKD Generator/lib/replace.ts`.
 - F7.6 **Kunci analogi tidak berulang dalam satu paket** (QC ulang, 11 Desember 2026), termasuk saat ganti nomor. Dua soal analogi berkunci sama saling membocorkan jawaban.
+- F7.7 **Tema silogisme tidak berulang dalam satu paket** (14 Desember 2026), termasuk saat variasi pola dan ganti nomor. Dua soal kondisional bertema sama bisa saling membocorkan kesimpulan.
 
 ### F8. Web app dan ekspor
 

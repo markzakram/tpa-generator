@@ -70,7 +70,7 @@ export function qcLokal(s: Soal, stim: Stimulus | undefined, k: KonteksQc = {}):
   // Pembahasan
   const isiPembahasan = s.pembahasan.map((b) => (b.t === 'p' ? b.teks : '')).join('\n');
   if (!/\*\*Konsep:\*\*/.test(isiPembahasan)) m.push('pembahasan tanpa Konsep');
-  if (!/\*\*Langkah:\*\*/.test(isiPembahasan)) m.push('pembahasan tanpa Langkah');
+  if (!/\*\*(Langkah|Penjelasan|Penyelesaian):\*\*/.test(isiPembahasan)) m.push('pembahasan tanpa Penjelasan');
   if (!/\*\*Jawaban:\*\*/.test(isiPembahasan)) m.push('pembahasan tanpa Jawaban');
   if (s.opsi.some((o, i) => i !== s.kunci && !o.alasan?.trim())) m.push('ada pengecoh tanpa alasan');
   const tanpaHuruf = isiPembahasan.split('\n').filter((l) => !/^[A-E]\. /.test(l) && !l.startsWith('**Jawaban:**')).join(' ');

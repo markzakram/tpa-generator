@@ -11,6 +11,11 @@ export type Draf = {
   konsep: string;
   kataKunci?: string;
   langkah: string[];
+  /**
+   * Penyelesaian gaya FR: baris-baris hitungan atau uraian, tanpa nomor, ditampilkan di bawah judul "Penyelesaian".
+   * Bila ada, menggantikan daftar Langkah. Satu baris boleh berisi satu persamaan, satu kalimat, atau satu paragraf.
+   */
+  penyelesaian?: string[];
   jebakan?: string;
   caraCepat?: string;
   bukti?: unknown;
@@ -225,12 +230,19 @@ export function jadikanSoal(f: Famili, d: Draf, seed: string, t: Tingkat, posisi
   const lain = r.shuffle(semua.slice(1));
   const posisi = posisiKunci ?? r.int(0, 4);
   const opsi = [...lain.slice(0, posisi), semua[0], ...lain.slice(posisi)];
-  const opsiLain = opsi.map((o, i) => (o.alasan ? `${HURUF[i]}. Tidak tepat karena ${o.alasan}` : null)).filter((x): x is string => !!x);
-  const pembahasan: Blok[] = [p('**Konsep:** ' + d.konsep)];
+  // Kuantitatif: alasan sudah dibuka dengan nilai opsi dan hitungannya, jadi tanpa awalan kalimat (revisi tim akademik, 14 Desember 2026).
+  const alasanBaris = (a: string) => (f.subtes === 'kuantitatif' ? a.charAt(0).toUpperCase() + a.slice(1) : `Tidak tepat karena ${a}`);
+  const opsiLain = opsi.map((o, i) => (o.alasan ? `${HURUF[i]}. ${alasanBaris(o.alasan)}` : null)).filter((x): x is string => !!x);
+  // Jawaban di baris pertama agar peserta langsung tahu kunci sebelum membaca uraian (tim akademik, 14 Desember 2026).
+  const pembahasan: Blok[] = [p(`**Jawaban:** ${HURUF[posisi]}. ${d.kunci}`), p('**Konsep:** ' + d.konsep)];
   if (d.kataKunci) pembahasan.push(p('**Kata Kunci:** ' + d.kataKunci));
-  pembahasan.push(p('**Langkah:**'));
-  d.langkah.forEach((l, i) => pembahasan.push(p(`${i + 1}. ${l}`)));
-  pembahasan.push(p(`**Jawaban:** ${HURUF[posisi]}. ${d.kunci}`));
+  if (d.penyelesaian?.length) {
+    pembahasan.push(p('**Penyelesaian:**'));
+    d.penyelesaian.forEach((l) => pembahasan.push(p(l)));
+  } else {
+    pembahasan.push(p('**Langkah:**'));
+    d.langkah.forEach((l, i) => pembahasan.push(p(`${i + 1}. ${l}`)));
+  }
   pembahasan.push(p('**Pembahasan Opsi Lain:**'));
   opsiLain.forEach((l) => pembahasan.push(p(l)));
   if (d.jebakan) pembahasan.push(p('**Jebakan Soal:** ' + d.jebakan));

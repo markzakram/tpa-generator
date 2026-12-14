@@ -142,7 +142,8 @@ export async function dokumenNaskah(D: typeof Docx, svg: UbahSvg, b: Batch, pake
         stimTerakhir = s.stimulusId;
         anak.push(new D.Paragraph({ keepNext: true, spacing: { before: 160, after: 60 }, children: [new D.TextRun({ text: `${i + 1}.`, bold: true })] }));
         anak.push(...await badanSoal(o, s, stim, false));
-        if (isi !== 'soal') anak.push(await para(o, '**Jawaban:** ' + hurufKunci(s)));
+        // Pembahasan sudah dibuka dengan baris Jawaban, jadi baris kunci terpisah hanya untuk naskah berkunci.
+        if (isi === 'soal-kunci' || (isi === 'pembahasan' && !s.pembahasan.some((x) => x.t === 'p' && x.teks.startsWith('**Jawaban:**')))) anak.push(await para(o, '**Jawaban:** ' + hurufKunci(s)));
         if (isi === 'pembahasan') anak.push(...await blok(o, s.pembahasan));
       }
     }

@@ -450,8 +450,8 @@ function calonPengecohRotasi(kunci: Sisi[]): CalonPengecoh[] {
   const hasil: CalonPengecoh[] = [];
   const pasang: [number, number][] = [[0, 1], [0, 2], [1, 2]];
   const tukar = (i: number, j: number) => kunci.map((s, x) => (x === i ? sisiPada(s.n, kunci[j].tanda, arahK(kunci[j])) : x === j ? sisiPada(s.n, kunci[i].tanda, arahK(kunci[i])) : s));
-  // Semua alasan membandingkan pengecoh dengan opsi kunci, yaitu kubus yang benar setelah diputar.
-  const banding = `Dibanding opsi ${KUNCI} yang benar,`;
+  // Semua alasan membandingkan pengecoh dengan kubus yang benar setelah diputar (tanpa menyebut huruf opsi).
+  const banding = 'Dibanding kubus yang benar,';
   const seharusnya = (i: number, j: number) => `${nama(kunci[i].tanda)} seharusnya di sisi ${namaPosisi(kunci[i].n)} dan ${nama(kunci[j].tanda)} di sisi ${namaPosisi(kunci[j].n)}`;
   for (const [i, j] of pasang) {
     hasil.push({ v: tukar(i, j), jenis: 'tukar', alasan: `${banding} letak ${nama(kunci[i].tanda)} dan ${nama(kunci[j].tanda)} tertukar (${seharusnya(i, j)}). Tidak ada putaran kubus yang menghasilkan susunan ini` });
@@ -519,9 +519,9 @@ function buatRotasi(f: Famili, seed: string, t: Tingkat, posisi?: number): Soal 
       kunci: kunciOpsi,
       pengecoh,
       konsep: 'Memutar kubus mengubah letak sisi, tetapi tidak mengubah sisi yang bertetangga dan arah tanda terhadap sisi tetangganya.',
-      langkah: (h) => [
+      langkah: () => [
         `Catat kubus utama: ${daftar(utama.map((s) => `${nama(s.tanda)} di sisi ${namaPosisi(s.n)}`))}.`,
-        `Pada opsi ${h}: ${tetap.map((x) => {
+        `Pada kubus yang benar, ${tetap.map((x) => {
           if (!sama(x.s.n, x.ke.n)) return `${nama(x.s.tanda)} berpindah dari sisi ${namaPosisi(x.s.n)} ke sisi ${namaPosisi(x.ke.n)}`;
           const diam = `${nama(x.s.tanda)} tetap di sisi ${namaPosisi(x.ke.n)} karena kubus diputar pada sumbu yang menembus sisi itu`;
           if (TANDA[x.s.tanda].simetri === 4) return diam;
@@ -558,7 +558,7 @@ type CalonSisi = { s: Sisi; alasan: string };
  * Pengecoh berupa satu sisi: tanda benar dengan arah salah, tanda sisi berhadapan, atau tanda lain pada kubus.
  * Hanya tanda yang pernah terlihat oleh peserta yang dipakai, karena alasan salahnya harus bisa ditelusuri.
  */
-function pengecohSisi(r: Rng, kunci: Sisi, kubusPose: Sisi[], tampakLain: Sisi[], arahSaja: number, terlihat: (tanda: string) => boolean): CalonSisi[] {
+function pengecohSisi(r: Rng, kunci: Sisi, kubusPose: Sisi[], tampakLain: Sisi[], arahSaja: number, terlihat: (tanda: string) => boolean, tempat: string): CalonSisi[] {
   const hasil: CalonSisi[] = [];
   const pakai = new Set([sidikSisi(kunci)]);
   const tambah = (s: Sisi, alasan: string) => {
@@ -575,18 +575,18 @@ function pengecohSisi(r: Rng, kunci: Sisi, kubusPose: Sisi[], tampakLain: Sisi[]
     if (pakaiArah >= arahSaja) break;
     if (sidikSisi(s) === sidikSisi(kunci)) continue;
     // Arah s adalah arah kunci yang diputar (s.u dibanding kunci.u); arah yang benar tampak pada opsi kunci dan gambar penjelas.
-    tambah(s, `Tandanya benar, yaitu ${nama(kunci.tanda)}, tetapi terputar ${kataPutar(selisihArah(n, kunci.u, s.u), kunci.tanda)} dibanding arah yang benar pada opsi ${KUNCI}`);
+    tambah(s, `Tandanya benar, yaitu ${nama(kunci.tanda)}, tetapi terputar ${kataPutar(selisihArah(n, kunci.u, s.u), kunci.tanda)} dibanding arah yang benar pada gambar penjelas`);
     pakaiArah = hasil.length;
   }
   // Tanda sisi berhadapan.
   const lawan = kubusPose.find((x) => sama(x.n, negatif(n)));
-  if (lawan) tambah(sisiPada(n, lawan.tanda, r.int(0, 3)), `${nama(lawan.tanda)} berhadapan dengan sisi bertanda tanya, sehingga tidak mungkin mengisinya`);
+  if (lawan) tambah(sisiPada(n, lawan.tanda, r.int(0, 3)), `${nama(lawan.tanda)} berhadapan dengan ${nama(kunci.tanda)}, tanda yang mengisi sisi ${namaPosisi(n)}, sehingga ${nama(lawan.tanda)} justru tersembunyi di sisi belakang`);
   // Tanda yang sudah tampak.
-  for (const x of r.shuffle(tampakLain)) tambah(sisiPada(n, x.tanda, r.int(0, 3)), `${nama(x.tanda)} sudah tampak pada sisi ${namaPosisi(x.n)} di kubus yang sama, dan setiap sisi bertanda berbeda`);
+  for (const x of r.shuffle(tampakLain)) tambah(sisiPada(n, x.tanda, r.int(0, 3)), `${nama(x.tanda)} sudah tampak pada sisi ${namaPosisi(x.n)} ${tempat}, padahal setiap sisi bertanda berbeda, sehingga tanda itu tidak mungkin muncul lagi di sisi ${namaPosisi(n)}`);
   // Tanda yang tersembunyi karena berhadapan dengan sisi yang tampak.
   for (const x of r.shuffle(tampakLain)) {
     const belakang = kubusPose.find((y) => sama(y.n, negatif(x.n)));
-    if (belakang) tambah(sisiPada(n, belakang.tanda, r.int(0, 3)), `${nama(belakang.tanda)} berhadapan dengan ${nama(x.tanda)} yang tampak, sehingga tersembunyi pada kedudukan ini`);
+    if (belakang) tambah(sisiPada(n, belakang.tanda, r.int(0, 3)), `${nama(belakang.tanda)} berhadapan dengan ${nama(x.tanda)} yang tampak di sisi ${namaPosisi(x.n)}, sehingga ${nama(belakang.tanda)} tersembunyi di sisi belakang pada kedudukan ini`);
   }
   return hasil;
 }
@@ -630,7 +630,7 @@ function buatVisualisasi(f: Famili, seed: string, t: Tingkat, posisi?: number): 
     if (jawaban.size !== 1 || !jawaban.has(sidikSisi(tanya))) return null;
 
     const terlihat = (tanda: string) => v1.some((a) => a.tanda === tanda) || v2.some((a) => a.tanda === tanda);
-    const calon = pengecohSisi(r, tanya, pose, lain, t === 'mudah' ? 1 : t === 'sedang' ? 2 : 3, terlihat);
+    const calon = pengecohSisi(r, tanya, pose, lain, t === 'mudah' ? 1 : t === 'sedang' ? 2 : 3, terlihat, 'di kubus ketiga');
     if (calon.length < 4) return null;
     if (calon.some((c) => jawaban.has(sidikSisi(c.s)))) return null;
 
@@ -697,7 +697,7 @@ function buatJaring(f: Famili, seed: string, t: Tingkat, posisi?: number): Soal 
     const j = jawabanJaring(sel, v);
     if (j.size !== 1 || !j.has(sidikSisi(tanya))) return null;
 
-    const calon = pengecohSisi(r, tanya, pose, lain, t === 'mudah' ? 1 : t === 'sedang' ? 2 : 3, () => true);
+    const calon = pengecohSisi(r, tanya, pose, lain, t === 'mudah' ? 1 : t === 'sedang' ? 2 : 3, () => true, 'di kubus hasil lipatan');
     if (calon.length < 4) return null;
     if (calon.some((c) => j.has(sidikSisi(c.s)))) return null;
 

@@ -51,7 +51,7 @@ export const SKEMA_KELOMPOK = {
             properties: {
               konsep: { type: 'string', description: 'Sinonim dan Antonim: makna kata uji, serta asal kata bila relevan. Lainnya: konsep yang diuji.' },
               kata_kunci: { type: 'string' },
-              langkah: { type: 'array', items: { type: 'string' }, description: 'Penalaran bertahap, tanpa menyebut huruf opsi.' },
+              langkah: { type: 'array', items: { type: 'string' }, description: '2 sampai 3 paragraf penjelasan, tanpa menyebut huruf opsi.' },
               jebakan: { type: 'string' },
               cara_cepat: { type: 'string' },
             },
@@ -191,11 +191,12 @@ export function keSoal(k: KeluaranKelompok, meta: { model: string; dibuat: strin
     const lain: Opsi[] = x.pengecoh.map((o, n) => ({ teks: teksLain[n], alasan: o.alasan.trim() }));
     const opsi: Opsi[] = [...lain.slice(0, posisi), { teks: jawaban }, ...lain.slice(posisi)];
     const pembahasan: Blok[] = [
+      p(`${PENANDA_JAWABAN} ${HURUF[posisi]}. ${jawaban}`),
       p(`**Konsep:** ${x.pembahasan.konsep}`),
       ...(x.pembahasan.kata_kunci.trim() ? [p(`**Kata Kunci:** ${x.pembahasan.kata_kunci}`)] : []),
-      p('**Langkah:**'),
-      ...x.pembahasan.langkah.map((l, n) => p(`${n + 1}. ${l}`)),
-      p(`${PENANDA_JAWABAN} ${HURUF[posisi]}. ${jawaban}`),
+      // Tim akademik 14 Desember 2026: pembahasan berupa paragraf seperti FR, bukan langkah bernomor.
+      p('**Penjelasan:**'),
+      ...x.pembahasan.langkah.map((l) => p(l.trim().replace(/^\d+[.)]\s*/, ''))),
       p(PENANDA_OPSI_LAIN),
       ...barisOpsiLain(opsi, posisi),
       ...(x.pembahasan.jebakan.trim() ? [p(`**Jebakan Soal:** ${x.pembahasan.jebakan}`)] : []),

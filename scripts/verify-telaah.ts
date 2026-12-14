@@ -72,7 +72,7 @@ try { uraiCadangan('{"jenis":"lain"}'); } catch { tolak = true; }
 cek('Berkas lain ditolak saat pemulihan', tolak);
 
 // Sorotan paragraf pada bacaan.
-const r = paragrafDirujuk({ stem: [{ t: 'p', teks: 'Menurut paragraf 5, apa ...' }], pembahasan: [{ t: 'p', teks: 'Paragraf 8 dan 9 membahas. Lihat paragraf 12, 13, dan 14.' }, { t: 'p', teks: '**Jawaban:** A. x' }, { t: 'p', teks: 'B. Dibahas pada paragraf 20.' }] });
+const r = paragrafDirujuk({ stem: [{ t: 'p', teks: 'Menurut paragraf 5, apa ...' }], pembahasan: [{ t: 'p', teks: '**Jawaban:** A. Paragraf 30' }, { t: 'p', teks: 'Paragraf 8 dan 9 membahas. Lihat paragraf 12, 13, dan 14.' }, { t: 'p', teks: '**Pembahasan Opsi Lain:**' }, { t: 'p', teks: 'B. Dibahas pada paragraf 20.' }] });
 cek('Nomor paragraf terbaca, tanpa paragraf pada alasan pengecoh', [5, 8, 9, 12, 13, 14].every((n) => r.has(n)) && r.size === 6, [...r].join());
 
 console.log(`RINGKASAN -> verify:telaah ${gagal === 0 ? 'lulus' : `gagal ${gagal}`}`);

@@ -23,7 +23,7 @@
       "kuota": {
         "verbal/sinonim": 6, "verbal/antonim": 3, "verbal/analogi": 4, "verbal/bacaan/bacaan-pendek": 5,
         "kuantitatif/hitung": 5, "kuantitatif/deret": 5, "kuantitatif/komparasi": 5, "kuantitatif/cerita": 3,
-        "penalaran/silogisme": 3, "penalaran/analitis": 3, "penalaran/rotasi-kubus": 1, "penalaran/visualisasi-kubus": 1, "penalaran/jaring-kubus": 1, "penalaran/kotak-3x3": 3, "penalaran/next-box": 2
+        "penalaran/silogisme": 3, "penalaran/analitis": 3, "penalaran/rotasi-kubus": 1, "penalaran/visualisasi-kubus": 1, "penalaran/jaring-kubus": 1, "penalaran/next-box": 2, "penalaran/kotak-3x3": 3
       }
     },
     { "kode": "latihan-bebas", "nama": "Latihan bebas", "aktif": true }
@@ -123,8 +123,8 @@
         { "kode": "rotasi-kubus", "nama": "Rotasi Kubus", "soal": 5, "sumber": "figural", "rentang": [31, 35], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
         { "kode": "visualisasi-kubus", "nama": "Visualisasi Kubus", "soal": 5, "sumber": "figural", "rentang": [36, 40], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
         { "kode": "jaring-kubus", "nama": "Jaring-jaring Kubus", "soal": 5, "sumber": "figural", "rentang": [41, 45], "labelFr": "PENALARAN ABSTRAK", "submateri": [] },
-        { "kode": "kotak-3x3", "nama": "Kotak 3x3", "soal": 15, "sumber": "figural", "rentang": [46, 60], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR", "submateri": [] },
-        { "kode": "next-box", "nama": "The Next Box", "soal": 10, "sumber": "figural", "rentang": [61, 70], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR", "submateri": [] }
+        { "kode": "next-box", "nama": "The Next Box", "soal": 10, "sumber": "figural", "rentang": [46, 55], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR; urutan sebelum Kotak 3x3 atas permintaan tim akademik", "submateri": [] },
+        { "kode": "kotak-3x3", "nama": "Kotak 3x3", "soal": 15, "sumber": "figural", "rentang": [56, 70], "labelFr": "PENALARAN ABSTRAK", "catatanKuota": "ikut FR", "submateri": [] }
       ]
     }
   ]

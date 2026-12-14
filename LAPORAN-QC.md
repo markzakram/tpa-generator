@@ -713,3 +713,124 @@ Angka audit seluruh batch, sebelum → sesudah:
 - 32 pengecoh cadangan Kuantitatif tersisa. Semuanya muncul karena kesalahan nyata famili itu menghasilkan angka yang sudah dipakai opsi lain.
 - Tingkat soal masih ditentukan oleh slot, bukan oleh isi soal.
 - Tampilan persamaan, simbol, dan gambar setelah input ke SiAdu belum diuji.
+
+## Pembahasan gaya FR dan silogisme kondisional (14 Desember 2026)
+
+Masukan tim akademik:
+1. Pembahasan dibuat seperti FR, berupa beberapa kalimat dan paragraf, bukan langkah singkat.
+2. Penyelesaian Kuantitatif diperbanyak dalam bentuk baris matematika, bukan kalimat.
+3. Penalaran memakai pemisalan P dan Q seperti FR, dan modus ponens serta modus tollens dikembangkan.
+
+Pemilik memilih dua hal: menambah soal kondisional selain mengubah pembahasan, dan menulis ulang pembahasan Verbal di sesi ini tanpa biaya API. Pekerjaan dibagi ke 14 agen paralel, satu agen per berkas famili atau per bagian stok Verbal. Hasil setiap agen dicek ulang sebelum dipakai.
+
+### Perubahan
+
+- **Mesin:** `Draf` punya kolom baru `penyelesaian`, ditampilkan di bawah judul **Penyelesaian** menggantikan Langkah bernomor.
+- **Kuantitatif (82 famili):**
+  - Semua famili hitung, deret, komparasi, dan soal cerita kini punya penyelesaian 6 sampai 14 baris: "Diketahui" atau "Misalkan", persamaan satu per baris dengan hitungan antara, lalu "Jadi, …". Sebagian besar famili juga memuat baris "Periksa".
+  - Pada soal "pasti benar", setiap opsi salah punya contoh penyangkal sendiri lengkap dengan hitungannya. Sebelumnya empat opsi bisa berbagi kalimat yang sama.
+  - Alasan cadangan yang generik di famili hitung, deret, dan cerita sebagian besar diganti dengan uji balik ke soal.
+  - Agen menghitung ulang persamaan numerik di pembahasan secara otomatis: 24.112 di hitung, 49.844 di deret, dan 6.629 di cerita, tanpa ada yang salah.
+- **Silogisme:**
+  - Pembahasan memakai pemisalan "Misalkan: P = …, Q = …, R = …", premis dalam simbol, nama pola, dan "Jadi, …".
+  - Tiga famili baru: `silogisme-kondisional`, `silogisme-ekuivalen-kondisional`, dan `silogisme-periksa-kondisional`. Isinya modus ponens, modus tollens, silogisme hipotetis, silogisme disjungtif, bentuk setara dan ingkaran implikasi, serta bentuk tidak sah. Kunci diturunkan pemeriksa dari tabel kebenaran.
+  - Karena berbagi submateri dengan famili lama, sekitar separuh soal silogisme per paket kini berbentuk kondisional (81 dari 165 soal silogisme di batch).
+- **Analitis:** ketentuan diringkas, lalu kemungkinan disusun langkah demi langkah sampai tersisa satu.
+- **Verbal (1.090 soal stok):**
+  - Konsep diperluas, Langkah bernomor diganti 2 sampai 3 paragraf **Penjelasan** (sekitar 90 sampai 170 kata), dan setiap alasan opsi lain kini 1 sampai 2 kalimat lengkap.
+  - Soal, opsi, kunci, Jebakan, dan Cara Cepat tidak diubah.
+  - Huruf opsi di kalimat penutup dibuang otomatis, karena perakit mengacak ulang posisi opsi Verbal.
+  - Kalimat yang diterima QC 1 dan QC 2 pada analogi vaksinasi dan malnutrisi dipertahankan ("memicu respons imun" dan "salah satu faktor").
+  - Prompt jalur API juga meminta format ini untuk soal baru.
+- **Perakit:** dua soal silogisme dengan tema yang sama tidak boleh berada dalam satu paket (PRD F7.7).
+  - Temuan ini muncul pada rakitan pertama. Di TO1 nomor 2 dan 12, premis tentang posyandu sama persis, dan kesimpulan sah nomor 2 tertulis utuh sebagai kesimpulan nomor 12.
+  - Aturan yang sama berlaku saat variasi pola dan ganti nomor.
+
+### Dampak pada batch
+
+- Untuk seed yang sama, stem, opsi, dan kunci semua famili lama identik dengan sebelumnya. Ini dicek dengan membandingkan 13.020 seed sebelum dan sesudah.
+- Tidak ada kunci soal lama yang berubah.
+- 990 soal Verbal dan 990 soal Kuantitatif hanya berubah pembahasan dan alasan pengecoh.
+- Pada Penalaran:
+  - 226 soal hanya berubah pembahasan;
+  - 81 soal silogisme diganti soal kondisional;
+  - 23 soal silogisme lama berganti soal karena aturan sebaran dan tema;
+  - 440 soal figural tidak berubah.
+- **TO1 Penalaran:** nomor 2, 5, 7, 10, 12, 13, dan 14 menjadi soal kondisional, dan nomor 15 menjadi soal periksa kebenaran yang lain. Nomor lain di TO1 hanya berubah pembahasannya.
+
+### Hasil pemeriksaan
+
+- `npx tsc --noEmit`, ketujuh pemeriksaan `npm run verify` (106 famili), dan `npm run build` lulus.
+- 15 paket, 2.750 soal, tanpa kembar dan tanpa kekurangan stok. Tidak ada paket dengan tema silogisme berulang.
+- Pemeriksaan ekspor lulus: 21.139 persamaan Word dan 2.976 gambar. Semua perintah LaTeX di batch dikenali pengekspor.
+- Kesesuaian QC 1 dan QC 2: 33 dari 36 pemeriksaan per nomor lulus. Tiga sisanya menunjuk soal yang kini sudah diganti, yaitu TO1 Penalaran 12 dan 13 versi lama. Prinsip yang diminta tetap dicek di seluruh batch dan terpenuhi: semua 32 soal periksa yang tidak sah menyebut "tidak valid" tanpa "kesimpulannya salah", dan frasa "belum tentu saling mencakup" dipakai pada pola yang sama.
+
+### Yang belum
+
+- Pembahasan Verbal ditulis ulang oleh agen dan dicek secara otomatis (struktur, huruf opsi, markdown) serta lewat sampel. Isinya belum dibaca satu per satu oleh manusia. Agen menandai beberapa soal untuk dicek: sinonim HALIMUN, KERAKAL, TAJUK, SEMI, dan antonim AKUT, OPTIMIS. Semua kuncinya dinilai tetap benar.
+- Soal kondisional di luar pola FR. Porsinya (sekitar separuh soal silogisme) bisa diubah bila tim menginginkan porsi lain.
+- Pembahasan figural (kubus, Kotak 3x3, The Next Box) tidak diubah, karena sudah berupa uraian bergambar.
+- Tampilan persamaan, simbol, dan gambar setelah input ke SiAdu belum diuji.
+
+## Revisi kedua tim akademik (14 Desember 2026)
+
+Tim akademik mencoba generator dan memberi empat masukan:
+1. Konteks soal Verbal yang maknanya ambigu perlu diperjelas.
+2. Pembahasan Kuantitatif masih banyak berupa kalimat, padahal hitungan perlu pengerjaan matematis.
+3. Sebagian alasan jawaban Penalaran kurang, dan aturan logika (modus ponens, modus tollens, silogisme berantai, ingkaran) belum tertulis.
+4. Urutan Penalaran harus The Next Box dulu, baru Kotak 3x3.
+
+Pekerjaan dibagi ke 15 agen paralel, masing-masing pada berkasnya sendiri. Untuk semua famili, stem, opsi, dan kunci dibuktikan identik dengan sebelumnya pada 9.490 seed, termasuk gambar figural.
+
+### Perubahan
+
+- **Urutan:** The Next Box kini nomor 46–55 dan Kotak 3x3 nomor 56–70. Jumlah soalnya tetap.
+- **Kuantitatif (82 famili):**
+  - Penyelesaian dibuka "Diketahui:", lalu satu persamaan per baris. Kalimat penjelas diganti label pendek.
+  - Rata-rata kata di luar rumus per soal: hitung turun dari 31 menjadi 9, deret dari 52 menjadi 14, komparasi dari 37 menjadi 9, dan cerita dari 47 menjadi 13.
+  - Baris berisi lebih dari 10 kata teks: 0.
+  - Setiap alasan opsi lain dibuka dengan nilai dan hitungannya, misalnya "B. $D = 4$ dipakai secara langsung sebagai jarak, padahal harus diakarkan: $\sqrt{4} = 2$". Awalan "Tidak tepat karena" tidak dipakai lagi di Kuantitatif.
+  - Agen menghitung ulang semua persamaan numerik di pembahasan secara otomatis, dan tidak ada yang salah.
+- **Silogisme:**
+  - Setiap soal kini memuat bagian **Aturan Logika** berisi rumus baku, misalnya modus tollens $p \rightarrow q$; $\sim q$; $\therefore \sim p$. Bagian ini juga mencakup silogisme hipotetis (berantai), silogisme disjungtif, kontraposisi, ingkaran implikasi, bentuk tidak sah, silogisme kategoris, dan ingkaran kuantor.
+  - Sesudahnya ada baris "Penerapan" yang menyubstitusikan premis soal ke aturan itu.
+  - Sebelumnya ada 443 dari 8.400 alasan opsi yang kurang dari 12 kata. Sekarang tidak ada.
+- **Analitis:** alasan opsi untuk soal jadwal, mata kuliah, dan tempat duduk dilengkapi.
+- **Figural:**
+  - Alasan pengecoh kini menyebut nilai pada opsi itu, nilai yang benar, dan sebabnya. Contoh: "Segitiga ada 9, padahal seharusnya ada 10 karena bertambah 2 dari 8 pada kotak ke-5."
+  - Di Next Box dan Kotak 3x3, soal yang punya dua alasan identik turun dari 600 menjadi 0 (sampel 900 soal).
+  - Klaim di alasan dicocokkan otomatis dengan data gambar: 13.500 klaim diperiksa, tidak ada yang salah.
+- **Verbal:**
+  - 114 dari 1.090 soal ditandai ambigu, misalnya kata uji polisemi atau homonim seperti SEMI, KIKIR, BURAM, AKUT, MODUS, dan HULU, atau analogi yang bisa dibaca dengan dua hubungan.
+  - Konsep soal-soal itu kini menyebut semua makna yang relevan, dan Penjelasannya menunjukkan cara menentukan makna yang diuji.
+  - Pada 11 soal, satu atau dua pengecoh juga benar menurut makna lain, sehingga pengecoh itu diganti. Kunci tidak berubah. Soalnya:
+    - AKUT: ringan → ganas
+    - MONOTEISME: ateisme → teisme
+    - SERONG: bengkok → datar
+    - KISUT: kusut → kikuk
+    - MODUS: mode → akibat
+    - BASIS: basa → ujung
+    - KUSUMA: pahlawan dan putri → daun dan ranting
+    - KUSAM: kumal → lembap
+    - ASPIRASI: pendapat dan tuntutan → kenangan dan kebiasaan
+    - FAAL: firasat → fadilah
+    - SEMI: separuh → akar
+
+### Hasil pemeriksaan
+
+- Lulus: `npx tsc --noEmit`, ketujuh pemeriksaan `npm run verify`, dan `npm run build`.
+- Batch berisi 15 paket dan 2.750 soal, tanpa kembar.
+- Pemeriksaan ekspor lulus: 28.138 persamaan Word.
+- Kesesuaian QC 1 dan QC 2 tetap 33 dari 36. Tiga yang tidak lulus menunjuk soal TO1 Penalaran 12 dan 13 versi lama yang sudah diganti, dan prinsipnya tetap terpenuhi di seluruh batch.
+- Satu alasan yang sudah diterima QC 2 (TO1 Kuantitatif 23, "dipakai secara langsung") sempat hilang saat ditulis ulang. Alasan itu sudah dikembalikan.
+
+### Jawaban di awal pembahasan
+
+Atas permintaan pemilik, setiap pembahasan kini dibuka dengan baris **Jawaban** (huruf dan teks kunci), baru kemudian Konsep, Penyelesaian atau Penjelasan, dan alasan opsi lain. Perubahan ini berlaku untuk ke-2.750 soal di batch, dan huruf jawabannya cocok dengan kunci pada semua soal. Pemeriksaan verify, ekspor, dan build lulus setelah perubahan ini.
+
+### Untuk dicek tim akademik
+
+- **Kata yang maknanya perlu dicocokkan dengan KBBI:** real, gering, vakansi, tonil, syahdu, mujur, lantang, apriori, inklusif, mortir, teropong, ketam, benak, turus, perca, bianglala, sotong, juring, rancak, carik, dan pandega.
+- **Kata langka:** pastikan BELOH, MENGOT, AWAH, GANYAR, dan ZAKIAH ada di KBBI.
+- **SYAMSI:** kata ujinya adjektiva, tetapi semua opsinya nomina. Kuncinya tetap benar. Tim perlu memutuskan apakah kata uji ini diganti.
+- **Alasan cadangan:** sekitar 2% alasan Kuantitatif (94 dari 3.960) masih berbentuk "hitungan benar = X, bukan Y". Bentuk ini dipakai bila semua kesalahan nyata menghasilkan angka yang sama dengan opsi lain.

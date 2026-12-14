@@ -18,7 +18,7 @@ export function pembahasanFigural(a: {
   jebakan?: string;
   caraCepat?: string;
 }): Blok[] {
-  const hasil: Blok[] = [p('**Konsep:** ' + a.konsep), p('**Langkah:**')];
+  const hasil: Blok[] = [p(`**Jawaban:** ${HURUF[a.kunci]}.`), p('**Konsep:** ' + a.konsep), p('**Langkah:**')];
   let nomor = 0;
   for (const l of a.langkah) {
     if (l.startsWith('• ')) hasil.push(p(l));
@@ -28,7 +28,6 @@ export function pembahasanFigural(a: {
     }
   }
   hasil.push(...(a.gambar ?? []));
-  hasil.push(p(`**Jawaban:** ${HURUF[a.kunci]}.`));
   hasil.push(p('**Pembahasan Opsi Lain:**'));
   a.opsi.forEach((o, i) => {
     if (i !== a.kunci && o.alasan) hasil.push(p(`${HURUF[i]}. ${rapikanAlasan(o.alasan)}`));

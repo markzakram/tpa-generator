@@ -52,6 +52,66 @@ function syaratAcak(r: Rng, u: string[]): SyaratBaris {
   return i === 0 ? { k: 'ujung-kiri', a: u[0] } : { k: 'ujung-kanan', a: u[u.length - 1] };
 }
 
+/** Bentuk ringkas satu ketentuan duduk. */
+function ringkasBaris(s: SyaratBaris, n: number): string {
+  if (s.k === 'tepat-kanan') return `${s.b} - ${s.a} berdampingan (${s.a} tepat di kanan ${s.b})`;
+  if (s.k === 'kiri') return `${s.a} … ${s.b} (${s.a} di kiri ${s.b})`;
+  if (s.k === 'bukan-ujung') return `${s.a} bukan di posisi 1 atau ${n}`;
+  if (s.k === 'ujung-kiri') return `${s.a} di posisi 1`;
+  if (s.k === 'ujung-kanan') return `${s.a} di posisi ${n}`;
+  return `${s.a} dan ${s.b} tidak bersebelahan`;
+}
+
+/** Makna satu ketentuan duduk dalam kalimat. */
+function maknaBaris(s: SyaratBaris, n: number): string {
+  if (s.k === 'tepat-kanan') return `${s.b} dan ${s.a} harus berdampingan dengan urutan ${s.b} - ${s.a}`;
+  if (s.k === 'kiri') return `${s.a} harus berada di suatu posisi sebelum ${s.b}`;
+  if (s.k === 'bukan-ujung') return `${s.a} hanya mungkin di posisi 2 sampai ${n - 1}`;
+  if (s.k === 'ujung-kiri') return `${s.a} pasti di posisi 1`;
+  if (s.k === 'ujung-kanan') return `${s.a} pasti di posisi ${n}`;
+  return `${s.a} dan ${s.b} harus dipisahkan sedikitnya satu kursi`;
+}
+
+/** Urutan pemakaian bila dua ketentuan sama kuatnya: posisi ujung lebih dulu, lalu pasangan berdampingan. */
+const PRIORITAS: Record<SyaratBaris['k'], number> = { 'ujung-kiri': 0, 'ujung-kanan': 0, 'tepat-kanan': 1, 'bukan-ujung': 2, kiri: 3, 'tidak-sebelah': 4 };
+
+/** Penyelesaian susunan duduk: ketentuan dipakai mulai dari yang paling menyempitkan, sambil mencatat susunan sementara. */
+function uraiDuduk(orang: string[], syarat: SyaratBaris[], pos: number, namaPos: string): string[] | undefined {
+  const n = orang.length;
+  const baris: string[] = [
+    `Diketahui ${n} posisi tempat duduk dari kiri ke kanan: ${Array.from({ length: n }, (_, i) => i + 1).join(' - ')}.`,
+    `Ringkasan ketentuan: ${syarat.map((c, i) => `(${i + 1}) ${ringkasBaris(c, n)}`).join('; ')}.`,
+  ];
+  let sisa = permutasi(orang);
+  const belum = syarat.map((_, i) => i);
+  while (belum.length && sisa.length > 1) {
+    let pilih = belum[0], hasil = sisa.filter((u) => penuhiBaris(u, syarat[belum[0]]));
+    for (const i of belum.slice(1)) {
+      const h = sisa.filter((u) => penuhiBaris(u, syarat[i]));
+      if (h.length < hasil.length || (h.length === hasil.length && PRIORITAS[syarat[i].k] < PRIORITAS[syarat[pilih].k])) { pilih = i; hasil = h; }
+    }
+    belum.splice(belum.indexOf(pilih), 1);
+    sisa = hasil;
+    const awal = `Ketentuan ${pilih + 1}: ${maknaBaris(syarat[pilih], n)}.`;
+    if (sisa.length === 1) baris.push(`${awal} Sekarang hanya tersisa satu susunan: ${sisa[0].join(' - ')}.`);
+    else if (sisa.length <= 3) baris.push(`${awal} Kemungkinan yang tersisa: ${sisa.map((u) => u.join(' - ')).join(' atau ')}.`);
+    else {
+      const calon = Array.from({ length: n }, (_, i) => [...new Set(sisa.map((u) => u[i]))]);
+      const ada = calon.some((c) => c.length <= 2);
+      baris.push(ada
+        ? `${awal} Susunan sementara: ${calon.map((c) => (c.length === 1 ? c[0] : c.length === 2 ? c.join('/') : '…')).join(' - ')} (masih ${sisa.length} kemungkinan).`
+        : `${awal} Belum ada posisi yang pasti; masih ${sisa.length} kemungkinan susunan.`);
+    }
+  }
+  if (sisa.length !== 1) return undefined;
+  if (belum.length) baris.push(`Ketentuan ${daftar(belum.sort((a, b) => a - b).map((i) => String(i + 1)))} juga terpenuhi oleh susunan ini.`);
+  const akhir = sisa[0];
+  baris.push(`Susunan akhir dari kiri ke kanan: ${akhir.map((x, i) => `posisi ${i + 1}: ${x}`).join(', ')}.`);
+  baris.push(`Yang duduk di ${namaPos} (posisi ${pos + 1}) adalah ${akhir[pos]}.`);
+  baris.push(`Jadi, jawaban yang tepat adalah ${akhir[pos]}.`);
+  return baris;
+}
+
 const susunanDuduk = famili({
   ...dasar, id: 'analitis-duduk', kapasitas: 2000,
   buat(r, t) {
@@ -71,16 +131,17 @@ const susunanDuduk = famili({
     const namaPos = pos === 0 ? 'ujung kiri' : pos === n - 1 ? 'ujung kanan' : `urutan ke-${pos + 1} dari kiri`;
     const kunci = benar[pos];
     const lain = orang.filter((x) => x !== kunci);
-    const pengecoh = r.shuffle(lain).slice(0, 4).map((x) => ({ teks: x, alasan: `${x} berada di urutan ke-${benar.indexOf(x) + 1} dari kiri` }));
+    const pengecoh = r.shuffle(lain).slice(0, 4).map((x) => ({ teks: x, alasan: `menurut satu-satunya susunan yang memenuhi semua ketentuan (${benar.join(' - ')}), ${x} berada di urutan ke-${benar.indexOf(x) + 1} dari kiri, sedangkan ${namaPos} ditempati ${kunci}` }));
     while (pengecoh.length < 4) {
       const x = ['Tidak dapat ditentukan', 'Tidak ada yang memenuhi'][pengecoh.length - 3];
-      pengecoh.push({ teks: x, alasan: 'syarat yang ada cukup untuk menentukan satu susunan' });
+      pengecoh.push({ teks: x, alasan: `ketentuan yang ada menghasilkan tepat satu susunan, yaitu ${benar.join(' - ')}, sehingga ${namaPos} pasti ditempati ${kunci}` });
     }
     return {
       stem: [p(`${{ 4: 'Empat', 5: 'Lima', 6: 'Enam' }[n]} pegawai, yaitu ${orang.slice(0, -1).join(', ')}, dan ${orang[n - 1]}, duduk dalam satu baris dari kiri ke kanan. Ketentuannya sebagai berikut:`), ...syarat.map((c, i) => p(`${i + 1}. ${tulisBaris(c)}`)), p(`Siapakah yang duduk di ${namaPos}?`)],
       kunci, pengecoh,
-      konsep: 'Mulai dari syarat yang paling mengikat, lalu sempitkan kemungkinan susunan.',
+      konsep: 'Tulis setiap ketentuan dalam bentuk ringkas, lalu mulai dari ketentuan yang paling mengikat (posisi ujung atau pasangan berdampingan). Ketentuan lain dipakai untuk menyempitkan kemungkinan sampai tersisa satu susunan.',
       langkah: ['Tempatkan orang yang letaknya sudah pasti.', `Terapkan syarat lain sampai tersisa satu susunan: ${benar.join(' - ')}.`, `Yang duduk di ${namaPos} adalah ${kunci}.`],
+      penyelesaian: uraiDuduk(orang, syarat, pos, namaPos),
       bukti: { orang, syarat, pos },
     };
   },
@@ -110,6 +171,42 @@ function alasanSeleksi(x: string, anggota: string[], aturan: Implikasi[]): strin
       : !makaMasuk ? `${maka} tetap dipilih, padahal ketentuan ${n} melarang ${maka} dipilih bila ${jika} tidak dipilih`
         : `ketentuan ${n} dilanggar`;
   return `jika hanya ${x} yang tidak dipilih, ${fakta}`;
+}
+
+/** Penyelesaian seleksi: setiap ketentuan diterjemahkan menjadi batasan tentang satu-satunya calon yang tidak dipilih. */
+function uraiSeleksi(anggota: string[], aturan: Implikasi[], keluar: string): string[] | undefined {
+  const ringkas = (a: Implikasi) => `${a.jika} ${kataMasuk(a.jikaMasuk)} $\\Rightarrow$ ${a.maka} ${kataMasuk(a.makaMasuk)}`;
+  const baris: string[] = [
+    `Diketahui ${anggota.length} calon dan terpilih ${anggota.length - 1} orang, jadi tepat satu calon tidak dipilih dan semua calon lain dipilih.`,
+    `Ringkasan ketentuan: ${aturan.map((a, i) => `(${i + 1}) ${ringkas(a)}`).join('; ')}.`,
+  ];
+  let calon = [...anggota];
+  // Ketentuan "X dipilih maka Y tidak dipilih" paling menyempitkan, jadi dipakai lebih dulu.
+  const tidakPasangan = (a: Implikasi) => Number(!(a.jikaMasuk && !a.makaMasuk));
+  const urut = aturan.map((a, i) => ({ a, i })).sort((p1, p2) => tidakPasangan(p1.a) - tidakPasangan(p2.a) || p1.i - p2.i);
+  for (const { a, i } of urut) {
+    const sebelum = calon.length;
+    const { jika: x, maka: y } = a;
+    let teks: string;
+    if (a.jikaMasuk && !a.makaMasuk) {
+      teks = `${x} dan ${y} tidak boleh sama-sama dipilih, padahal hanya satu calon yang tidak dipilih. Jadi yang tidak dipilih pasti ${x} atau ${y}.`;
+      calon = calon.filter((z) => z === x || z === y);
+    } else if (a.jikaMasuk) {
+      teks = `andaikan ${y} yang tidak dipilih; maka ${x} dipilih sehingga ${y} wajib dipilih, bertentangan. Jadi ${y} pasti dipilih.`;
+      calon = calon.filter((z) => z !== y);
+    } else if (!a.makaMasuk) {
+      teks = `andaikan ${x} yang tidak dipilih; maka ${y} juga tidak dipilih, padahal hanya satu calon yang tidak dipilih. Jadi ${x} pasti dipilih.`;
+      calon = calon.filter((z) => z !== x);
+    } else {
+      teks = `bila ${x} tidak dipilih, ${y} memang dipilih karena hanya satu calon yang keluar. Ketentuan ini selalu terpenuhi dan tidak menyempitkan pilihan.`;
+    }
+    const tetap = calon.length === sebelum && !(a.jikaMasuk === false && a.makaMasuk);
+    baris.push(`Ketentuan ${i + 1} (${ringkas(a)}): ${teks} Calon yang mungkin tidak dipilih ${tetap ? 'tetap' : 'sekarang'}: ${daftar(calon)}.`);
+  }
+  if (calon.length !== 1 || calon[0] !== keluar) return undefined;
+  baris.push(`Periksa: jika ${keluar} tidak dipilih dan ${daftar(anggota.filter((z) => z !== keluar))} dipilih, ${aturan.length === 2 ? 'ketentuan 1 dan 2' : `ketentuan 1 sampai ${aturan.length}`} semuanya terpenuhi.`);
+  baris.push(`Jadi, jawaban yang tepat adalah ${keluar}.`);
+  return baris;
 }
 
 const seleksiAnggota = famili({
@@ -142,8 +239,9 @@ const seleksiAnggota = famili({
     return {
       stem: [p(`Sebuah lembaga pelatihan memilih peserta dari ${n} calon, yaitu ${anggota.slice(0, -1).join(', ')}, dan ${anggota[n - 1]}, dengan ketentuan:`), ...final.map((a, i) => p(`${i + 1}. Jika ${a.jika} ${kataMasuk(a.jikaMasuk)}, maka ${a.maka} ${kataMasuk(a.makaMasuk)}.`)), p(`Jika terpilih ${n - 1} orang, siapakah yang tidak dipilih?`)],
       kunci: keluar, pengecoh,
-      konsep: 'Hanya satu orang yang tidak dipilih, jadi setiap opsi bisa diuji dengan memeriksa semua ketentuan.',
+      konsep: 'Hanya satu orang yang tidak dipilih, sehingga setiap ketentuan "jika ... maka ..." dapat diterjemahkan menjadi batasan tentang siapa yang mungkin tidak dipilih. Gabungkan batasan itu sampai tersisa satu calon.',
       langkah: ['Misalkan satu orang tidak dipilih, dan semua lainnya dipilih.', `Periksa setiap ketentuan. Hanya ketika ${keluar} tidak dipilih, semua ketentuan terpenuhi.`],
+      penyelesaian: uraiSeleksi(anggota, final, keluar),
       caraCepat: 'Mulai dari ketentuan yang berakhir dengan "tidak dipilih", karena itu langsung menunjuk calon.',
       bukti: { anggota, aturan: final },
     };
@@ -200,7 +298,19 @@ const urutanUkuran = famili({
       stem: [p(`${k.benda}, yaitu ${nama.slice(0, -1).join(', ')}, dan ${nama[4]}, dibandingkan dengan keterangan berikut:`), ...kond.map((c, i) => p(`${i + 1}. ${Isi} ${c[0]} ${k.lebih} ${k.isi} ${c[1]}.`)), p(`${Isi} yang ${tanya} adalah …`)],
       kunci: `${Isi} ${kunci}`,
       pengecoh: nama.filter((x) => x !== kunci).map((x) => ({ teks: `${Isi} ${x}`, alasan: alasan(x) })),
-      konsep: 'Susun semua keterangan menjadi satu rantai urutan.',
+      konsep: 'Tulis setiap keterangan dalam bentuk A > B, lalu sambungkan menjadi satu rantai urutan. Keterangan yang tidak menyambung rantai hanya menegaskan urutan yang sama.',
+      penyelesaian: [
+        `Tulis "A > B" untuk "${k.isi} A ${k.lebih} ${k.isi} B".`,
+        `Ringkasan keterangan: ${kond.map(([a, b], i) => `(${i + 1}) $${a} > ${b}$`).join('; ')}.`,
+        `Mulai dari keterangan ${sambung[0].n}: $${sambung[0].a} > ${sambung[0].b}$.`,
+        ...sambung.slice(1).map((s, i) => `Keterangan ${s.n} ($${s.a} > ${s.b}$) menyambung di bawah ${s.a}, rantai menjadi $${urut.slice(0, i + 3).join(' > ')}$.`),
+        ...(kond.length > sambung.length
+          ? [`Keterangan ${daftar(kond.map((_, i) => i + 1).filter((n) => !sambung.some((s) => s.n === n)).map(String))} tidak menambah apa-apa, karena sudah sesuai dengan rantai itu.`]
+          : []),
+        `Urutan lengkap dari yang ${k.tanya} ke yang ${k.tanyaKecil}: $${urut.join(' > ')}$.`,
+        `${Isi} yang ${tanya} berada di ujung ${tanyaBesar ? 'kiri' : 'kanan'} rantai, yaitu ${k.isi} ${kunci}.`,
+        `Jadi, jawaban yang tepat adalah ${Isi} ${kunci}.`,
+      ],
       langkah: [
         `Tulis setiap keterangan sebagai A > B, artinya ${k.isi} A ${k.lebih} ${k.isi} B.`,
         `Keterangan yang menyambung rantai: ${sambung.map((s) => `${s.a} > ${s.b} (keterangan ${s.n})`).join(', ')}.`,
@@ -256,6 +366,34 @@ function pasangAturan(r: Rng, orang: string[]): AturanK[] {
   return [{ k: 'jika-beda', a, b }, { k: 'jika-beda', a: b, b: a }, { k: 'jika-tidak-dua', a: c, b: a }, { k: 'wajib-sama', a: d, b: e }];
 }
 
+/** Penyelesaian pengelompokan: turunkan letak pasangan wajib-sama, lalu periksa pengelompokan kunci per ketentuan. */
+function uraiKelompok(orang: string[], aturan: AturanK[], g: Kelompok): string[] | undefined {
+  const [r1, , r3, r4] = aturan;
+  if (r1.k !== 'jika-beda' || r3.k !== 'jika-tidak-dua' || r4.k !== 'wajib-sama') return undefined;
+  const { a, b } = r1, c = r3.a, { a: d, b: e } = r4;
+  const f = orang.find((x) => ![a, b, c, d, e].includes(x));
+  const out = orang.find((x) => !g.satu.includes(x) && !g.dua.includes(x));
+  if (!f || !out || !g.satu.includes(d) || !g.satu.includes(e)) return undefined;
+  const di = (x: string) => (g.satu.includes(x) ? 'di K1' : g.dua.includes(x) ? 'di K2' : 'tidak ikut');
+  const cekJika = (n: number, x: string, y: string, syarat: string) => (g.satu.includes(x)
+    ? `(${n}) ${x} di K1 dan ${y} ${di(y)}, jadi ${syarat}.`
+    : `(${n}) ${x} ${di(x)}, bukan di K1, jadi ketentuan ini tidak membatasi.`);
+  return [
+    `Diketahui enam narasumber; kelompok 1 (K1) berisi 3 orang dan kelompok 2 (K2) berisi 2 orang, jadi tepat satu narasumber tidak ikut.`,
+    `Ringkasan ketentuan: (1) ${a} di K1 $\\Rightarrow$ ${b} di K2; (2) ${b} di K1 $\\Rightarrow$ ${a} di K2; (3) ${c} di K1 $\\Rightarrow$ ${a} tidak di K2; (4) ${d} dan ${e} selalu bersama.`,
+    `Dari (1) dan (2): ${a} dan ${b} tidak mungkin sama-sama di K1. Jika salah satunya di K1, yang lain harus di K2.`,
+    `Dari (4): karena hanya satu narasumber yang tidak ikut, ${d} dan ${e} tidak mungkin sama-sama tidak ikut, jadi keduanya berada di kelompok yang sama.`,
+    `Andaikan ${d} dan ${e} di K2. Maka K2 sudah penuh, dan K1 harus diisi tiga dari ${daftar([a, b, c, f])}, sehingga ${a} atau ${b} pasti masuk K1. Menurut (1) atau (2), pasangannya harus di K2, padahal K2 sudah penuh. Ini bertentangan.`,
+    `Jadi ${d} dan ${e} pasti di K1, dan K1 hanya membutuhkan satu orang lagi. Setiap opsi yang tidak menempatkan ${d} dan ${e} bersama di K1 langsung gugur.`,
+    `Periksa pengelompokan K1: ${daftar(g.satu)}; K2: ${daftar(g.dua)}; ${out} tidak ikut.`,
+    cekJika(1, a, b, `syarat ${b} di K2 terpenuhi`),
+    cekJika(2, b, a, `syarat ${a} di K2 terpenuhi`),
+    cekJika(3, c, a, `syarat ${a} tidak di K2 terpenuhi`),
+    `(4) ${d} dan ${e} sama-sama di K1, terpenuhi.`,
+    `Jadi, jawaban yang tepat adalah ${opsiKelompok(g)}`,
+  ];
+}
+
 const pengelompokan = famili({
   ...dasar, id: 'analitis-kelompok', tingkat: ['sedang', 'sulit'], kapasitas: 1000,
   buat(r) {
@@ -273,7 +411,8 @@ const pengelompokan = famili({
       stem: [p(`Peserta seminar dibagi ke dalam kelompok 1 dan kelompok 2. Ada enam narasumber, yaitu ${orang.slice(0, -1).join(', ')}, dan ${orang[5]}. Kelompok 1 dibantu tiga narasumber, kelompok 2 dibantu dua narasumber, dan seorang narasumber tidak boleh membantu dua kelompok. Ketentuan lainnya:`), ...aturan.map((a, i) => p(`${i + 1}. ${tulisKelompok(a)}`)), p('Pengelompokan yang sesuai dengan ketentuan adalah …')],
       kunci: opsiKelompok(kunci),
       pengecoh: salah.map((g) => ({ teks: opsiKelompok(g), alasan: alasanKelompok(g, aturan) })),
-      konsep: 'Uji setiap opsi terhadap setiap ketentuan, lalu coret yang melanggar.',
+      konsep: 'Turunkan dulu hal yang pasti dari ketentuan (siapa yang harus berada di kelompok mana), lalu uji opsi terhadap setiap ketentuan dan coret yang melanggar.',
+      penyelesaian: uraiKelompok(orang, aturan, kunci),
       langkah: [
         'Periksa jumlah narasumber dan ketentuan satu per satu.',
         `Hanya pengelompokan dengan kelompok 1 berisi ${daftar(kunci.satu)} serta kelompok 2 berisi ${daftar(kunci.dua)} (${orang.filter((x) => !kunci.satu.includes(x) && !kunci.dua.includes(x)).join(', ')} tidak ikut) yang memenuhi semua ketentuan.`,
@@ -319,12 +458,22 @@ const jadwal = famili({
       kunci: `Hari ${kunci}`,
       pengecoh: salah.map((h) => {
         const [x, y] = [kegiatan[u][0], kegiatan[v][0]];
-        const alasan = jad[u].includes(h) ? `pada hari ${h} ada ${x}, tetapi tidak ada ${y}`
-          : jad[v].includes(h) ? `pada hari ${h} ada ${y}, tetapi tidak ada ${x}`
-            : `pada hari ${h} tidak ada ${x} maupun ${y}`;
+        const [jx, jy] = [jad[u].join(', '), jad[v].join(', ')];
+        const alasan = jad[u].includes(h) ? `hari ${h} ada di jadwal ${x} (${jx}), tetapi tidak ada di jadwal ${y} (${jy}), padahal hari itu kedua kegiatan harus ada`
+          : jad[v].includes(h) ? `hari ${h} ada di jadwal ${y} (${jy}), tetapi tidak ada di jadwal ${x} (${jx}), padahal hari itu kedua kegiatan harus ada`
+            : `hari ${h} tidak ada di jadwal ${x} (${jx}) maupun jadwal ${y} (${jy}), padahal hari itu kedua kegiatan harus ada`;
         return { teks: `Hari ${h}`, alasan };
       }),
-      konsep: 'Cari hari yang termasuk dalam jadwal kedua kegiatan.',
+      konsep: 'Terjemahkan setiap petunjuk barang menjadi kegiatannya, lalu cari hari yang termasuk dalam jadwal kedua kegiatan sekaligus.',
+      penyelesaian: [
+        'Ringkas jadwal setiap kegiatan:',
+        ...kegiatan.map((k, i) => `${k[0][0].toUpperCase()}${k[0].slice(1)}: ${jad[i].join(', ')} (orang ${k[2]}).`),
+        `Ada yang ${kegiatan[u][2]}, berarti hari itu ada ${kegiatan[u][0]}: ${jad[u].join(', ')}.`,
+        `Ada yang ${kegiatan[v][2]}, berarti hari itu ada ${kegiatan[v][0]}: ${jad[v].join(', ')}.`,
+        `Cocokkan setiap hari ${kegiatan[u][0]} dengan jadwal ${kegiatan[v][0]}: ${jad[u].map((h) => `${h} (${jad[v].includes(h) ? 'ada' : 'tidak ada'} ${kegiatan[v][0]})`).join(', ')}.`,
+        `Hari yang muncul di kedua jadwal hanya ${kunci}.`,
+        `Jadi, jawaban yang tepat adalah Hari ${kunci}.`,
+      ],
       langkah: [`Jadwal ${kegiatan[u][0]}: ${jad[u].join(', ')}.`, `Jadwal ${kegiatan[v][0]}: ${jad[v].join(', ')}.`, `Hari yang sama hanya ${kunci}.`],
       bukti: { jad, u, v },
     };
@@ -363,14 +512,14 @@ const pilihMatkul = famili({
     const alasan = (k: string[]) => {
       const bagian: string[] = [];
       const lawanPasti = bentrok.filter((b) => b.includes(pasti) && k.includes(pasangan(pasti, b))).map((b) => pasangan(pasti, b));
-      if (lawanPasti.length) bagian.push(`${daftar(lawanPasti)} bentrok dengan ${pasti}`);
-      for (const [a, b] of bentrok) if (a !== pasti && b !== pasti && k.includes(a) && k.includes(b)) bagian.push(`${a} bentrok dengan ${b}`);
+      if (lawanPasti.length) bagian.push(`jadwal ${daftar(lawanPasti)} bentrok dengan ${pasti}, yang sudah pasti diambil`);
+      for (const [a, b] of bentrok) if (a !== pasti && b !== pasti && k.includes(a) && k.includes(b)) bagian.push(`jadwal ${a} bentrok dengan ${b}`);
       const sainsnya = k.filter((x) => sains.includes(x));
       if (sainsnya.length !== wajib) {
         bagian.push(sainsnya.length === 0 ? `tidak ada mata kuliah sains, padahal harus tepat ${wajib}`
           : `mata kuliah sainsnya ${sainsnya.length < wajib ? 'hanya' : 'ada'} ${sainsnya.length} (${daftar(sainsnya)}), padahal harus tepat ${wajib}`);
       }
-      return bagian.join('; ');
+      return `kombinasi ${pasti}, ${k.filter((x) => x !== pasti).join(', ')} melanggar ketentuan: ${bagian.join('; ')}`;
     };
     const lawan = bentrok.filter((b) => b.includes(pasti)).map((b) => pasangan(pasti, b));
     const sainsSisa = sains.filter((x) => !lawan.includes(x));
@@ -382,7 +531,18 @@ const pilihMatkul = famili({
       stem: [p(`${nama} akan mengambil ${ambil} dari 7 mata kuliah, yaitu ${semua.join(', ')}. Mata kuliah sains adalah ${sains.join(', ')}, dan ${nama} wajib mengambil tepat ${wajib} mata kuliah sains. Jadwal yang bentrok: ${bentrok.map(([a, b]) => `${a} dengan ${b}`).join('; ')}.`), p(`Jika ${nama} mengambil ${pasti}, tiga mata kuliah lainnya adalah …`)],
       kunci: tulis(kunci),
       pengecoh: r.shuffle(salah).slice(0, 4).map((k) => ({ teks: tulis(k), alasan: alasan(k) })),
-      konsep: 'Coret mata kuliah yang bentrok, lalu penuhi syarat jumlah mata kuliah sains.',
+      konsep: 'Coret mata kuliah yang bentrok dengan mata kuliah yang sudah pasti diambil, lalu penuhi syarat jumlah mata kuliah sains. Sisanya dilengkapi dengan mata kuliah yang tidak bentrok.',
+      penyelesaian: rinci ? [
+        `Diketahui: ${nama} mengambil ${ambil} dari 7 mata kuliah, tepat ${wajib} di antaranya sains (${daftar(sains)}), dan ${pasti} sudah pasti diambil.`,
+        ...bentrok.map(([a, b]) => `${a} dan ${b} tidak boleh bersama.`),
+        `Karena ${pasti} diambil, ${daftar(lawan)} dicoret.`,
+        `Mata kuliah sains yang tersisa: ${daftar(sainsSisa)}. Karena harus tepat ${wajib}, keduanya diambil.`,
+        `Sudah ada 3 mata kuliah: ${pasti}, ${sainsSisa.join(', ')}. Tinggal satu mata kuliah non-sains.`,
+        `Calon non-sains yang tersisa: ${daftar(hum.filter((x) => x !== pasti && !lawan.includes(x)))}.`,
+        ...(coret.length ? [`${daftar(coret)}, jadi dicoret.`] : []),
+        `Mata kuliah keempat adalah ${keempat[0]}. Periksa: ${pasti}, ${sainsSisa.join(', ')}, dan ${keempat[0]} memuat tepat ${wajib} sains dan tidak ada pasangan yang bentrok.`,
+        `Jadi, jawaban yang tepat adalah ${tulis(kunci)}.`,
+      ] : undefined,
       langkah: [
         `${pasti} bentrok dengan ${daftar(lawan)}, jadi ${lawan.length > 1 ? 'keduanya' : 'mata kuliah itu'} tidak bisa diambil.`,
         ...(rinci
@@ -422,12 +582,24 @@ const kotaBerjajar = famili({
       stem,
       kunci: `Kota ${a} dan ${e}`,
       pengecoh: [
-        { teks: `Kota ${a} dan ${b}`, alasan: 'keduanya bersebelahan' },
-        { teks: `Kota ${b} dan ${e}`, alasan: `kota ${a} masih berada di luar ${b}` },
-        { teks: `Kota ${c} dan ${d}`, alasan: 'keduanya berada di tengah' },
-        { teks: `Kota ${a} dan ${d}`, alasan: `kota ${e} masih berada di luar ${d}` },
+        { teks: `Kota ${a} dan ${b}`, alasan: `kota ${a} dan ${b} bersebelahan di satu ujung susunan (keterangan 2), sedangkan ${e} di ujung lain masih lebih jauh dari ${a}` },
+        { teks: `Kota ${b} dan ${e}`, alasan: `kota ${a} masih berada di luar ${b} (keterangan 2), jadi ${a} dan ${e} lebih jauh` },
+        { teks: `Kota ${c} dan ${d}`, alasan: `kota ${c} dan ${d} sama-sama berada di antara ${b} dan ${e} (keterangan 1), jadi jaraknya lebih pendek daripada ${a} dan ${e}` },
+        { teks: `Kota ${a} dan ${d}`, alasan: `kota ${e} masih berada di luar ${d} (keterangan 1 dan 3), jadi ${a} dan ${e} lebih jauh` },
       ],
-      konsep: 'Letakkan kota pada satu garis mengikuti keterangan.',
+      konsep: 'Letakkan kota pada satu garis mengikuti keterangan. "Perjalanan dari X ke Y pasti melewati Z" berarti Z berada di antara X dan Y.',
+      penyelesaian: [
+        'Diketahui lima kota berjajar pada satu garis. Ringkasan keterangan ("Z di antara X dan Y" berarti X … Z … Y atau sebaliknya):',
+        `(1) ${c} dan ${d} di antara ${b} dan ${e}.`,
+        `(2) ${b} di antara ${c} dan ${a}.`,
+        `(3) ${d} di antara ${a} dan ${e}.`,
+        `Dari (1), susunan sementara: ${b} - ${c}/${d} - ${d}/${c} - ${e}.`,
+        `Dari (2), ${a} dan ${c} berada di sisi ${b} yang berlawanan. Karena ${c} berada di sisi ${b} yang menghadap ${e}, ${a} berada di sisi luar ${b}: ${a} - ${b} - ${c}/${d} - ${d}/${c} - ${e}.`,
+        `Periksa (3): pada susunan ini ${d} memang berada di antara ${a} dan ${e}, jadi terpenuhi.`,
+        `Kemungkinan susunan: ${a} - ${b} - ${c} - ${d} - ${e} atau ${a} - ${b} - ${d} - ${c} - ${e} (boleh juga dibaca dari arah sebaliknya).`,
+        `Pada kedua kemungkinan, kota paling ujung adalah ${a} dan ${e}, sehingga jarak keduanya paling jauh.`,
+        `Jadi, jawaban yang tepat adalah Kota ${a} dan ${e}.`,
+      ],
       langkah: [
         `Dari keterangan 1, ${c} dan ${d} berada di antara ${b} dan ${e}.`,
         `Dari keterangan 2, perjalanan dari ${c} ke ${a} melewati ${b}, jadi ${a} dan ${c} berada di sisi ${b} yang berlawanan. Karena ${c} berada di sisi ${b} yang menghadap ${e} (keterangan 1), ${a} berada di sisi ${b} yang lain, yaitu di luar ruas ${b} sampai ${e}.`,
