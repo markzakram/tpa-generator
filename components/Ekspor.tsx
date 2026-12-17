@@ -7,13 +7,14 @@ import { KartuSoal } from './IsiSoal';
 import { useBatch } from './Kerangka';
 import { BLUEPRINT } from '@/lib/blueprint';
 import { csvBatch, laporanBatch } from '@/lib/ekspor/data';
-import { CATEGORY_SIADU, dokumenKunci, dokumenNaskah, dokumenSiadu, type IsiDokumen } from '@/lib/ekspor/word';
+import { berkasSiadu, CATEGORY_SIADU, dokumenKunci, dokumenNaskah, dokumenSiadu, type IsiDokumen } from '@/lib/ekspor/word';
 import { svgKePng, unduh } from '@/lib/gambar-peramban';
 import { buatCadangan, daftarBatch, hapusBatch, pulihkanBatch, uraiCadangan } from '@/lib/simpan';
 import type { Batch } from '@/lib/types';
 
 const PILIHAN = [
-  ['siadu', 'Word format input SiAdu (per paket dan subtes)'],
+  ['siadu-equation', 'Word SiAdu, rumus equation Word (folder siadu-equation)'],
+  ['siadu-latex', 'Word SiAdu, rumus teks $$LaTeX$$ (folder siadu-latex)'],
   ['soal', 'Naskah soal (Word, tanpa kunci)'],
   ['soal-kunci', 'Naskah soal berkunci (Word)'],
   ['pembahasan', 'Naskah soal + pembahasan (Word)'],
@@ -23,7 +24,7 @@ const PILIHAN = [
   ['laporan', 'Laporan ringkas (teks)'],
 ] as const;
 type Isi = (typeof PILIHAN)[number][0];
-const AWAL: Record<Isi, boolean> = { siadu: true, soal: false, 'soal-kunci': false, pembahasan: true, kunci: true, csv: true, json: true, laporan: true };
+const AWAL: Record<Isi, boolean> = { 'siadu-equation': true, 'siadu-latex': false, soal: false, 'soal-kunci': false, pembahasan: true, kunci: true, csv: true, json: true, laporan: true };
 
 export function Ekspor() {
   const { batch, memuat, pindah, kabari } = useBatch();
@@ -51,15 +52,18 @@ export function Ekspor() {
     const tambah = async (nama: string, dok: InstanceType<typeof D.Document>) => { berkas[nama] = new Uint8Array(await (await D.Packer.toBlob(dok)).arrayBuffer()); };
     setGalat('');
     try {
-      if (pilih.siadu) {
-        const total = daftar.reduce((n, pk) => n + BLUEPRINT.subtes.filter((s) => pk.soal[s.kode].length).length, 0);
+      const cara = (['equation', 'latex'] as const).filter((c) => pilih[`siadu-${c}`]);
+      if (cara.length) {
+        const total = cara.length * daftar.reduce((n, pk) => n + BLUEPRINT.subtes.filter((s) => pk.soal[s.kode].length).length, 0);
         let ke = 0;
-        for (const pk of daftar) {
-          for (const s of BLUEPRINT.subtes) {
-            if (!pk.soal[s.kode].length) continue;
-            ke += 1;
-            setProses(`Menyiapkan SiAdu ${pk.nama ?? pk.id} ${s.nama} (${ke}/${total})…`);
-            await tambah(`siadu/${pk.id}/${pk.id}-${s.kode}-siadu.docx`, await dokumenSiadu(D, svgKePng, b, pk, s.kode));
+        for (const c of cara) {
+          for (const pk of daftar) {
+            for (const s of BLUEPRINT.subtes) {
+              if (!pk.soal[s.kode].length) continue;
+              ke += 1;
+              setProses(`Menyiapkan SiAdu ${c === 'latex' ? 'LaTeX' : 'equation'} ${pk.nama ?? pk.id} ${s.nama} (${ke}/${total})…`);
+              await tambah(berkasSiadu(pk, s.kode, c), await dokumenSiadu(D, svgKePng, b, pk, s.kode, c));
+            }
           }
         }
       }
@@ -140,7 +144,12 @@ export function Ekspor() {
           </section>
           <section className="card side">
             <h2>Catatan SiAdu</h2>
-            <p className="sub">Setiap soal memakai <strong>Option New</strong>. Rumus disimpan sebagai persamaan Word dan gambar disematkan di dokumen.</p>
+            <p className="sub">Setiap soal memakai <strong>Option New</strong>. Gambar disematkan di dokumen. Pilih salah satu format rumus, atau keduanya:</p>
+            <ul className="small" style={{ margin: '0 0 10px', paddingLeft: 18 }}>
+              <li><strong>Equation Word:</strong> rumus tampil jadi dan bisa disunting di Word.</li>
+              <li><strong>Teks LaTeX:</strong> rumus ditulis sebagai kode, misalnya <code>{'$$\\frac{1}{2}$$'}</code>.</li>
+            </ul>
+            <p className="small">Isi soal dan kunci kedua format sama. Angka tanpa operasi ditulis sebagai teks biasa.</p>
             <p className="small">Category <strong>{CATEGORY_SIADU}</strong></p>
           </section>
         </div>

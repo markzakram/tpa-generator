@@ -842,3 +842,11 @@ Atas permintaan pemilik, setiap pembahasan kini dibuka dengan baris **Jawaban** 
 - Di ekspor SiAdu, judul dalam isi ditulis "Uraian pembahasan:", karena importir memakai baris "Pembahasan:" sebagai penanda awal pembahasan.
 - Soal, opsi, kunci, dan susunan ke-15 paket tidak berubah. Pembahasan juga tidak berubah di luar dua hal di atas (dibandingkan pada 2.750 soal).
 - Ketujuh pemeriksaan `npm run verify`, pemeriksaan ekspor Word, dan `npm run build` lulus.
+
+## Dua format rumus di ekspor SiAdu (17 Desember 2026)
+
+- Ekspor SiAdu kini punya dua format yang dipilih pengguna, mengikuti UTBK Generator: equation Word (`siadu-equation/`) dan teks `$$LaTeX$$` (`siadu-latex/`).
+- Rumus yang isinya satu angka saja ditulis sebagai teks biasa di kedua format. Naskah dan kunci tidak berubah.
+- Pada percobaan pertama, pasangan angka seperti "64, 73" ikut dianggap satu angka dan menjadi "64,73". Aturannya sudah diperbaiki, dan `verify:ekspor` kini membandingkan teks tiap opsi dengan sumbernya.
+- `verify:ekspor` lulus untuk kedua format: 2.750 soal, 25.634 rumus, dan 2.976 gambar per format. Soal dan pembahasan di batch tidak berubah.
+- Belum diuji: impor kedua format ke SiAdu.

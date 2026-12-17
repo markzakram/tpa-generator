@@ -21,7 +21,7 @@
       "kata_kunci": ["generate", "buat", "paket", "tryout", "latol", "ekspor", "siadu"],
       "wajib_salah_satu": ["generate tpa", "buat paket tpa", "generate paket tpa", "ekspor paket tpa"],
       "perintah": ["npm", "run", "generate", "--", "--seed", "JAGOTPA-2026"],
-      "catatan": ["menulis output/batch-<seed>-10to5latol/ berisi Word SiAdu, naskah, kunci, CSV, JSON, dan laporan", "gagal bila stok kurang; opsi lain: --paket N untuk tryout saja, --profil latol --paket N untuk latol saja, --izinkan-kurang, --tanpa-naskah"],
+      "catatan": ["menulis output/batch-<seed>-10to5latol/ berisi Word SiAdu (siadu-equation/ dan siadu-latex/), naskah, kunci, CSV, JSON, dan laporan", "gagal bila stok kurang; opsi lain: --paket N untuk tryout saja, --profil latol --paket N untuk latol saja, --rumus equation atau --rumus latex untuk satu format saja, --izinkan-kurang, --tanpa-naskah"],
       "hasil": "^(?:RINGKASAN|BERKAS) -> (.+)$",
       "gagal": "^GAGAL -> (.+)$"
     },

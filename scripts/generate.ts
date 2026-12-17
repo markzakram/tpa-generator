@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import * as D from 'docx';
 import { BLUEPRINT, jumlahPaketBatch, PROFIL_PRODUKSI } from '../lib/blueprint';
 import { csvBatch, laporanBatch } from '../lib/ekspor/data';
-import { dokumenKunci, dokumenNaskah, dokumenSiadu, type Gambar } from '../lib/ekspor/word';
+import { berkasSiadu, CARA_RUMUS, dokumenKunci, dokumenNaskah, dokumenSiadu, type CaraRumus, type Gambar } from '../lib/ekspor/word';
 import { auditBatch, buatBatch, type SumberStok } from '../lib/perakit';
 import type { Pengaturan, SidikFr, Soal, Stimulus } from '../lib/types';
 import { SEMUA_FAMILI } from '../lib/variasi';
@@ -14,6 +14,7 @@ import { svgKePngCli } from './png';
  * npm run generate                                  10 tryout + 5 latol, soal tidak berulang di antara semua paket
  * npm run generate -- --paket 5                     tryout saja
  * npm run generate -- --profil latol --paket 5      latol saja
+ * npm run generate -- --rumus latex                 Word SiAdu teks LaTeX saja (equation, latex, atau equation,latex; bawaan keduanya)
  * Opsi lain: --seed JAGOTPA-2026 --izinkan-kurang --tanpa-naskah
  */
 function arg(nama: string, bawaan: string) {
@@ -28,6 +29,8 @@ async function main() {
   const seed = arg('seed', 'JAGOTPA-2026');
   const profil = arg('profil', ada('paket') ? 'tryout' : PROFIL_PRODUKSI);
   if (!BLUEPRINT.profil.some((p) => p.kode === profil)) throw new Error(`profil tidak dikenal: ${profil}. Pilihan: ${BLUEPRINT.profil.map((p) => p.kode).join(', ')}`);
+  const cara = arg('rumus', CARA_RUMUS.join(',')).split(',') as CaraRumus[];
+  if (cara.some((c) => !CARA_RUMUS.includes(c))) throw new Error(`--rumus tidak dikenal: ${cara.join(',')}. Pilihan: equation, latex, atau equation,latex`);
   const jumlahPaket = jumlahPaketBatch({ profil, jumlahPaket: Number(arg('paket', String(BLUEPRINT.paketTarget))) });
   const fr =JSON.parse(readFileSync('data/fr-sidik.json', 'utf8')) as SidikFr;
   const ai = JSON.parse(readFileSync('data/ai-disetujui.json', 'utf8')) as { soal: Soal[]; stimulus: Record<string, Stimulus> };
@@ -51,14 +54,17 @@ async function main() {
   const folder = join('output', profil === 'tryout' ? `batch-${seed}` : `batch-${seed}-${profil}`);
   mkdirSync(folder, { recursive: true });
   // Dokumen paket dari jalan sebelumnya dihapus, supaya folder hanya berisi paket pada batch ini.
-  rmSync(join(folder, 'siadu'), { recursive: true, force: true });
+  for (const x of ['siadu', ...CARA_RUMUS.map((c) => `siadu-${c}`)]) rmSync(join(folder, x), { recursive: true, force: true });
   const tulis = async (nama: string, dok: D.Document) => writeFileSync(join(folder, nama), await D.Packer.toBuffer(dok));
 
-  for (const pk of b.paket) {
-    mkdirSync(join(folder, 'siadu', pk.id), { recursive: true });
-    for (const s of BLUEPRINT.subtes) {
-      if (!pk.soal[s.kode].length) continue;
-      await tulis(join('siadu', pk.id, `${pk.id}-${s.kode}-siadu.docx`), await dokumenSiadu(D, svgKePng, b, pk, s.kode));
+  for (const c of cara) {
+    for (const pk of b.paket) {
+      for (const s of BLUEPRINT.subtes) {
+        if (!pk.soal[s.kode].length) continue;
+        const nama = berkasSiadu(pk, s.kode, c);
+        mkdirSync(dirname(join(folder, nama)), { recursive: true });
+        await tulis(nama, await dokumenSiadu(D, svgKePng, b, pk, s.kode, c));
+      }
     }
   }
   if (!ada('tanpa-naskah')) {

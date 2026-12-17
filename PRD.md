@@ -317,7 +317,7 @@ Cakupan: seluruh Kuantitatif, Silogisme, dan Analitis.
 - F8.2 **Buat paket:** profil, subtes, seed, dan jumlah paket, dengan ringkasan blueprint dan cek stok di samping.
 - F8.3 **Hasil paket:** bacaan tampil belah layar, soal lain tiga kolom, dan ada baca berurutan, tampilan peserta, sakelar pembahasan, ukuran huruf, serta matriks semua paket. Satu atau beberapa nomor bisa diganti dan disalin ke Word. Suntingan hanya berlaku di batch itu dan soalnya diberi tanda Disunting.
 - F8.4 **Tampilan** mengikuti §16. Bahasa antarmuka Indonesia.
-- F8.5 **Ekspor SiAdu:** satu DOCX per subtes per paket, dengan Lesson Verbal/Kuantitatif/Penalaran dan Chapter sesuai materi. Rumus `$$...$$` dan gambar per opsi ikut. Dasarnya `SKD Generator/lib/siadu.ts`.
+- F8.5 **Ekspor SiAdu:** satu DOCX per subtes per paket, dengan Lesson Verbal/Kuantitatif/Penalaran dan Chapter sesuai materi. Gambar per opsi ikut. Pengguna memilih format rumus: equation Word (`siadu-equation/`, bawaan di web), teks `$$LaTeX$$` (`siadu-latex/`), atau keduanya. Di CLI: `--rumus equation|latex|equation,latex`, bawaan keduanya. Isi soal dan kunci kedua format sama. Satu angka saja (mis. `$36$`, `$2{,}5$`) ditulis sebagai teks biasa, sedangkan daftar seperti `$64, 73$` tetap rumus. Dasarnya `SKD Generator/lib/siadu.ts`.
 - F8.6 **Ekspor lain:** naskah soal, soal berkunci, kunci saja, soal dan pembahasan (PDF/Word), ZIP, CSV/JSON, dan laporan validasi.
 - F8.7 **CLI:** `npm run generate` merakit 10 tryout + 5 latol. `--paket 5` merakit tryout saja, dan `--profil latol --paket 5` merakit latol saja. Perintah ini menulis semua ekspor dan mencetak baris RINGKASAN/BERKAS. `agent-office.json` diperbarui setiap kali opsi CLI berubah.
 - F8.8 Riwayat batch dan cadangan/pulihkan workspace (IndexedDB).

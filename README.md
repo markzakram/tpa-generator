@@ -28,7 +28,7 @@ Buka http://localhost:3000.
 | Telaah contoh | 10 contoh per materi dengan keputusan Lolos, Perlu revisi, atau Tolak |
 | Pustaka soal | Semua soal AI yang disetujui dan contoh setiap famili, dengan saringan dan pencarian |
 | Referensi FR | Link Drive per subtes dan indeks 250 soal FR dengan status audit |
-| Ekspor | Satu ZIP berisi Word SiAdu dengan persamaan Word dan gambar tersemat, naskah, kunci, CSV, JSON, dan laporan. Juga cetak, riwayat batch, dan cadangan |
+| Ekspor | Satu ZIP berisi Word SiAdu dengan gambar tersemat. Format rumusnya dipilih pengguna: equation Word (`siadu-equation/`), teks `$$LaTeX$$` (`siadu-latex/`), atau keduanya. Ada juga naskah, kunci, CSV, JSON, dan laporan. Juga cetak, riwayat batch, dan cadangan |
 | Skor estimasi | Kalkulator skor berlabel estimasi |
 
 ## Perintah
@@ -59,7 +59,7 @@ Buka http://localhost:3000.
 | `npm run verify:ai` | Alur Verbal dengan model tiruan: rencana, QC, penjawab buta, persetujuan, dan perakitan |
 | `npm run verify:telaah` | Contoh telaah, aturan kelulusan, skor estimasi, dan cadangan |
 | `npm run verify:rakit` | Kuota, tanpa kembar, sebaran kunci dan tingkat, sebaran pola per paket, deterministik, ganti nomor, dan latihan bebas |
-| `npm run verify:ekspor` | Struktur DOCX dan kunci pada `output/batch-JAGOTPA-2026-10to5latol`. Untuk batch baru, pakai `python -I scripts/verify_ekspor.py <folder-batch> --persamaan-word` untuk memeriksa persamaan dan gambar per soal |
+| `npm run verify:ekspor` | Struktur, kunci, rumus, dan gambar per soal pada `output/batch-JAGOTPA-2026-10to5latol`, untuk setiap format SiAdu yang ada. Untuk batch lain, pakai `python -I scripts/verify_ekspor.py <folder-batch>` |
 
 ### Soal Verbal
 

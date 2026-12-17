@@ -13,14 +13,42 @@ export const CATEGORY_SIADU = 'TPA Bappenas';
 const HURUF = 'ABCDE';
 const TINGKAT: Record<string, string> = { mudah: 'Mudah', sedang: 'Sedang', sulit: 'Sulit' };
 
-type Opsi = { D: typeof Docx; svg: UbahSvg };
+/**
+ * Cara menulis rumus di Word SiAdu, dipilih pengguna (sama dengan UTBK Generator):
+ * - 'equation': persamaan Word. Importir SiAdu mengubahnya menjadi $$LaTeX$$ saat input.
+ * - 'latex': teks $$LaTeX$$ apa adanya, tanpa persamaan Word.
+ * Di kedua cara, rumus yang isinya hanya angka ditulis sebagai teks biasa.
+ */
+export type CaraRumus = 'equation' | 'latex';
+export const CARA_RUMUS: readonly CaraRumus[] = ['equation', 'latex'];
+
+/** `siadu-equation/TO1/TO1-KUAN-siadu-equation.docx` atau `siadu-latex/TO1/TO1-KUAN-siadu-latex.docx`. */
+export const berkasSiadu = (pk: Pick<Paket, 'id'>, subtes: KodeSubtes, cara: CaraRumus) => `siadu-${cara}/${pk.id}/${pk.id}-${subtes}-siadu-${cara}.docx`;
+
+/**
+ * Isi rumus yang hanya satu angka (36, -2, 2{,}5, 1.250, 40\%) sebagai teks biasa; rumus lain menghasilkan null.
+ * Koma desimal selalu ditulis {,}. Koma biasa memisahkan daftar ("64, 73"), jadi daftar tetap menjadi rumus.
+ */
+export function angkaSaja(latex: string): string | null {
+  const s = latex.trim();
+  if (!/^[-−]?\s*\d+(?:(?:\.|\{\.\})\d{3})*(?:\{,\}\d+)?\s*(?:\\?%)?$/.test(s)) return null;
+  return s.replace(/[{}\\\s]/g, '').replace('−', '-');
+}
+
+/** `siadu` hanya diisi untuk dokumen SiAdu. Naskah selalu memakai persamaan Word untuk semua rumus. */
+type Opsi = { D: typeof Docx; svg: UbahSvg; siadu?: CaraRumus };
 
 function runs(o: Opsi, teks: string, tebal = false): Docx.ParagraphChild[] {
   const { D } = o;
   const hasil: Docx.ParagraphChild[] = [];
   for (const p of potong(teks)) {
     if (p.t === 'teks') hasil.push(new D.TextRun({ text: p.s, bold: tebal || p.b, italics: p.i, strike: p.coret }));
-    else if (p.t === 'math') hasil.push(new D.Math({ children: latexKeDocx(D, p.s) }));
+    else if (p.t === 'math') {
+      const angka = o.siadu ? angkaSaja(p.s) : null;
+      if (angka !== null) hasil.push(new D.TextRun({ text: angka, bold: tebal }));
+      else if (o.siadu === 'latex') hasil.push(new D.TextRun({ text: `$$${p.s}$$`, bold: tebal }));
+      else hasil.push(new D.Math({ children: latexKeDocx(D, p.s) }));
+    }
   }
   return hasil;
 }
@@ -84,12 +112,12 @@ async function badanSoal(o: Opsi, s: Soal, stim: Stimulus | undefined, ulangStim
 }
 
 /** Dokumen format input SiAdu: Soal N, Category, Lesson, Chapter, Bentuk Soal, Tingkat, isi, Jawaban, Pembahasan. */
-export async function dokumenSiadu(D: typeof Docx, svg: UbahSvg, b: Batch, pk: Paket, subtes: KodeSubtes, denganPembahasan = true) {
-  const o: Opsi = { D, svg };
+export async function dokumenSiadu(D: typeof Docx, svg: UbahSvg, b: Batch, pk: Paket, subtes: KodeSubtes, cara: CaraRumus = 'equation', denganPembahasan = true) {
+  const o: Opsi = { D, svg, siadu: cara };
   const ids = pk.soal[subtes];
   const anak: (Docx.Paragraph | Docx.Table)[] = [
     await para(o, `${BLUEPRINT.nama}, ${pk.id}, ${namaSubtes(subtes)}`, true),
-    await para(o, `Format input SiAdu. ${ids.length} soal. Seed ${b.pengaturan.seed}. Blueprint versi ${b.versi}.`),
+    await para(o, `Format input SiAdu, rumus ${cara === 'latex' ? 'teks LaTeX' : 'equation Word'}. ${ids.length} soal. Seed ${b.pengaturan.seed}. Blueprint versi ${b.versi}.`),
   ];
   if (!denganPembahasan) anak.push(await para(o, 'Isi dokumen: Soal + jawaban tanpa pembahasan'));
   for (const [i, id] of ids.entries()) {
