@@ -834,3 +834,11 @@ Atas permintaan pemilik, setiap pembahasan kini dibuka dengan baris **Jawaban** 
 - **Kata langka:** pastikan BELOH, MENGOT, AWAH, GANYAR, dan ZAKIAH ada di KBBI.
 - **SYAMSI:** kata ujinya adjektiva, tetapi semua opsinya nomina. Kuncinya tetap benar. Tim perlu memutuskan apakah kata uji ini diganti.
 - **Alasan cadangan:** sekitar 2% alasan Kuantitatif (94 dari 3.960) masih berbentuk "hitungan benar = X, bukan Y". Bentuk ini dipakai bila semua kesalahan nyata menghasilkan angka yang sama dengan opsi lain.
+
+## Revisi judul dan simbol (17 Desember 2026)
+
+- Judul "Penjelasan" pada pembahasan Verbal diganti menjadi "Pembahasan" di 1.090 soal stok dan di jalur AI.
+- Simbol ingkaran ∼ (`\sim`) diganti menjadi ¬ (`\neg`) di semua pembahasan silogisme. Bagian laporan di atas masih memakai simbol lama sebagai catatan riwayat.
+- Di ekspor SiAdu, judul dalam isi ditulis "Uraian pembahasan:", karena importir memakai baris "Pembahasan:" sebagai penanda awal pembahasan.
+- Soal, opsi, kunci, dan susunan ke-15 paket tidak berubah. Pembahasan juga tidak berubah di luar dua hal di atas (dibandingkan pada 2.750 soal).
+- Ketujuh pemeriksaan `npm run verify`, pemeriksaan ekspor Word, dan `npm run build` lulus.

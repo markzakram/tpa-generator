@@ -105,7 +105,7 @@ function urai(kalimat: string, istilah: string[]): Pernyataan | null {
 const SYARAT_KATEGORIS = 'Syarat: istilah penengah M muncul di kedua premis dan seluruh anggotanya dibicarakan pada sekurang-kurangnya satu premis (sebagai subjek kalimat "semua", atau dalam kalimat "tidak ada"). Bila ada premis negatif, kesimpulannya negatif; bila ada premis khusus ("beberapa"), kesimpulannya khusus.';
 const ingkaranKuantor = (b: Bentuk, A = 'p', B = 'q') => {
   const t = (q: Bentuk) => (q === 'semua' ? `semua } ${A} \\text{ adalah } ${B}` : q === 'beberapa' ? `beberapa } ${A} \\text{ adalah } ${B}` : q === 'tidak-ada' ? `tidak ada } ${A} \\text{ yang merupakan } ${B}` : `beberapa } ${A} \\text{ bukan } ${B}`);
-  return `$\\sim(\\text{${t(b)}) \\equiv \\text{${t(LAWAN[b])}$`;
+  return `$\\neg(\\text{${t(b)}) \\equiv \\text{${t(LAWAN[b])}$`;
 };
 
 /**
@@ -348,7 +348,7 @@ const ekuivalen = famili({
     const inti = pola.benar
       ? [
         JUDUL_ATURAN,
-        `Ekuivalensi kuantor: "tidak ada p yang bukan q" sama dengan $\\sim(\\text{beberapa } p \\text{ bukan } q)$, dan ${ingkaranKuantor('beberapa-bukan')}.`,
+        `Ekuivalensi kuantor: "tidak ada p yang bukan q" sama dengan $\\neg(\\text{beberapa } p \\text{ bukan } q)$, dan ${ingkaranKuantor('beberapa-bukan')}.`,
         `Penerapan: "${bentukPQ}" $\\equiv$ "${simbolik(kunciQ)}".`,
         'Kalimat itu berarti tidak ada P yang berada di luar Q. Dengan kata lain, setiap P pasti termasuk Q.',
         `Bentuk setaranya: ${simbolik(kunciQ)}.`,
@@ -573,11 +573,11 @@ function frasaK(f: Rumus, tema: TemaKondisional): string {
   if (f.k === 'jika') return `jika ${teksLit(f.a, tema)}, maka ${teksLit(f.b, tema)}`;
   return `${teksLit(f.a, tema)} ${f.k} ${teksLit(f.b, tema)}`;
 }
-/** Literal sebagai potongan LaTeX (tanpa tanda dolar), misalnya `\sim P`. Pengekspor Word mengenali \sim, \rightarrow, \land, \lor. */
-const sL = (a: Lit) => `${a.neg ? '\\sim ' : ''}${HURUF_ISTILAH[a.i]}`;
+/** Literal sebagai potongan LaTeX (tanpa tanda dolar), misalnya `\neg P`. Pengekspor Word mengenali \neg, \rightarrow, \land, \lor. */
+const sL = (a: Lit) => `${a.neg ? '\\neg ' : ''}${HURUF_ISTILAH[a.i]}`;
 /** Rumus sebagai potongan LaTeX tanpa tanda dolar. */
 const ltx = (f: Rumus) => (f.k === 'l' ? sL(f.a) : `${sL(f.a)} ${f.k === 'jika' ? '\\rightarrow' : f.k === 'atau' ? '\\lor' : '\\land'} ${sL(f.b)}`);
-/** Rumus sebagai LaTeX sebaris, misalnya `$P \rightarrow \sim Q$`. */
+/** Rumus sebagai LaTeX sebaris, misalnya `$P \rightarrow \neg Q$`. */
 const simbolK = (f: Rumus) => `$${ltx(f)}$`;
 /** Literal sebagai LaTeX sebaris. */
 const mL = (a: Lit) => `$${sL(a)}$`;
@@ -587,16 +587,16 @@ const polaSimbol = (premis: Rumus[], kesimpulan: Rumus) => `${premis.map(simbolK
 /** Rumus aturan logika baku dalam huruf kecil p, q, r. */
 const RUMUS = {
   mp: 'Modus ponens: $p \\rightarrow q$; $p$; $\\therefore q$.',
-  mt: 'Modus tollens: $p \\rightarrow q$; $\\sim q$; $\\therefore \\sim p$.',
+  mt: 'Modus tollens: $p \\rightarrow q$; $\\neg q$; $\\therefore \\neg p$.',
   hs: 'Silogisme hipotetis (silogisme berantai): $p \\rightarrow q$; $q \\rightarrow r$; $\\therefore p \\rightarrow r$.',
-  ds: 'Silogisme disjungtif: $p \\lor q$; $\\sim p$; $\\therefore q$ (begitu pula $p \\lor q$; $\\sim q$; $\\therefore p$).',
-  kontra: 'Kontraposisi: $p \\rightarrow q \\equiv \\sim q \\rightarrow \\sim p$.',
+  ds: 'Silogisme disjungtif: $p \\lor q$; $\\neg p$; $\\therefore q$ (begitu pula $p \\lor q$; $\\neg q$; $\\therefore p$).',
+  kontra: 'Kontraposisi: $p \\rightarrow q \\equiv \\neg q \\rightarrow \\neg p$.',
   ac: 'Menegaskan konsekuen (tidak valid): $p \\rightarrow q$; $q$; $\\therefore p$.',
-  da: 'Menyangkal anteseden (tidak valid): $p \\rightarrow q$; $\\sim p$; $\\therefore \\sim q$.',
-  sahDua: 'Dari $p \\rightarrow q$, yang sah hanya modus ponens (premis $p$, kesimpulan $q$) dan modus tollens (premis $\\sim q$, kesimpulan $\\sim p$).',
-  setara: 'Kontraposisi dan ekuivalensi: $p \\rightarrow q \\equiv \\sim q \\rightarrow \\sim p \\equiv \\sim p \\lor q$.',
-  konversInvers: 'Konvers ($q \\rightarrow p$) dan invers ($\\sim p \\rightarrow \\sim q$) tidak setara dengan $p \\rightarrow q$.',
-  ingkaran: 'Ingkaran implikasi: $\\sim(p \\rightarrow q) \\equiv p \\land \\sim q$.',
+  da: 'Menyangkal anteseden (tidak valid): $p \\rightarrow q$; $\\neg p$; $\\therefore \\neg q$.',
+  sahDua: 'Dari $p \\rightarrow q$, yang sah hanya modus ponens (premis $p$, kesimpulan $q$) dan modus tollens (premis $\\neg q$, kesimpulan $\\neg p$).',
+  setara: 'Kontraposisi dan ekuivalensi: $p \\rightarrow q \\equiv \\neg q \\rightarrow \\neg p \\equiv \\neg p \\lor q$.',
+  konversInvers: 'Konvers ($q \\rightarrow p$) dan invers ($\\neg p \\rightarrow \\neg q$) tidak setara dengan $p \\rightarrow q$.',
+  ingkaran: 'Ingkaran implikasi: $\\neg(p \\rightarrow q) \\equiv p \\land \\neg q$.',
 };
 const JUDUL_ATURAN = '**Aturan Logika:**';
 
@@ -604,7 +604,7 @@ const JUDUL_ATURAN = '**Aturan Logika:**';
 function substitusi(pasangan: [string, Lit][]): string[] {
   if (!pasangan.some(([, a]) => a.neg)) return [];
   const contoh = pasangan.find(([, a]) => a.neg)![1];
-  return [`Di sini ${pasangan.map(([h, a]) => `$${h} = ${sL(a)}$`).join(', ')}. Ingkaran dari bentuk ingkar kembali ke bentuk positif: $\\sim(${sL(contoh)}) \\equiv ${sL(lawan(contoh))}$.`];
+  return [`Di sini ${pasangan.map(([h, a]) => `$${h} = ${sL(a)}$`).join(', ')}. Ingkaran dari bentuk ingkar kembali ke bentuk positif: $\\neg(${sL(contoh)}) \\equiv ${sL(lawan(contoh))}$.`];
 }
 
 /** Mengurai kalimat kembali menjadi rumus; dipakai pemeriksa supaya tidak memercayai data pembuat. */
@@ -826,7 +826,7 @@ function alasanK(x: Rumus, kode: KodeK, v: Peran, premis: Rumus[], kunci: Rumus 
   const m = md.find((q) => !nilaiRumus(x, q))!;
   const contoh = `bisa saja ${keadaanK(m, n, tema)}; semua premis tetap benar, tetapi pernyataan ini salah`;
   if (kode === 'ac' && samaRumus(x, lit(v.A))) return `${sx} diperoleh dengan menegaskan konsekuen ($p \\rightarrow q$; $q$; $\\therefore p$), yang tidak valid: premis 2 hanya menyatakan ${f(v.C)}, padahal hal itu bisa terjadi walaupun ${f(lawan(v.A))}`;
-  if (kode === 'da' && samaRumus(x, lit(lawan(v.C)))) return `${sx} diperoleh dengan menyangkal anteseden ($p \\rightarrow q$; $\\sim p$; $\\therefore \\sim q$), yang tidak valid: walaupun ${f(lawan(v.A))}, "${f(v.C)}" masih mungkin terjadi oleh sebab lain`;
+  if (kode === 'da' && samaRumus(x, lit(lawan(v.C)))) return `${sx} diperoleh dengan menyangkal anteseden ($p \\rightarrow q$; $\\neg p$; $\\therefore \\neg q$), yang tidak valid: walaupun ${f(lawan(v.A))}, "${f(v.C)}" masih mungkin terjadi oleh sebab lain`;
   const dikenal = [...premis.map((q, i) => ({ q, nama: `premis ${i + 1}` })), ...(kunci?.k === 'jika' ? [{ q: kunci, nama: 'kesimpulan yang sah' }] : [])];
   for (const d of dikenal) {
     if (d.q.k !== 'jika' || x.k !== 'jika') continue;
@@ -960,7 +960,7 @@ const ekuivalenKondisional = famili({
     if (salah.length < 4) return null;
     const sA = mL(A), sC = mL(C);
     const sAC = simbolK(dasarR), sIngkar = simbolK(ingkar);
-    const rumusIngkar = `$\\sim(${ltx(dasarR)}) \\equiv ${ltx(ingkar)}$`;
+    const rumusIngkar = `$\\neg(${ltx(dasarR)}) \\equiv ${ltx(ingkar)}$`;
     const alasan = (x: Rumus): string => {
       const sx = simbolK(x);
       if (jenis === 'salah') {
@@ -999,7 +999,7 @@ const ekuivalenKondisional = famili({
     const inti: string[] = jenis === 'setara' || jenis === 'setara-atau'
       ? [
         ...(jenis === 'setara-atau'
-          ? [`Penerapan: ${simbolK(tampil)} berbentuk $\\sim p \\lor q$ dengan $p = ${sL(A)}$ dan $q = ${sL(C)}$, jadi setara dengan ${sAC}. Keduanya hanya salah bila ${sA} benar dan ${sC} salah.`]
+          ? [`Penerapan: ${simbolK(tampil)} berbentuk $\\neg p \\lor q$ dengan $p = ${sL(A)}$ dan $q = ${sL(C)}$, jadi setara dengan ${sAC}. Keduanya hanya salah bila ${sA} benar dan ${sC} salah.`]
           : [`Penerapan: pernyataan pada soal berbentuk $p \\rightarrow q$ dengan $p = ${sL(A)}$ dan $q = ${sL(C)}$. Implikasi ini hanya salah bila ${sA} benar dan ${sC} salah.`]),
         ...sub,
         `Bentuk yang setara dengan ${sAC} adalah kontraposisinya, ${simbolK(kontra)}, dan ${simbolK(atau(lawan(A), C))}.`,

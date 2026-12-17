@@ -195,7 +195,7 @@ export function keSoal(k: KeluaranKelompok, meta: { model: string; dibuat: strin
       p(`**Konsep:** ${x.pembahasan.konsep}`),
       ...(x.pembahasan.kata_kunci.trim() ? [p(`**Kata Kunci:** ${x.pembahasan.kata_kunci}`)] : []),
       // Tim akademik 14 Desember 2026: pembahasan berupa paragraf seperti FR, bukan langkah bernomor.
-      p('**Penjelasan:**'),
+      p('**Pembahasan:**'),
       ...x.pembahasan.langkah.map((l) => p(l.trim().replace(/^\d+[.)]\s*/, ''))),
       p(PENANDA_OPSI_LAIN),
       ...barisOpsiLain(opsi, posisi),

@@ -101,8 +101,10 @@ export async function dokumenSiadu(D: typeof Docx, svg: UbahSvg, b: Batch, pk: P
     anak.push(new D.Paragraph({ style: 'SiaduJawaban', children: [new D.TextRun('Jawaban: ' + hurufKunci(s))] }));
     if (denganPembahasan) {
       anak.push(await para(o, 'Pembahasan:', true));
-      // Importir membaca baris "Jawaban:" sebagai kunci; baris serupa di pembahasan diganti kata pengantarnya.
-      anak.push(...await blok(o, s.pembahasan.map((x) => (x.t === 'p' && /^\W*jawaban\W*:/i.test(x.teks) ? { ...x, teks: x.teks.replace(/jawaban/i, 'Kesimpulan jawaban') } : x))));
+      // Importir membaca baris "Jawaban:" sebagai kunci dan "Pembahasan:" sebagai awal pembahasan; baris serupa di dalam isi diganti kata pengantarnya.
+      anak.push(...await blok(o, s.pembahasan.map((x) => (x.t !== 'p' ? x
+        : /^\W*jawaban\W*:/i.test(x.teks) ? { ...x, teks: x.teks.replace(/jawaban/i, 'Kesimpulan jawaban') }
+        : /^\W*pembahasan\W*:/i.test(x.teks) ? { ...x, teks: x.teks.replace(/pembahasan/i, 'Uraian pembahasan') } : x))));
     }
   }
   return new D.Document({
